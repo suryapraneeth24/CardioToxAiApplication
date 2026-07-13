@@ -94,7 +94,7 @@
     btn.disabled  = true;
     btn.textContent = 'Verifying…';
 
-    const r = await verifyOtp(email, otp);
+    const r = await verifyOtp(email, otp, purpose);
     if (r.success) {
       showToast('Email verified!', 'success');
       if (purpose === 'reset') {
@@ -131,7 +131,7 @@
   }
 
   resendBtn.addEventListener('click', async () => {
-    const r = await sendOtp(email);
+    const r = await sendOtp(email, purpose);
     if (r.success) { showToast('New code sent!', 'success'); startResendCooldown(); }
     else showToast(r.message || 'Failed to resend', 'error');
   });

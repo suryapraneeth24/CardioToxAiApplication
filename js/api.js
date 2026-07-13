@@ -34,17 +34,17 @@ export async function register(name, email, passwordHash) {
   });
 }
 
-export async function sendOtp(email) {
+export async function sendOtp(email, purpose = 'register') {
   return api(ENDPOINTS.SEND_OTP, {
     method: 'POST',
-    body: JSON.stringify({ email }),
+    body: JSON.stringify({ email, purpose }),
   });
 }
 
-export async function verifyOtp(email, otp) {
+export async function verifyOtp(email, otp, purpose = 'register') {
   return api(ENDPOINTS.VERIFY_OTP, {
     method: 'POST',
-    body: JSON.stringify({ email, otp }),
+    body: JSON.stringify({ email, otp, purpose }),
   });
 }
 
