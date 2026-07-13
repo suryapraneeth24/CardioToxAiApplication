@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register Patient — CardioTox AI</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .form-section { background:var(--surface); border:1px solid var(--card-border); border-radius:var(--radius-lg); margin:12px 16px; overflow:hidden; }
+    .form-section-header { padding:14px 16px; border-bottom:1px solid #F1F5F9; display:flex; align-items:center; gap:10px; }
+    .form-section-icon { width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center; }
+    .form-section-title { font-weight:700; font-size:15px; color:var(--text-primary); }
+    .form-section-body { padding:16px; }
+    .symptom-grid { display:flex;flex-wrap:wrap;gap:8px; }
+  </style>
+</head>
+<body>
+<div class="app-frame">
+  <div class="app-bar">
+    <button class="back-btn" onclick="history.back()">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+    </button>
+    <div><div class="app-bar-title" id="page-title">Register Patient</div><div class="app-bar-subtitle" id="page-sub">Enter patient demographics</div></div>
+  </div>
+
+  <div style="padding-bottom:100px;">
+    <div id="error-banner" class="alert alert-error hidden" style="margin:12px 16px;">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      <span id="error-text"></span>
+    </div>
+
+    <!-- Demographics -->
+    <div class="form-section">
+      <div class="form-section-header">
+        <div class="form-section-icon" style="background:#EDE9FE;">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="#7C3AED" style="width:16px;height:16px;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+        </div>
+        <span class="form-section-title">Demographics</span>
+      </div>
+      <div class="form-section-body">
+        <div class="form-group">
+          <label class="form-label" for="patient-name">Full Name *</label>
+          <input id="patient-name" type="text" class="form-input" placeholder="e.g. Ramesh Kumar">
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="form-group">
+            <label class="form-label" for="patient-code">Patient Code</label>
+            <input id="patient-code" type="text" class="form-input" placeholder="PT-0001">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="patient-age">Age (yrs) *</label>
+            <input id="patient-age" type="number" class="form-input" placeholder="35" min="1" max="120">
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="form-group">
+            <label class="form-label" for="patient-gender">Gender *</label>
+            <select id="patient-gender" class="form-select">
+              <option value="">Select…</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="patient-occupation">Occupation</label>
+            <input id="patient-occupation" type="text" class="form-input" placeholder="Farmer">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lifestyle -->
+    <div class="form-section">
+      <div class="form-section-header">
+        <div class="form-section-icon" style="background:#D1FAE5;">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="#10B981" style="width:16px;height:16px;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+        </div>
+        <span class="form-section-title">Lifestyle &amp; Comorbidities</span>
+      </div>
+      <div class="form-section-body">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="form-group">
+            <label class="form-label" for="smoking">Smoking Status</label>
+            <select id="smoking" class="form-select">
+              <option value="Never">Never</option>
+              <option value="Former">Former</option>
+              <option value="Current">Current</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="alcohol">Alcohol Use</label>
+            <select id="alcohol" class="form-select">
+              <option value="None">None</option>
+              <option value="Occasional">Occasional</option>
+              <option value="Regular">Regular</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex justify-between items-center" style="padding:12px 0;border-top:1px solid #F1F5F9;">
+          <div>
+            <div style="font-weight:600;font-size:14px;">Diabetes</div>
+            <div style="font-size:12px;color:var(--text-secondary);">Type I / Type II</div>
+          </div>
+          <label class="toggle"><input type="checkbox" id="diabetes"><div class="toggle-track"></div></label>
+        </div>
+        <div class="flex justify-between items-center" style="padding:12px 0;border-top:1px solid #F1F5F9;">
+          <div>
+            <div style="font-weight:600;font-size:14px;">Hypertension</div>
+            <div style="font-size:12px;color:var(--text-secondary);">Known history</div>
+          </div>
+          <label class="toggle"><input type="checkbox" id="hypertension"><div class="toggle-track"></div></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Arsenic Exposure -->
+    <div class="form-section">
+      <div class="form-section-header">
+        <div class="form-section-icon" style="background:#FEF3C7;">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="#F59E0B" style="width:16px;height:16px;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+        </div>
+        <span class="form-section-title">Arsenic Exposure History</span>
+      </div>
+      <div class="form-section-body">
+        <label class="form-label">Exposure Duration (years): <strong id="exposure-value">5</strong></label>
+        <input id="exposure-slider" type="range" class="form-slider" min="0" max="30" value="5" style="margin-top:8px;">
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);margin-top:4px;"><span>0 yrs</span><span>15 yrs</span><span>30 yrs</span></div>
+      </div>
+    </div>
+
+    <!-- Symptoms -->
+    <div class="form-section">
+      <div class="form-section-header">
+        <div class="form-section-icon" style="background:#FEE2E2;">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="#EF4444" style="width:16px;height:16px;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+        </div>
+        <span class="form-section-title">Presenting Symptoms</span>
+      </div>
+      <div class="form-section-body">
+        <div class="symptom-grid" id="symptoms-grid">
+          <!-- chips rendered by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Notes -->
+    <div class="form-section">
+      <div class="form-section-body">
+        <div class="form-group" style="margin:0;">
+          <label class="form-label" for="notes">Clinical Notes</label>
+          <textarea id="notes" class="form-input" rows="3" placeholder="Additional observations, referral details…" style="resize:vertical;"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div style="padding:16px;">
+      <button id="save-btn" class="btn btn-primary btn-block btn-lg">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/></svg>
+        Save &amp; Continue to Upload
+      </button>
+    </div>
+  </div>
+</div>
+<script type="module" src="js/register-patient.js"></script>
+</body>
+</html>
