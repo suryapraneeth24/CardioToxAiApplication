@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patients — CardioTox AI</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .patient-actions { display: flex; gap: 8px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+<div class="app-frame has-nav">
+  <div class="app-bar">
+    <a href="dashboard.html" class="back-btn">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+    </a>
+    <div><div class="app-bar-title">Patients</div><div class="app-bar-subtitle" id="patient-count">Loading…</div></div>
+  </div>
+
+  <div class="search-bar" style="position:relative;">
+    <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+    <input id="search-input" class="search-input" type="search" placeholder="Search patients by name…">
+  </div>
+
+  <div class="screen-content patient-list-grid" id="patient-list" style="background:var(--surface);">
+    <div class="empty-state"><div class="spinner" style="margin:0 auto 12px;"></div><span style="color:var(--text-muted);">Loading patients…</span></div>
+  </div>
+
+  <!-- FAB -->
+  <a href="register-patient.html" class="fab" title="Register New Patient">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+  </a>
+
+  <!-- Bottom Nav -->
+  <nav class="bottom-nav">
+    <div class="nav-item" onclick="location.href='dashboard.html'">
+      <div class="nav-item-indicator"></div>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+      <span>Home</span>
+    </div>
+    <div class="nav-item active" id="nav-patients">
+      <div class="nav-item-indicator"></div>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M1.5 8.67v8.58a3 3 0 003 3h15a3 3 0 003-3V8.67l-8.928 5.493a3 3 0 01-3.144 0L1.5 8.67z"/><path d="M22.5 6.908V6.75a3 3 0 00-3-3h-15a3 3 0 00-3 3v.158l9.714 5.978a1.5 1.5 0 001.572 0L22.5 6.908z"/></svg>
+      <span>Patients</span>
+    </div>
+    <div class="nav-item" onclick="location.href='patient-history.html'">
+      <div class="nav-item-indicator"></div>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      <span>History</span>
+    </div>
+    <div class="nav-item" onclick="location.href='settings.html'">
+      <div class="nav-item-indicator"></div>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+      <span>Settings</span>
+    </div>
+  </nav>
+
+  <!-- Delete Confirm Modal -->
+  <div class="modal-overlay" id="delete-modal">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="modal-title">Delete Patient?</div>
+      <p style="font-size:14px;color:var(--text-secondary);margin-bottom:20px;">This will permanently delete <strong id="delete-patient-name"></strong> and all associated records. This cannot be undone.</p>
+      <div style="display:flex;gap:12px;">
+        <button class="btn btn-outline btn-block" id="delete-cancel">Cancel</button>
+        <button class="btn btn-danger btn-block" id="delete-confirm">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="module" src="js/patients.js"></script>
+</body>
+</html>

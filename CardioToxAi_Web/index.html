@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CardioTox AI — Arsenic Cardiotoxicity Risk Platform</title>
+  <meta name="description" content="AI-powered arsenic-induced cardiotoxicity risk prediction platform for healthcare professionals.">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🫀</text></svg>">
+</head>
+<body>
+<div class="app-frame">
+  <div class="splash-screen" id="splash">
+    <div class="splash-logo">
+      <div class="splash-logo-ring-2"></div>
+      <div class="splash-logo-ring"></div>
+      <div class="splash-logo-inner" style="padding:14px;">
+        <img src="CardioToxAILogo.png" alt="CardioTox AI" style="width:100%; height:100%; object-fit:contain;">
+      </div>
+    </div>
+    <div>
+      <div class="splash-title text-center">CardioTox AI</div>
+      <div class="splash-subtitle text-center">Cardiotoxicity Risk Platform</div>
+    </div>
+    <div class="splash-dots">
+      <div class="splash-dot"></div>
+      <div class="splash-dot"></div>
+      <div class="splash-dot"></div>
+    </div>
+    <p style="font-size:12px;opacity:0.5;position:absolute;bottom:32px;">v1.0 — SIMATS Research</p>
+  </div>
+</div>
+<script type="module">
+  import { getSession } from './js/auth.js';
+  setTimeout(() => {
+    const s = getSession();
+    window.location.href = s ? 'dashboard.html' : 'login.html';
+  }, 2200);
+</script>
+</body>
+</html>

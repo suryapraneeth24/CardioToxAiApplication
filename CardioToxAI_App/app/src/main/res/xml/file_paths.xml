@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Share files in internal storage patient_documents subfolder -->
+    <files-path name="patient_documents" path="patient_documents/" />
+</paths>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload Reports — CardioTox AI</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- Tesseract.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <!-- PDF.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>if(typeof pdfjsLib !== 'undefined') pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';</script>
+  <style>
+    .upload-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 16px; }
+    .upload-zone { position: relative; }
+    .upload-zone input[type="file"] { position:absolute;inset:0;opacity:0;cursor:pointer;z-index:2; }
+    .step-progress { display:flex;align-items:center;padding:16px 20px; }
+    .step { display:flex;flex-direction:column;align-items:center;gap:4px;flex:1; }
+    .step-dot { width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;transition:var(--transition); }
+    .step-dot.done   { background:var(--primary);color:white; }
+    .step-dot.active { background:var(--primary-container);color:var(--primary);border:2px solid var(--primary); }
+    .step-dot.todo   { background:#F1F5F9;color:var(--text-muted); }
+    .step-line { flex:1;height:2px;background:#E2E8F0;margin-top:-14px; }
+    .step-line.done { background:var(--primary); }
+    .step-label { font-size:10px;color:var(--text-muted); }
+  </style>
+</head>
+<body>
+<div class="app-frame">
+  <div class="app-bar">
+    <button class="back-btn" onclick="history.back()">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+    </button>
+    <div><div class="app-bar-title">Upload Reports</div><div class="app-bar-subtitle">All 4 reports required</div></div>
+  </div>
+
+  <!-- Progress Steps -->
+  <div class="step-progress">
+    <div class="step">
+      <div class="step-dot done">✓</div>
+      <span class="step-label">Patient</span>
+    </div>
+    <div class="step-line done"></div>
+    <div class="step">
+      <div class="step-dot active">2</div>
+      <span class="step-label">Upload</span>
+    </div>
+    <div class="step-line todo"></div>
+    <div class="step">
+      <div class="step-dot todo">3</div>
+      <span class="step-label">Verify</span>
+    </div>
+    <div class="step-line todo"></div>
+    <div class="step">
+      <div class="step-dot todo">4</div>
+      <span class="step-label">Report</span>
+    </div>
+  </div>
+
+  <div class="alert alert-info" style="margin:0 16px 4px;">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+    <span>Upload PDF, JPEG, or PNG reports. OCR will extract values automatically.</span>
+  </div>
+
+  <div class="upload-grid">
+    <!-- ECG -->
+    <div>
+      <div class="upload-zone" id="zone-ECG">
+        <input type="file" id="file-ECG" accept=".pdf,.jpg,.jpeg,.png" aria-label="Upload ECG report">
+        <div class="upload-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.75 12h2.25l2.25-4.5 3 9 2.25-6 1.5 3h3"/></svg>
+        </div>
+        <div class="upload-title">ECG Report</div>
+        <div class="upload-subtitle">PDF · JPG · PNG</div>
+        <div class="upload-filename" id="name-ECG"></div>
+      </div>
+      <div id="status-ECG" style="font-size:11px;text-align:center;margin-top:4px;color:var(--text-muted);"></div>
+    </div>
+    <!-- Arsenic -->
+    <div>
+      <div class="upload-zone" id="zone-ARSENIC">
+        <input type="file" id="file-ARSENIC" accept=".pdf,.jpg,.jpeg,.png" aria-label="Upload blood arsenic report">
+        <div class="upload-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+        </div>
+        <div class="upload-title">Blood Arsenic</div>
+        <div class="upload-subtitle">PDF · JPG · PNG</div>
+        <div class="upload-filename" id="name-ARSENIC"></div>
+      </div>
+      <div id="status-ARSENIC" style="font-size:11px;text-align:center;margin-top:4px;color:var(--text-muted);"></div>
+    </div>
+    <!-- Biomarkers -->
+    <div>
+      <div class="upload-zone" id="zone-BIOMARKER">
+        <input type="file" id="file-BIOMARKER" accept=".pdf,.jpg,.jpeg,.png" aria-label="Upload cardiac biomarker report">
+        <div class="upload-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        </div>
+        <div class="upload-title">Cardiac Biomarkers</div>
+        <div class="upload-subtitle">PDF · JPG · PNG</div>
+        <div class="upload-filename" id="name-BIOMARKER"></div>
+      </div>
+      <div id="status-BIOMARKER" style="font-size:11px;text-align:center;margin-top:4px;color:var(--text-muted);"></div>
+    </div>
+    <!-- Echo -->
+    <div>
+      <div class="upload-zone" id="zone-ECHO">
+        <input type="file" id="file-ECHO" accept=".pdf,.jpg,.jpeg,.png" aria-label="Upload echocardiography report">
+        <div class="upload-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
+        </div>
+        <div class="upload-title">Echocardiography</div>
+        <div class="upload-subtitle">PDF · JPG · PNG</div>
+        <div class="upload-filename" id="name-ECHO"></div>
+      </div>
+      <div id="status-ECHO" style="font-size:11px;text-align:center;margin-top:4px;color:var(--text-muted);"></div>
+    </div>
+  </div>
+
+  <!-- Progress indicator -->
+  <div style="padding:4px 16px 16px;">
+    <div class="flex justify-between mb-3 items-center">
+      <span style="font-size:14px;font-weight:600;color:var(--text-primary);">Upload Progress</span>
+      <span id="upload-count" style="font-size:14px;font-weight:700;color:var(--primary);">0 / 4</span>
+    </div>
+    <div class="progress-bar" style="height:10px;">
+      <div class="progress-bar-fill" id="upload-progress" style="width:0%;background:linear-gradient(90deg,var(--primary-light),var(--primary-dark));"></div>
+    </div>
+  </div>
+
+  <div style="padding:0 16px 32px;">
+    <button id="proceed-btn" class="btn btn-primary btn-block btn-lg" disabled>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+      Proceed to OCR Analysis
+    </button>
+  </div>
+
+  <!-- Relevance warning modal -->
+  <div class="modal-overlay" id="relevance-modal">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div style="text-align:center;margin-bottom:16px;">
+        <div style="width:56px;height:56px;border-radius:50%;background:#FEF3C7;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="#F59E0B" style="width:28px;height:28px;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+        </div>
+        <div class="modal-title" style="text-align:center;">Possible Mismatch</div>
+      </div>
+      <p id="relevance-msg" style="font-size:14px;color:var(--text-secondary);text-align:center;margin-bottom:20px;"></p>
+      <div style="display:flex;">
+        <button class="btn btn-primary btn-block" id="relevance-reselect">Choose Another File</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="module" src="js/upload-reports.js"></script>
+</body>
+</html>

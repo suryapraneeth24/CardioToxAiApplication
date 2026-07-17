@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OCR Verification — CardioTox AI</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .verify-card { background:var(--surface);border:1px solid var(--card-border);border-radius:var(--radius-lg);margin:10px 16px;overflow:hidden; }
+    .verify-card-header { padding:12px 16px;border-bottom:1px solid #F1F5F9;display:flex;align-items:center;gap:10px;background:var(--bg); }
+    .verify-card-body { padding:14px 16px;display:grid;grid-template-columns:1fr 1fr;gap:12px; }
+    .field-label { font-size:11px;font-weight:700;color:var(--text-secondary);letter-spacing:0.05em;text-transform:uppercase;margin-bottom:4px; }
+    .field-badge { position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:10px;font-weight:700;padding:2px 6px;border-radius:8px; }
+    .field-computed { background:#D1FAE5;color:#065F46; }
+  </style>
+</head>
+<body>
+<div class="app-frame">
+  <div class="app-bar">
+    <button class="back-btn" onclick="history.back()">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+    </button>
+    <div><div class="app-bar-title">Verify Extracted Values</div><div class="app-bar-subtitle">Review and correct if needed</div></div>
+  </div>
+
+  <!-- Alerts -->
+  <div id="bazett-banner" class="alert alert-info hidden" style="margin:12px 16px 0;">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 11h.01M12 11h.01M15 11h.01M9 14h.01M12 14h.01M15 14h.01M4 7h16a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V8a1 1 0 011-1z"/></svg>
+    <span id="bazett-text"></span>
+  </div>
+  <div id="missing-banner" class="alert alert-warning hidden" style="margin:12px 16px 0;">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+    <span id="missing-text"></span>
+  </div>
+
+  <div class="verify-grid">
+    <!-- ECG Values -->
+    <div class="verify-card">
+      <div class="verify-card-header">
+        <div style="width:28px;height:28px;border-radius:8px;background:#EDE9FE;display:flex;align-items:center;justify-content:center;">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="#7C3AED" style="width:14px;height:14px;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.75 12h2.25l2.25-4.5 3 9 2.25-6 1.5 3h3"/></svg>
+        </div>
+        <span style="font-weight:700;font-size:14px;">ECG Parameters</span>
+      </div>
+      <div class="verify-card-body">
+        <div>
+          <div class="field-label">Heart Rate (bpm) *</div>
+          <div style="position:relative;">
+            <input id="f-heartRate" type="number" class="form-input" placeholder="e.g. 75" step="1">
+          </div>
+        </div>
+        <div>
+          <div class="field-label">QTc (ms) *</div>
+          <div style="position:relative;">
+            <input id="f-qtc" type="number" class="form-input" placeholder="e.g. 420" step="1">
+            <span id="qtc-badge" class="field-badge field-computed hidden">Bazett</span>
+          </div>
+        </div>
+        <div>
+          <div class="field-label">QT Interval (ms)</div>
+          <input id="f-qtInterval" type="number" class="form-input" placeholder="e.g. 380" step="1">
+        </div>
+        <div>
+          <div class="field-label">PR Interval (ms)</div>
+          <input id="f-prInterval" type="number" class="form-input" placeholder="e.g. 160" step="1">
+        </div>
+        <div>
+          <div class="field-label">QRS Duration (ms)</div>
+          <input id="f-qrsDuration" type="number" class="form-input" placeholder="e.g. 90" step="1">
+        </div>
+        <div>
+          <div class="field-label">Rhythm</div>
+          <input id="f-rhythm" type="text" class="form-input" placeholder="e.g. Sinus">
+        </div>
+      </div>
+    </div>
+
+    <!-- Arsenic Values -->
+    <div class="verify-card">
+      <div class="verify-card-header">
+        <div style="width:28px;height:28px;border-radius:8px;background:#FEF3C7;display:flex;align-items:center;justify-content:center;">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="#F59E0B" style="width:14px;height:14px;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547"/></svg>
+        </div>
+        <span style="font-weight:700;font-size:14px;">Blood Arsenic</span>
+      </div>
+      <div class="verify-card-body">
+        <div>
+          <div class="field-label">Blood Arsenic (µg/L) *</div>
+          <input id="f-bloodArsenic" type="number" class="form-input" placeholder="e.g. 12.5" step="0.1">
+        </div>
+        <div>
+          <div class="field-label">Urine Arsenic (µg/L)</div>
+          <input id="f-urineArsenic" type="number" class="form-input" placeholder="e.g. 80" step="0.1">
+        </div>
+      </div>
+    </div>
+
+    <!-- Biomarkers -->
+    <div class="verify-card">
+      <div class="verify-card-header">
+        <div style="width:28px;height:28px;border-radius:8px;background:#FEE2E2;display:flex;align-items:center;justify-content:center;">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="#EF4444" style="width:14px;height:14px;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18"/></svg>
+        </div>
+        <span style="font-weight:700;font-size:14px;">Cardiac Biomarkers</span>
+      </div>
+      <div class="verify-card-body">
+        <div>
+          <div class="field-label">Troponin I (ng/mL) *</div>
+          <input id="f-troponinI" type="number" class="form-input" placeholder="e.g. 0.02" step="0.001">
+        </div>
+        <div>
+          <div class="field-label">CK-MB (U/L) *</div>
+          <input id="f-ckMb" type="number" class="form-input" placeholder="e.g. 18" step="0.1">
+        </div>
+        <div>
+          <div class="field-label">BNP (pg/mL)</div>
+          <input id="f-bnp" type="number" class="form-input" placeholder="e.g. 100" step="1">
+        </div>
+        <div>
+          <div class="field-label">Troponin T (ng/mL)</div>
+          <input id="f-troponinT" type="number" class="form-input" placeholder="e.g. 0.01" step="0.001">
+        </div>
+      </div>
+    </div>
+
+    <!-- Echo Values -->
+    <div class="verify-card">
+      <div class="verify-card-header">
+        <div style="width:28px;height:28px;border-radius:8px;background:#D1FAE5;display:flex;align-items:center;justify-content:center;">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="#10B981" style="width:14px;height:14px;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
+        </div>
+        <span style="font-weight:700;font-size:14px;">Echocardiography</span>
+      </div>
+      <div class="verify-card-body">
+        <div>
+          <div class="field-label">LVEF (%) *</div>
+          <input id="f-lvef" type="number" class="form-input" placeholder="e.g. 60" min="0" max="100" step="1">
+        </div>
+        <div>
+          <div class="field-label">Wall Motion</div>
+          <input id="f-wallMotion" type="text" class="form-input" placeholder="Normal">
+        </div>
+        <div style="grid-column:span 2;">
+          <div class="field-label">Valve Status</div>
+          <input id="f-valveStatus" type="text" class="form-input" placeholder="No significant abnormality">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding: 16px 40px 48px;">
+      <button id="run-analysis-btn" class="btn btn-primary btn-block btn-lg" disabled>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+        Run AI Analysis
+      </button>
+    </div>
+  </div>
+</div>
+<script type="module" src="js/ocr-verify.js"></script>
+</body>
+</html>

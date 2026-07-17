@@ -1,0 +1,656 @@
+253 WindowOnBackDispatcher  com.simats.cardiotoxai               W  OnBackInvokedCallback is not enabled for the application.
+                                                                                                    Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+2026-07-13 17:22:05.707 27253-27253 ScrollOpti...neManager] com.simats.cardiotoxai               D  updateCurrentActivity: mCurrentActivityName=com.simats.cardiotoxai.MainActivity, isOptEnable=true, isAnimAheadEnable=true, isFrameInsertEnable=true, InsertNum=1, isEnabledForScrollChanged=false
+2026-07-13 17:22:05.707 27253-27253 ActivityThread          com.simats.cardiotoxai               D  ComponentInfo{com.simats.cardiotoxai/com.simats.cardiotoxai.MainActivity} checkFinished=false 2
+2026-07-13 17:22:05.707 27253-27253 ResourcesManagerExtImpl com.simats.cardiotoxai               D  applyConfigurationToAppResourcesLocked app.getDisplayId() return callback.displayId:-1
+2026-07-13 17:22:05.710 27253-27253 ViewRootImplExtImpl     com.simats.cardiotoxai               D  wrapConfigInfoIntoFlags rotation=0, smallestScreenWidthDp=360, relayoutAsync=false, newFlags=23592960, title=com.simats.cardiotoxai/com.simats.cardiotoxai.MainActivity
+2026-07-13 17:22:05.779 27253-27253 VRI[MainActivity]       com.simats.cardiotoxai               D  relayoutWindow result, sizeChanged:false, surfaceControlChanged:false, transformHintChanged:false, mSurfaceSize:Point(1080, 2412), mLastSurfaceSize:Point(1080, 2412), mWidth:1080, mHeight:2412, requestedWidth:1080, requestedHeight:2412, transformHint:0, lastTransformHint:0, installOrientation:0, displayRotation:0, isSurfaceValid:true, attr.flag:-2122252032, useBlast:true, tmpFrames:ClientWindowFrames{frame=[0,0][1080,2412] display=[0,0][1080,2412] parentFrame=[0,0][0,0]}
+2026-07-13 17:22:05.779 27253-27253 VRI[MainActivity]       com.simats.cardiotoxai               W  updateBlastSurfaceIfNeeded, surfaceSize:Point(1080, 2412), lastSurfaceSize:Point(1080, 2412), format:-1, blastBufferQueue:null
+2026-07-13 17:22:05.779 27253-27253 BufferQueueConsumer     com.simats.cardiotoxai               D  [](id:6a750000000d,api:0,p:-1,c:27253) connect: controlledByApp=false
+2026-07-13 17:22:05.784 27253-27287 BufferQueueProducer     com.simats.cardiotoxai               D  [VRI[MainActivity]#13(BLAST Consumer)13](id:6a750000000d,api:1,p:27253,c:27253) connect: api=1 producerControlledByApp=true
+2026-07-13 17:22:05.784 27253-27287 OpenGLRenderer          com.simats.cardiotoxai               E  Unable to match the desired swap behavior.
+2026-07-13 17:22:05.785 27253-27253 SurfaceControl          com.simats.cardiotoxai               I   setExtendedRangeBrightness sc=Surface(name=com.simats.cardiotoxai/com.simats.cardiotoxai.MainActivity)/@0x41b15ef,currentBufferRatio=1.0,desiredRatio=1.0
+2026-07-13 17:22:05.847 27253-27287 BLASTBufferQueue        com.simats.cardiotoxai               D  [VRI[MainActivity]#13](f:0,a:1) acquireNextBufferLocked size=1080x2412 mFrameNumber=1 applyTransaction=true mTimestamp=627106552602077(auto) mPendingTransactions.size=0 graphicBufferId=117050743717943 transform=0
+2026-07-13 17:22:05.847 27253-27287 VRI[MainActivity]       com.simats.cardiotoxai               D  Received frameCommittedCallback lastAttemptedDrawFrameNum=1 didProduceBuffer=true syncBuffer=false
+2026-07-13 17:22:05.848 27253-27253 VRI[MainActivity]       com.simats.cardiotoxai               D  draw finished.
+2026-07-13 17:22:05.848 27253-27253 VRI[MainActivity]       com.simats.cardiotoxai               D  reportDrawFinished
+2026-07-13 17:22:05.849 27253-27253 ViewRootImplExtImpl     com.simats.cardiotoxai               D  setMaxDequeuedBufferCount: 2
+2026-07-13 17:22:05.851 27253-27253 Quality                 com.simats.cardiotoxai               I  Skipped: false 8 cost 66.68753 refreshRate 8327762 bit true processName com.simats.cardiotoxai
+2026-07-13 17:22:06.285 27253-27253 VRI[MainActivity]       com.simats.cardiotoxai               W  handleResized abandoned!
+2026-07-13 17:22:06.300 27253-27253 VRI[MainActivity]       com.simats.cardiotoxai               D  onFocusEvent true
+2026-07-13 17:22:07.302 27253-27308 OplusScrollToTopManager com.simats.cardiotoxai               D  com.simats.cardiotoxai/com.simats.cardiotoxai.MainActivity,This DecorView@71b9f6f[MainActivity] change focus to true
+2026-07-13 17:22:10.640 27253-27253 Activity                com.simats.cardiotoxai               D  dispatchKeyEvent to com.simats.cardiotoxai.MainActivity@1a9d477 will call onBackPressed
+2026-07-13 17:22:10.878 27253-27253 Quality                 com.simats.cardiotoxai               I  Skipped: false 11 cost 190.08008 refreshRate 16650862 bit true processName com.simats.cardiotoxai
+2026-07-13 17:22:11.451 27253-27253 Quality                 com.simats.cardiotoxai               I  Skipped: false 1 cost 30.394005 refreshRate 16659460 bit true processName com.simats.cardiotoxai
+2026-07-13 17:22:12.722 27253-27253 ViewRootImplExtImpl     com.simats.cardiotoxai               D  the up motion event handled by client, just return
+2026-07-13 17:22:14.655 27253-27253 ViewRootImplExtImpl     com.simats.cardiotoxai               D  the up motion event handled by client, just return
+2026-07-13 17:22:21.057 27253-27253 Activity                com.simats.cardiotoxai               D  dispatchKeyEvent to com.simats.cardiotoxai.MainActivity@1a9d477 will call onBackPressed
+2026-07-13 17:22:21.212 27253-27253 Quality                 com.simats.cardiotoxai               I  Skipped: false 6 cost 116.26183 refreshRate 16649472 bit true processName com.simats.cardiotoxai
+2026-07-13 17:22:21.896 27253-27253 Quality                 com.simats.cardiotoxai               I  Skipped: false 4 cost 67.66611 refreshRate 16649339 bit true processName com.simats.cardiotoxai
+2026-07-13 17:22:24.073 27253-27253 ViewRootImplExtImpl     com.simats.cardiotoxai               D  the up motion event handled by client, just return
+2026-07-13 17:22:24.074 27253-27253 Quality                 com.simats.cardiotoxai               I  Skipped: true 2 cost 47.313747 refreshRate 16651460 bit true processName com.simats.cardiotoxai
+2026-07-13 17:22:24.088 27253-27253 WindowOnBackDispatcher  com.simats.cardiotoxai               W  OnBackInvokedCallback is not enabled for the application.
+                                                                                                    Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+2026-07-13 17:22:24.185 27253-27253 Quality                 com.simats.cardiotoxai               I  Skipped: false 5 cost 91.86659 refreshRate 16651590 bit true processName com.simats.cardiotoxai
+2026-07-13 17:22:24.870 27253-27253 Quality                 com.simats.cardiotoxai               I  Skipped: false 2 cost 44.326904 refreshRate 16651201 bit true processName com.simats.cardiotoxai
+2026-07-13 17:22:26.333 27253-27253 Activity                com.simats.cardiotoxai               D  dispatchKeyEvent to com.simats.cardiotoxai.MainActivity@1a9d477 will call onBackPressed
+2026-07-13 17:22:26.463 27253-27253 Quality                 com.simats.cardiotoxai               I  Skipped: false 5 cost 88.94355 refreshRate 16652948 bit true processName com.simats.cardiotoxai
+2026-07-13 17:22:27.138 27253-27253 Quality                 com.simats.cardiotoxai               I  Skipped: false 1 cost 31.344276 refreshRate 16650845 bit true processName com.simats.cardiotoxai
+2026-07-13 17:22:29.480 27253-27253 ViewRootImplExtImpl     com.simats.cardiotoxai               D  the up motion event handled by client, just return
+2026-07-13 17:22:29.497 27253-27253 WindowOnBackDispatcher  com.simats.cardiotoxai               W  OnBackInvokedCallback is not enabled for the application.
+                                                                                                    Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+2026-07-13 17:22:29.667 27253-27253 Quality                 com.simats.cardiotoxai               I  Skipped: false 8 cost 145.7358 refreshRate 16652257 bit true processName com.simats.cardiotoxai
+2026-07-13 17:22:30.311 27253-27253 Quality                 com.simats.cardiotoxai               I  Skipped: false 2 cost 40.353794 refreshRate 16653982 bit true processName com.simats.cardiotoxai
+2026-07-13 17:22:30.756 27253-27253 ViewRootImplExtImpl     com.simats.cardiotoxai               D  the up motion event handled by client, just return
+2026-07-13 17:22:44.042 27253-27253 ViewRootImplExtImpl     com.simats.cardiotoxai               D  the up motion event handled by client, just return
+2026-07-13 17:22:57.192 27253-27253 ViewRootImplExtImpl     com.simats.cardiotoxai               D  the up motion event handled by client, just return
+2026-07-13 17:23:12.587 27253-27253 callGcSupression        com.simats.cardiotoxai               D  java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.Object java.lang.reflect.Method.invoke(java.lang.Object, java.lang.Object[])' on a null object reference
+2026-07-13 17:23:12.589 27253-27253 callGcSupression        com.simats.cardiotoxai               D  java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.Object java.lang.reflect.Method.invoke(java.lang.Object, java.lang.Object[])' on a null object reference
+2026-07-13 17:23:12.589 27253-27253 ScrollOpti...neManager] com.simats.cardiotoxai               D  updateCurrentActivity: mCurrentActivityName=null, isOptEnable=true, isAnimAheadEnable=true, isFrameInsertEnable=true, InsertNum=1, isEnabledForScrollChanged=false
+2026-07-13 17:23:12.614 27253-5194  VRI[MainActivity]       com.simats.cardiotoxai               D  dispatchAppVisibility visible:false
+2026-07-13 17:23:12.666 27253-27253 OpenGLRenderer          com.simats.cardiotoxai               D  RenderProxy::destroy: this=0xb40000759646da00, mContext=0xb400007596561dc0
+2026-07-13 17:23:12.667 27253-27287 OpenGLRenderer          com.simats.cardiotoxai               D  SkiaOpenGLPipeline::setSurface: this=0xb4000075b26f50c0, surface=NULL
+2026-07-13 17:23:12.670 27253-27287 BufferQueueProducer     com.simats.cardiotoxai               D  [VRI[MainActivity]#13(BLAST Consumer)13](id:6a750000000d,api:1,p:27253,c:27253) disconnect: api 1
+2026-07-13 17:23:12.675 27253-27253 ViewRootImplExtImpl     com.simats.cardiotoxai               D  wrapConfigInfoIntoFlags rotation=0, smallestScreenWidthDp=360, relayoutAsync=false, newFlags=23592960, title=com.simats.cardiotoxai/com.simats.cardiotoxai.MainActivity
+2026-07-13 17:23:12.727 27253-27253 VRI[MainActivity]       com.simats.cardiotoxai               D  relayoutWindow result, sizeChanged:false, surfaceControlChanged:true, transformHintChanged:false, mSurfaceSize:Point(1080, 2412), mLastSurfaceSize:Point(1080, 2412), mWidth:1080, mHeight:2412, requestedWidth:1080, requestedHeight:2412, transformHint:0, lastTransformHint:0, installOrientation:0, displayRotation:0, isSurfaceValid:false, attr.flag:-2122252032, useBlast:true, tmpFrames:ClientWindowFrames{frame=[0,0][1080,2412] display=[0,0][1080,2412] parentFrame=[0,0][0,0]}
+2026-07-13 17:23:12.728 27253-27253 BLASTBufferQueue        com.simats.cardiotoxai               D  [VRI[MainActivity]#13](f:0,a:2) destructor()
+2026-07-13 17:23:12.728 27253-27253 BufferQueueConsumer     com.simats.cardiotoxai               D  [VRI[MainActivity]#13(BLAST Consumer)13](id:6a750000000d,api:0,p:-1,c:27253) disconnect
+2026-07-13 17:23:12.738 27253-27253 callGcSupression        com.simats.cardiotoxai               D  java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.Object java.lang.reflect.Method.invoke(java.lang.Object, java.lang.Object[])' on a null object reference
+2026-07-13 17:23:12.745 27253-27253 VRI[MainActivity]       com.simats.cardiotoxai               D  setWindowStopped stopped:true
+2026-07-13 17:23:13.009 27253-27253 VRI[MainActivity]       com.simats.cardiotoxai               D  onFocusEvent false
+2026-07-13 17:23:14.015 27253-27308 OplusScrollToTopManager com.simats.cardiotoxai               D  com.simats.cardiotoxai/com.simats.cardiotoxai.MainActivity,This DecorView@71b9f6f[MainActivity] change focus to false
+2026-07-13 17:23:54.988 27253-12323 VRI[MainActivity]       com.simats.cardiotoxai               D  dispatchAppVisibility visible:true
+2026-07-13 17:23:54.993 27253-27253 callGcSupression        com.simats.cardiotoxai               D  java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.Object java.lang.reflect.Method.invoke(java.lang.Object, java.lang.Object[])' on a null object reference
+2026-07-13 17:23:54.999 27253-27253 callGcSupression        com.simats.cardiotoxai               D  java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.Object java.lang.reflect.Method.invoke(java.lang.Object, java.lang.Object[])' on a null object reference
+2026-07-13 17:23:54.999 27253-27253 VRI[MainActivity]       com.simats.cardiotoxai               D  setWindowStopped stopped:false
+2026-07-13 17:23:55.000 27253-27253 WindowOnBackDispatcher  com.simats.cardiotoxai               W  OnBackInvokedCallback is not enabled for the application.
+                                                                                                    Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+2026-07-13 17:23:55.000 27253-27253 ScrollOpti...neManager] com.simats.cardiotoxai               D  updateCurrentActivity: mCurrentActivityName=com.simats.cardiotoxai.MainActivity, isOptEnable=true, isAnimAheadEnable=true, isFrameInsertEnable=true, InsertNum=1, isEnabledForScrollChanged=false
+2026-07-13 17:23:55.000 27253-27253 ActivityThread          com.simats.cardiotoxai               D  ComponentInfo{com.simats.cardiotoxai/com.simats.cardiotoxai.MainActivity} checkFinished=false 2
+2026-07-13 17:23:55.001 27253-27253 ResourcesManagerExtImpl com.simats.cardiotoxai               D  applyConfigurationToAppResourcesLocked app.getDisplayId() return callback.displayId:-1
+2026-07-13 17:23:55.007 27253-27253 ViewRootImplExtImpl     com.simats.cardiotoxai               D  wrapConfigInfoIntoFlags rotation=0, smallestScreenWidthDp=360, relayoutAsync=false, newFlags=23592960, title=com.simats.cardiotoxai/com.simats.cardiotoxai.MainActivity
+2026-07-13 17:23:55.028 27253-27253 VRI[MainActivity]       com.simats.cardiotoxai               D  relayoutWindow result, sizeChanged:false, surfaceControlChanged:false, transformHintChanged:false, mSurfaceSize:Point(1080, 2412), mLastSurfaceSize:Point(1080, 2412), mWidth:1080, mHeight:2412, requestedWidth:1080, requestedHeight:2412, transformHint:0, lastTransformHint:0, installOrientation:0, displayRotation:0, isSurfaceValid:true, attr.flag:-2122252032, useBlast:true, tmpFrames:ClientWindowFrames{frame=[0,0][1080,2412] display=[0,0][1080,2412] parentFrame=[0,0][0,0]}
+2026-07-13 17:23:55.028 27253-27253 VRI[MainActivity]       com.simats.cardiotoxai               W  updateBlastSurfaceIfNeeded, surfaceSize:Point(1080, 2412), lastSurfaceSize:Point(1080, 2412), format:-1, blastBufferQueue:null
+2026-07-13 17:23:55.028 27253-27253 BufferQueueConsumer     com.simats.cardiotoxai               D  [](id:6a750000000e,api:0,p:-1,c:27253) connect: controlledByApp=false
+2026-07-13 17:23:55.029 27253-27287 BufferQueueProducer     com.simats.cardiotoxai               D  [VRI[MainActivity]#14(BLAST Consumer)14](id:6a750000000e,api:1,p:27253,c:27253) connect: api=1 producerControlledByApp=true
+2026-07-13 17:23:55.029 27253-27287 OpenGLRenderer          com.simats.cardiotoxai               E  Unable to match the desired swap behavior.
+2026-07-13 17:23:55.039 27253-27253 SurfaceControl          com.simats.cardiotoxai               I   setExtendedRangeBrightness sc=Surface(name=com.simats.cardiotoxai/com.simats.cardiotoxai.MainActivity)/@0x41b15ef,currentBufferRatio=1.0,desiredRatio=1.0
+2026-07-13 17:23:55.059 27253-27287 BLASTBufferQueue        com.simats.cardiotoxai               D  [VRI[MainActivity]#14](f:0,a:1) acquireNextBufferLocked size=1080x2412 mFrameNumber=1 applyTransaction=true mTimestamp=627215764229379(auto) mPendingTransactions.size=0 graphicBufferId=117050743717947 transform=0
+2026-07-13 17:23:55.059 27253-27287 VRI[MainActivity]       com.simats.cardiotoxai               D  Received frameCommittedCallback lastAttemptedDrawFrameNum=1 didProduceBuffer=true syncBuffer=false
+2026-07-13 17:23:55.060 27253-27253 VRI[MainActivity]       com.simats.cardiotoxai               D  draw finished.
+2026-07-13 17:23:55.060 27253-27253 VRI[MainActivity]       com.simats.cardiotoxai               D  reportDrawFinished
+2026-07-13 17:23:55.061 27253-27253 ViewRootImplExtImpl     com.simats.cardiotoxai               D  setMaxDequeuedBufferCount: 2
+2026-07-13 17:23:55.062 27253-27253 VRI[MainActivity]       com.simats.cardiotoxai               W  handleResized, msg:5, frameChanged:false, configChanged:false, displayChanged:false, attachedFrameChanged:false, compatScaleChanged:false, pendingDragResizing=false
+2026-07-13 17:23:55.062 27253-27253 Quality                 com.simats.cardiotoxai               I  Skipped: false 2 cost 24.697737 refreshRate 8333495 bit true processName com.simats.cardiotoxai
+2026-07-13 17:23:55.063 27253-27253 ViewRootImplExtImpl     com.simats.cardiotoxai               D  wrapConfigInfoIntoFlags rotation=0, smallestScreenWidthDp=360, relayoutAsync=true, newFlags=23592960, title=com.simats.cardiotoxai/com.simats.cardiotoxai.MainActivity
+2026-07-13 17:23:55.063 27253-27253 VRI[MainActivity]       com.simats.cardiotoxai               D  relayoutWindow result, sizeChanged:false, surfaceControlChanged:false, transformHintChanged:false, mSurfaceSize:Point(1080, 2412), mLastSurfaceSize:Point(1080, 2412), mWidth:1080, mHeight:2412, requestedWidth:1080, requestedHeight:2412, transformHint:0, lastTransformHint:0, installOrientation:0, displayRotation:0, isSurfaceValid:true, attr.flag:-2122252032, useBlast:true, tmpFrames:ClientWindowFrames{frame=[0,0][1080,2412] display=[0,0][1080,2412] parentFrame=[0,0][1080,2412]}
+2026-07-13 17:23:55.063 27253-27253 VRI[MainActivity]       com.simats.cardiotoxai               W  updateBlastSurfaceIfNeeded, surfaceSize:Point(1080, 2412), lastSurfaceSize:Point(1080, 2412), format:-1, blastBufferQueue:android.graphics.BLASTBufferQueue@7a578e5
+2026-07-13 17:23:55.064 27253-27253 SurfaceControl          com.simats.cardiotoxai               I   setExtendedRangeBrightness sc=Surface(name=com.simats.cardiotoxai/com.simats.cardiotoxai.MainActivity)/@0x41b15ef,currentBufferRatio=1.0,desiredRatio=1.0
+2026-07-13 17:23:55.067 27253-27287 VRI[MainActivity]       com.simats.cardiotoxai               D  Received frameCommittedCallback lastAttemptedDrawFrameNum=2 didProduceBuffer=true syncBuffer=false
+2026-07-13 17:23:55.068 27253-27253 VRI[MainActivity]       com.simats.cardiotoxai               D  draw finished.
+2026-07-13 17:23:55.068 27253-27253 VRI[MainActivity]       com.simats.cardiotoxai               D  reportDrawFinished
+2026-07-13 17:23:55.216 27253-27253 VRI[MainActivity]       com.simats.cardiotoxai               D  onFocusEvent true
+2026-07-13 17:23:55.235 27253-27253 Quality                 com.simats.cardiotoxai               I  Skipped: true 1 cost 14.410601 refreshRate 8323836 bit true processName com.simats.cardiotoxai
+2026-07-13 17:23:55.259 27253-27253 Quality                 com.simats.cardiotoxai               I  Skipped: true 2 cost 22.334896 refreshRate 8333333 bit true processName com.simats.cardiotoxai
+2026-07-13 17:23:56.221 27253-27308 OplusScrollToTopManager com.simats.cardiotoxai               D  com.simats.cardiotoxai/com.simats.cardiotoxai.MainActivity,This DecorView@71b9f6f[MainActivity] change focus to true
+2026-07-13 17:23:58.213 27253-27253 Activity                com.simats.cardiotoxai               D  dispatchKeyEvent to com.simats.cardiotoxai.MainActivity@1a9d477 will call onBackPressed
+2026-07-13 17:23:58.367 27253-27253 Quality                 com.simats.cardiotoxai               I  Skipped: false 6 cost 113.10151 refreshRate 16666973 bit true processName com.simats.cardiotoxai
+2026-07-13 17:24:11.523 27253-27253 ViewRootImplExtImpl     com.simats.cardiotoxai               D  the up motion event handled by client, just return
+2026-07-13 17:24:24.601 27253-27253 ViewRootImplExtImpl     com.simats.cardiotoxai               D  the up motion event handled by client, just return
+2026-07-13 17:24:37.826 27253-27253 ViewRootImplExtImpl     com.simats.cardiotoxai               D  the up motion event handled by client, just return
+2026-07-13 17:24:50.837 27253-27253 ViewRootImplExtImpl     com.simats.cardiotoxai               D  the up motion event handled by client, just return
+2026-07-13 17:25:18.121  1920-3294  UAH_JNI                 system_server                        E  uah_event_acquire ! cmdId: 301 ,strPkg: pkgName:com.google.android.apps.wellbeing,type:2,activityName:null,isFocused:true|pkgName:com.simats.cardiotoxai,type:1,activityName:com.simats.cardiotoxai/.MainActivity,isFocused:false, strIdent: OplusUAwareService, timeout: -1
+2026-07-13 17:25:20.945 27253-27253 ViewRootImplExtImpl     com.simats.cardiotoxai               D  the up motion event handled by client, just return
+2026-07-13 17:25:20.947 27253-27253 Quality                 com.simats.cardiotoxai               I  Skipped: true 1 cost 20.067204 refreshRate 16651751 bit true processName com.simats.cardiotoxai
+2026-07-13 17:25:33.952 27253-27253 ViewRootImplExtImpl     com.simats.cardiotoxai               D  the up motion event handled by client, just return
+2026-07-13 17:25:47.108 27253-27253 ViewRootImplExtImpl     com.simats.cardiotoxai               D  the up motion event handled by client, just return
+---------------------------- PROCESS ENDED (27253) for package com.simats.cardiotoxai ----------------------------
+2026-07-13 17:25:59.951  2177-2177  OPLUS_KEVENT_RECORD     oplus_kevent                         E  OPLUS_KEVENT payload:10466,path@@/data/data/com.simats.cardiotoxai/code_cache/install_server-69b40b6c
+2026-07-13 17:26:01.011  1920-3294  UAH_JNI                 system_server                        E  uah_event_acquire ! cmdId: 1 ,strPkg: com.simats.cardiotoxai, strIdent: com.android.server.wm, timeout: 2000
+2026-07-13 17:26:01.251  1920-3294  UAH_JNI                 system_server                        E  uah_event_acquire ! cmdId: 0 ,strPkg: com.simats.cardiotoxai, strIdent: com.android.server.wm, timeout: 600
+---------------------------- PROCESS STARTED (13635) for package com.simats.cardiotoxai ----------------------------
+2026-07-13 17:26:01.663 13635-13635 libc                    com.simats.cardiotoxai               W  Access denied finding property "ro.odm.prev.product.name"
+2026-07-13 17:26:02.216 13635-13635 nativeloader            com.simats.cardiotoxai               D  Configuring clns-4 for other apk /data/app/~~8F4TAFKvAnBN4hbU4aBHvg==/com.simats.cardiotoxai-6V9t7pmXoiXiKvu3keQGmg==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~8F4TAFKvAnBN4hbU4aBHvg==/com.simats.cardiotoxai-6V9t7pmXoiXiKvu3keQGmg==/lib/arm64:/data/app/~~8F4TAFKvAnBN4hbU4aBHvg==/com.simats.cardiotoxai-6V9t7pmXoiXiKvu3keQGmg==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.simats.cardiotoxai
+2026-07-13 17:26:02.218 13635-13635 Quality                 com.simats.cardiotoxai               I  ActivityThread: createClassLoader delay 553 /data/app/~~8F4TAFKvAnBN4hbU4aBHvg==/com.simats.cardiotoxai-6V9t7pmXoiXiKvu3keQGmg==/base.apk 13635
+2026-07-13 17:26:02.220 13635-13635 Quality                 com.simats.cardiotoxai               I  ActivityThread: createOrUpdateClassLoaderLocked delay 556 com.simats.cardiotoxai 13635
+2026-07-13 17:26:02.229 13635-13635 nativeloader            com.simats.cardiotoxai               D  Load libframework-connectivity-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity.jar: ok
+2026-07-13 17:26:02.238 13635-13635 GraphicsEnvironment     com.simats.cardiotoxai               V  Currently set values for:
+2026-07-13 17:26:02.238 13635-13635 GraphicsEnvironment     com.simats.cardiotoxai               V    angle_gl_driver_selection_pkgs=[]
+2026-07-13 17:26:02.238 13635-13635 GraphicsEnvironment     com.simats.cardiotoxai               V    angle_gl_driver_selection_values=[]
+2026-07-13 17:26:02.238 13635-13635 GraphicsEnvironment     com.simats.cardiotoxai               V  ANGLE GameManagerService for com.simats.cardiotoxai: false
+2026-07-13 17:26:02.238 13635-13635 GraphicsEnvironment     com.simats.cardiotoxai               V  com.simats.cardiotoxai is not listed in per-application setting
+2026-07-13 17:26:02.239 13635-13635 GraphicsEnvironment     com.simats.cardiotoxai               V  Neither updatable production driver nor prerelease driver is supported.
+2026-07-13 17:26:02.245 13635-13635 ResourcesManagerExtImpl com.simats.cardiotoxai               D  applyConfigurationToAppResourcesLocked app.getDisplayId() return callback.displayId:-1
+2026-07-13 17:26:02.283 13635-13635 nativeloader            com.simats.cardiotoxai               D  Load libSchedAssistJni.so using system ns (caller=/system/framework/oplus-framework.jar): ok
+2026-07-13 17:26:02.283 13635-13635 ExtensionsLoader        com.simats.cardiotoxai               D  createInstance(64bit) : createExtendedFactory
+2026-07-13 17:26:02.284 13635-13635 ExtensionsLoader        com.simats.cardiotoxai               D  Opened libSchedAssistExtImpl.so
+2026-07-13 17:26:02.284 13635-13635 SchedAssist             com.simats.cardiotoxai               E  ofbOpen failed with error=No such file or directory
+2026-07-13 17:26:02.284 13635-13635 SchedAssist             com.simats.cardiotoxai               E  sysOpen failed with error=No such file or directory
+2026-07-13 17:26:02.284 13635-13635 SchedAssist             com.simats.cardiotoxai               E  sharedImFd failed with error=Permission denied
+2026-07-13 17:26:02.290 13635-13635 OplusGraphicsEvent      com.simats.cardiotoxai               D  OplusGraphicsEventListener create now!
+2026-07-13 17:26:02.292 13635-13635 OplusGraphicsEvent      com.simats.cardiotoxai               D  addEventListener success!
+2026-07-13 17:26:02.294  1920-3719  ScrollOpti...rfService] system_server                        E  isScrollOptimEnable: pkgName = com.simats.cardiotoxai, output = Bundle[{pre_anim_enable=true, frame_insert_list=null, frame_insert_default_num=1, scroll_changed_enable_list=null}]
+2026-07-13 17:26:02.294 13635-13635 ScrollOpti...igManager] com.simats.cardiotoxai               D  initOptConfig: pkg= com.simats.cardiotoxai, mOptEnable= true, mAnimAheadEnable= true, mInsertDefaultNum= 1, mFrameInsertEnableList= {}, mSCEnableList= []
+2026-07-13 17:26:02.300 13635-13635 Quality                 com.simats.cardiotoxai               I  ActivityThread: bindApplication delay 704 com.simats.cardiotoxai 13635
+2026-07-13 17:26:02.301 13635-13635 callGcSupression        com.simats.cardiotoxai               D  java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.Object java.lang.reflect.Method.invoke(java.lang.Object, java.lang.Object[])' on a null object reference
+2026-07-13 17:26:02.312 13635-13635 ResourcesManagerExtImpl com.simats.cardiotoxai               D  applyConfigurationToAppResourcesLocked app.getDisplayId() return callback.displayId:-1
+2026-07-13 17:26:02.319 13635-13833 ats.cardiotoxai         com.simats.cardiotoxai               E  Loaded layer handle (12550256793607086477) for layer /my_product/lib64/libcolorx-loader.so
+2026-07-13 17:26:02.319 13635-13833 ats.cardiotoxai         com.simats.cardiotoxai               E  Looking for entrypoint ColorX_Check
+2026-07-13 17:26:02.319 13635-13833 ats.cardiotoxai         com.simats.cardiotoxai               E  Found ColorX_Check for /my_product/lib64/libcolorx-loader.so
+2026-07-13 17:26:02.319 13635-13833 ats.cardiotoxai         com.simats.cardiotoxai               E  Check failed
+2026-07-13 17:26:02.347 13635-13635 oplus.andr...actoryImpl com.simats.cardiotoxai               I  Unknow feature:IOplusTextViewRTLUtilForUG
+2026-07-13 17:26:02.352 13635-13635 nativeloader            com.simats.cardiotoxai               D  Load liboplushwui_jni.so using system ns (caller=/system/framework/oplus-framework.jar): ok
+2026-07-13 17:26:02.427 13635-13635 ScrollOpti...neManager] com.simats.cardiotoxai               D  updateCurrentActivity: mCurrentActivityName=com.simats.cardiotoxai.MainActivity, isOptEnable=true, isAnimAheadEnable=true, isFrameInsertEnable=true, InsertNum=1, isEnabledForScrollChanged=false
+2026-07-13 17:26:02.427 13635-13635 ActivityThread          com.simats.cardiotoxai               D  ComponentInfo{com.simats.cardiotoxai/com.simats.cardiotoxai.MainActivity} checkFinished=false 2
+2026-07-13 17:26:02.428 13635-13635 ResourcesManagerExtImpl com.simats.cardiotoxai               D  applyConfigurationToAppResourcesLocked app.getDisplayId() return callback.displayId:-1
+2026-07-13 17:26:02.430 13635-13635 OplusInputMethodUtil    com.simats.cardiotoxai               D  init sDebug to false, init sDebugIme to false, init sAlwaysOn to false
+2026-07-13 17:26:02.430 13635-13635 OplusInputMethodUtil    com.simats.cardiotoxai               D  updateDebugToClass InputMethodManager.DEBUG = false
+2026-07-13 17:26:02.430 13635-13635 OplusInputMethodUtil    com.simats.cardiotoxai               D  updateDebugToClass ImeFocusController.DEBUG = false
+2026-07-13 17:26:02.430 13635-13635 OplusInputMethodUtil    com.simats.cardiotoxai               D  updateDebugToClass BaseInputConnection.DEBUG = false
+2026-07-13 17:26:02.435 13635-13635 ExtensionsLoader        com.simats.cardiotoxai               D  createInstance(64bit) : createExtendedFactory
+2026-07-13 17:26:02.435 13635-13635 ExtensionsLoader        com.simats.cardiotoxai               D  Opened libguiextimpl.so
+2026-07-13 17:26:02.436 13635-13635 nativeloader            com.simats.cardiotoxai               D  Load liboplusgui_jni.so using system ns (caller=/system/framework/oplus-framework.jar): ok
+2026-07-13 17:26:02.440 13635-13635 Compatibil...geReporter com.simats.cardiotoxai               D  Compat change id reported: 237531167; UID 10466; state: DISABLED
+2026-07-13 17:26:02.444 13635-13635 DynamicFra...igManager] com.simats.cardiotoxai               I  initFrameRateConfig: 
+                                                                                                    	levels: [120, 60]
+                                                                                                    	thresholds: [200]
+                                                                                                    	scrollbar fade frame rate: 0
+2026-07-13 17:26:02.444 13635-13635 DynamicFra...igManager] com.simats.cardiotoxai               I  FRTCConfigManager: FRTC_CAPABILITY = 120, package name = com.simats.cardiotoxai, WINDOW_ANIMATION_SPEED_RATE = 10, SCROLL_ANIMATION_SPEED_RATE = 20, MuitiWindowIdleFramerate = 60, PACKAGE_ENABLE = false
+2026-07-13 17:26:02.444 13635-13635 DynamicFra...ontroller] com.simats.cardiotoxai               I  init info: mPackageName = com.simats.cardiotoxai, mIsEnabled = false
+2026-07-13 17:26:02.444 13635-13635 WindowManager           com.simats.cardiotoxai               D  Add to mViews: DecorView@71b9f6f[MainActivity],pkg= com.simats.cardiotoxai
+2026-07-13 17:26:02.446 13635-13824 ExtensionsLoader        com.simats.cardiotoxai               D  createInstance(64bit) : createExtendedFactory
+2026-07-13 17:26:02.450 13635-13824 ExtensionsLoader        com.simats.cardiotoxai               D  Opened libhwuiextimpl.so
+2026-07-13 17:26:02.450 13635-13635 ExtensionsLoader        com.simats.cardiotoxai               D  createInstance(64bit) : createExtendedFactory
+2026-07-13 17:26:02.450 13635-13635 ExtensionsLoader        com.simats.cardiotoxai               D  Opened libSchedAssistExtImpl.so
+2026-07-13 17:26:02.467 13635-13635 InputEventReceiver      com.simats.cardiotoxai               D  Input log is disabled in InputEventReceiver.
+2026-07-13 17:26:02.468 13635-13635 callGcSupression        com.simats.cardiotoxai               D  java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.Object java.lang.reflect.Method.invoke(java.lang.Object, java.lang.Object[])' on a null object reference
+2026-07-13 17:26:02.468 13635-13635 ResourcesManagerExtImpl com.simats.cardiotoxai               D  applyConfigurationToAppResourcesLocked app.getDisplayId() return callback.displayId:-1
+2026-07-13 17:26:02.471 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 2 cost 43.744064 refreshRate 16667597 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:02.473 13635-13635 OplusBracketLog         com.simats.cardiotoxai               E  [OplusViewMirrorManager] updateHostViewRootIfNeeded, not support android.view.ViewRootImpl@f8fe881
+2026-07-13 17:26:02.691 13635-13635 Vibrator                com.simats.cardiotoxai               D  SystemVibrator Created
+2026-07-13 17:26:03.019 13635-13635 TFLiteEngine            com.simats.cardiotoxai               D  Initializing LiteRT Interpreter...
+2026-07-13 17:26:03.019 13635-13635 TFLiteEngine            com.simats.cardiotoxai               D  Opening asset file fd for: arsenic_cardiotoxicity_model.tflite
+2026-07-13 17:26:03.020 13635-13635 TFLiteEngine            com.simats.cardiotoxai               D  Mapping model file channel: start=72, len=20496
+2026-07-13 17:26:03.054 13635-13635 nativeloader            com.simats.cardiotoxai               D  Load /data/app/~~8F4TAFKvAnBN4hbU4aBHvg==/com.simats.cardiotoxai-6V9t7pmXoiXiKvu3keQGmg==/base.apk!/lib/arm64-v8a/libtensorflowlite_jni.so using class loader ns clns-4 (caller=/data/app/~~8F4TAFKvAnBN4hbU4aBHvg==/com.simats.cardiotoxai-6V9t7pmXoiXiKvu3keQGmg==/base.apk!classes13.dex): ok
+2026-07-13 17:26:03.055 13635-13635 TensorFlowLite          com.simats.cardiotoxai               I  Loaded native library: tensorflowlite_jni
+2026-07-13 17:26:03.056 13635-13635 nativeloader            com.simats.cardiotoxai               D  Load libtensorflowlite_jni_gms_client.so using class loader ns clns-4 (caller=/data/app/~~8F4TAFKvAnBN4hbU4aBHvg==/com.simats.cardiotoxai-6V9t7pmXoiXiKvu3keQGmg==/base.apk!classes13.dex): dlopen failed: library "libtensorflowlite_jni_gms_client.so" not found
+2026-07-13 17:26:03.057 13635-13635 TensorFlowLite          com.simats.cardiotoxai               I  Didn't load native library: tensorflowlite_jni_gms_client
+2026-07-13 17:26:03.087 13635-13635 tflite                  com.simats.cardiotoxai               I  Initialized TensorFlow Lite runtime.
+2026-07-13 17:26:03.088 13635-13635 libc                    com.simats.cardiotoxai               W  Access denied finding property "ro.hardware.chipname"
+2026-07-13 17:26:03.094 13635-13635 tflite                  com.simats.cardiotoxai               I  Created TensorFlow Lite XNNPACK delegate for CPU.
+2026-07-13 17:26:03.094 13635-13635 tflite                  com.simats.cardiotoxai               I  Replacing 4 out of 4 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for the whole graph.
+2026-07-13 17:26:03.099 13635-13635 TFLiteEngine            com.simats.cardiotoxai               I  LiteRT Model loaded successfully!
+2026-07-13 17:26:03.100 13635-13635 TFLiteEngine            com.simats.cardiotoxai               I  Model Input shape: [1, 28]
+2026-07-13 17:26:03.100 13635-13635 TFLiteEngine            com.simats.cardiotoxai               I  Model Output shape: [1, 5]
+2026-07-13 17:26:03.374 13635-13665 ats.cardiotoxai         com.simats.cardiotoxai               I  Compiler allocated 6194KB to compile void android.view.ViewRootImpl.performTraversals()
+2026-07-13 17:26:03.452 13635-13635 ViewRootImplExtImpl     com.simats.cardiotoxai               D  wrapConfigInfoIntoFlags rotation=0, smallestScreenWidthDp=360, relayoutAsync=false, newFlags=23592960, title=com.simats.cardiotoxai/com.simats.cardiotoxai.MainActivity
+2026-07-13 17:26:03.465 13635-13635 VRI[MainActivity]       com.simats.cardiotoxai               D  relayoutWindow result, sizeChanged:true, surfaceControlChanged:true, transformHintChanged:true, mSurfaceSize:Point(1080, 2412), mLastSurfaceSize:Point(0, 0), mWidth:-1, mHeight:-1, requestedWidth:1080, requestedHeight:2412, transformHint:0, lastTransformHint:-2147483648, installOrientation:0, displayRotation:0, isSurfaceValid:true, attr.flag:-2122252032, useBlast:true, tmpFrames:ClientWindowFrames{frame=[0,0][1080,2412] display=[0,0][1080,2412] parentFrame=[0,0][0,0]}
+2026-07-13 17:26:03.465 13635-13635 VRI[MainActivity]       com.simats.cardiotoxai               W  updateBlastSurfaceIfNeeded, surfaceSize:Point(1080, 2412), lastSurfaceSize:Point(0, 0), format:-1, blastBufferQueue:null
+2026-07-13 17:26:03.479 13635-13635 BufferQueueConsumer     com.simats.cardiotoxai               D  [](id:354300000000,api:0,p:-1,c:13635) connect: controlledByApp=false
+2026-07-13 17:26:03.481 13635-13635 ExtensionsLoader        com.simats.cardiotoxai               D  createInstance(64bit) : createExtendedFactory
+2026-07-13 17:26:03.481 13635-13635 ExtensionsLoader        com.simats.cardiotoxai               D  Opened libSchedAssistExtImpl.so
+2026-07-13 17:26:03.484 13635-13824 AdrenoGLES-0            com.simats.cardiotoxai               I  QUALCOMM build                   : e7626cbb06, If33672715f
+                                                                                                    Build Date                       : 01/24/23
+                                                                                                    OpenGL ES Shader Compiler Version: EV031.35.01.12
+                                                                                                    Local Branch                     : 
+                                                                                                    Remote Branch                    : refs/tags/AU_LINUX_ANDROID_LA.UM.9.14.11.00.00.571.148
+                                                                                                    Remote Branch                    : NONE
+                                                                                                    Reconstruct Branch               : NOTHING
+2026-07-13 17:26:03.484 13635-13824 AdrenoGLES-0            com.simats.cardiotoxai               I  Build Config                     : S P 10.0.7 AArch64
+2026-07-13 17:26:03.484 13635-13824 AdrenoGLES-0            com.simats.cardiotoxai               I  Driver Path                      : /vendor/lib64/egl/libGLESv2_adreno.so
+2026-07-13 17:26:03.490 13635-13824 AdrenoGLES-0            com.simats.cardiotoxai               I  PFP: 0x016ee201, ME: 0x00000000
+2026-07-13 17:26:03.524 13635-13824 BufferQueueProducer     com.simats.cardiotoxai               D  [VRI[MainActivity]#0(BLAST Consumer)0](id:354300000000,api:1,p:13635,c:13635) connect: api=1 producerControlledByApp=true
+2026-07-13 17:26:03.525 13635-13824 OpenGLRenderer          com.simats.cardiotoxai               E  Unable to match the desired swap behavior.
+2026-07-13 17:26:03.525 13635-13635 SurfaceControl          com.simats.cardiotoxai               I   setExtendedRangeBrightness sc=Surface(name=com.simats.cardiotoxai/com.simats.cardiotoxai.MainActivity)/@0x41b15ef,currentBufferRatio=1.0,desiredRatio=1.0
+2026-07-13 17:26:03.557 13635-13824 BLASTBufferQueue        com.simats.cardiotoxai               D  [VRI[MainActivity]#0](f:0,a:1) acquireNextBufferLocked size=1080x2412 mFrameNumber=1 applyTransaction=true mTimestamp=627344262412976(auto) mPendingTransactions.size=0 graphicBufferId=58561879080962 transform=0
+2026-07-13 17:26:03.557 13635-13824 VRI[MainActivity]       com.simats.cardiotoxai               D  Received frameCommittedCallback lastAttemptedDrawFrameNum=1 didProduceBuffer=true syncBuffer=false
+2026-07-13 17:26:03.557 13635-13635 VRI[MainActivity]       com.simats.cardiotoxai               D  draw finished.
+2026-07-13 17:26:03.557 13635-13635 VRI[MainActivity]       com.simats.cardiotoxai               D  reportDrawFinished
+2026-07-13 17:26:03.558 13635-13635 ViewRootImplExtImpl     com.simats.cardiotoxai               D  setMaxDequeuedBufferCount: 2
+2026-07-13 17:26:03.558 13635-13635 Quality                 com.simats.cardiotoxai               I  ActivityThread: doFrame delay 1087 com.simats.cardiotoxai 13635
+2026-07-13 17:26:03.560 13635-13767 Quality                 com.simats.cardiotoxai               I  Blocked msg = Package name: com.simats.cardiotoxai [ schedGroup: 5 schedPolicy: 0 ] process the message: { when=-1s263ms what=0 target=android.view.Choreographer$FrameHandler callback=android.view.Choreographer$FrameDisplayEventReceiver } took 1087 ms
+2026-07-13 17:26:03.566 13635-13726 OpenGLRenderer          com.simats.cardiotoxai               I  Davey! duration=1266ms; Flags=1, FrameTimelineVsyncId=201181260, IntendedVsync=627343001619375, Vsync=627343168295345, InputEventId=0, HandleInputStart=627343178090112, AnimationStart=627343178101883, PerformTraversalsStart=627343178251779, DrawStart=627344231460684, FrameDeadline=627343018286041, FrameInterval=627343177178810, FrameStartTime=16667597, SyncQueued=627344244815059, SyncStart=627344245345580, IssueDrawCommandsStart=627344248735684, SwapBuffers=627344262058862, FrameCompleted=627344268850580, DequeueBufferDuration=16770, QueueBufferDuration=537708, GpuCompleted=627344268850580, SwapBuffersCompleted=627344263068445, DisplayPresentTime=7310595060589816681, CommandSubmissionCompleted=627344262058862, 
+2026-07-13 17:26:03.574 13635-13635 Choreographer           com.simats.cardiotoxai               I  Skipped 62 frames!  The application may be doing too much work on its main thread.
+2026-07-13 17:26:03.574 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 62 cost 1045.4517 refreshRate 16666063 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:03.585 13635-13635 VRI[MainActivity]       com.simats.cardiotoxai               D  onFocusEvent true
+2026-07-13 17:26:03.587 13635-13635 VRI[MainActivity]       com.simats.cardiotoxai               W  handleResized, msg:5, frameChanged:false, configChanged:false, displayChanged:false, attachedFrameChanged:false, compatScaleChanged:false, pendingDragResizing=false
+2026-07-13 17:26:03.614 13635-13824 VRI[MainActivity]       com.simats.cardiotoxai               D  Received frameCommittedCallback lastAttemptedDrawFrameNum=2 didProduceBuffer=true syncBuffer=false
+2026-07-13 17:26:03.615 13635-13635 VRI[MainActivity]       com.simats.cardiotoxai               D  draw finished.
+2026-07-13 17:26:03.615 13635-13635 VRI[MainActivity]       com.simats.cardiotoxai               D  reportDrawFinished
+2026-07-13 17:26:03.632 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 2 cost 36.57825 refreshRate 16669629 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:03.696 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: true 1 cost 16.934982 refreshRate 16665971 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:03.775 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: true 1 cost 29.434746 refreshRate 16663043 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:03.917 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: true 1 cost 21.912298 refreshRate 16666626 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:03.996 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: true 1 cost 17.365734 refreshRate 16669091 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:04.067 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: true 2 cost 38.083984 refreshRate 16668277 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:04.132 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: true 1 cost 20.032028 refreshRate 16669816 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:04.165 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: true 1 cost 19.742676 refreshRate 16672633 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:04.258 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: true 2 cost 46.138443 refreshRate 16668718 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:04.302 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: true 1 cost 22.751371 refreshRate 16665369 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:04.619 13635-13896 OplusScrollToTopManager com.simats.cardiotoxai               D  com.simats.cardiotoxai/com.simats.cardiotoxai.MainActivity,This DecorView@71b9f6f[MainActivity] change focus to true
+2026-07-13 17:26:07.113 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: true 1 cost 17.688108 refreshRate 16666583 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:07.249 13635-13635 Compatibil...geReporter com.simats.cardiotoxai               D  Compat change id reported: 289878283; UID 10466; state: ENABLED
+2026-07-13 17:26:07.445 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 18 cost 316.51407 refreshRate 16664407 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:07.880 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 1 cost 17.503155 refreshRate 16664914 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:08.164 13635-13979 ProfileInstaller        com.simats.cardiotoxai               D  Installing profile for com.simats.cardiotoxai
+2026-07-13 17:26:09.034 13635-13635 OplusInput...erInternal com.simats.cardiotoxai               D  get inputMethodManager extension: com.android.internal.view.IInputMethodManager$Stub$Proxy@a39c402
+2026-07-13 17:26:09.036 13635-13635 ViewRootImplExtImpl     com.simats.cardiotoxai               D  the up motion event handled by client, just return
+2026-07-13 17:26:10.148 13635-13635 ViewRootImplExtImpl     com.simats.cardiotoxai               D  the up motion event handled by client, just return
+2026-07-13 17:26:10.177 13635-13635 WindowOnBackDispatcher  com.simats.cardiotoxai               W  OnBackInvokedCallback is not enabled for the application.
+                                                                                                    Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+2026-07-13 17:26:10.490 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 17 cost 295.13937 refreshRate 16666122 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:10.524 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 1 cost 28.366222 refreshRate 16666349 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:10.972 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 2 cost 43.752354 refreshRate 16665090 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:11.208 13635-13635 ViewRootImplExtImpl     com.simats.cardiotoxai               D  the up motion event handled by client, just return
+2026-07-13 17:26:11.219 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 2 cost 40.520035 refreshRate 16665938 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:11.280 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:f476df41: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT_BY_INSETS_API
+2026-07-13 17:26:11.280 13635-13635 InsetsController        com.simats.cardiotoxai               D  show(ime(), fromIme=false)
+2026-07-13 17:26:11.281 13635-13635 InputMethodManager      com.simats.cardiotoxai               D  showSoftInput() view=androidx.compose.ui.platform.AndroidComposeView{f731e57 VFED..... .F....ID 0,0-1080,2412 aid=1073741824 viewInfo = } flags=0 reason=SHOW_SOFT_INPUT_BY_INSETS_API
+2026-07-13 17:26:11.307 13635-13681 System                  com.simats.cardiotoxai               W  A resource failed to call close. 
+2026-07-13 17:26:11.308 13635-13681 System                  com.simats.cardiotoxai               W  A resource failed to call MemoryIntArray.close. 
+2026-07-13 17:26:11.310 13635-13635 ViewExtract             com.simats.cardiotoxai               D  [OplusViewExtractManager] OplusViewExtractManager initcom.simats.cardiotoxai
+2026-07-13 17:26:11.326 13635-13635 AssistStructure         com.simats.cardiotoxai               I  Flattened final assist data: 1528 bytes, containing 1 windows, 6 views
+2026-07-13 17:26:11.337 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 6 cost 108.43373 refreshRate 16665938 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:11.355 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:e2e10a50: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+2026-07-13 17:26:11.356 13635-13635 InputMethodManager      com.simats.cardiotoxai               D  showSoftInput() view=androidx.compose.ui.platform.AndroidComposeView{f731e57 VFED..... .F...... 0,0-1080,2412 aid=1073741824 viewInfo = } flags=0 reason=SHOW_SOFT_INPUT
+2026-07-13 17:26:11.404 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 2 cost 41.781376 refreshRate 16666579 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:11.533 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 7 cost 121.1622 refreshRate 16667635 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:11.673 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 7 cost 127.63576 refreshRate 16667420 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:11.705 13635-13635 VRI[MainActivity]       com.simats.cardiotoxai               W  handleResized abandoned!
+2026-07-13 17:26:11.707 13635-13635 VRI[MainActivity]       com.simats.cardiotoxai               W  handleResized abandoned!
+2026-07-13 17:26:11.743 13635-13635 InsetsController        com.simats.cardiotoxai               D  show(ime(), fromIme=true)
+2026-07-13 17:26:11.748 13635-13635 OplusWindowManager      com.simats.cardiotoxai               D  get WMS extension: android.os.BinderProxy@39752be
+2026-07-13 17:26:11.806 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: true 2 cost 43.596706 refreshRate 16667275 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:11.810 13635-13635 VRI[MainActivity]       com.simats.cardiotoxai               W  handleResized abandoned!
+2026-07-13 17:26:12.098 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:e2e10a50: onShown
+2026-07-13 17:26:12.988 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 1 cost 25.776625 refreshRate 16666778 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:14.083 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 1 cost 21.10902 refreshRate 16666918 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:14.331 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 1 cost 18.571957 refreshRate 16666414 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:14.856 13635-13635 ViewRootImplExtImpl     com.simats.cardiotoxai               D  the up motion event handled by client, just return
+2026-07-13 17:26:14.871 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 3 cost 58.45547 refreshRate 16665811 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:14.917 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:edbbe3b3: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT_BY_INSETS_API
+2026-07-13 17:26:14.917 13635-13635 InsetsController        com.simats.cardiotoxai               D  show(ime(), fromIme=false)
+2026-07-13 17:26:14.917 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:edbbe3b3: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+2026-07-13 17:26:14.940 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 3 cost 61.30353 refreshRate 16665811 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:14.960 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:4a010c6c: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+2026-07-13 17:26:14.960 13635-13635 InputMethodManager      com.simats.cardiotoxai               D  showSoftInput() view=androidx.compose.ui.platform.AndroidComposeView{f731e57 VFED..... .F...... 0,0-1080,2412 aid=1073741824 viewInfo = } flags=0 reason=SHOW_SOFT_INPUT
+2026-07-13 17:26:14.962 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: true 1 cost 17.068363 refreshRate 16666039 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:15.000 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 1 cost 21.71264 refreshRate 16666039 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:15.036 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 1 cost 24.125149 refreshRate 16665698 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:15.079 13635-13635 InsetsController        com.simats.cardiotoxai               D  show(ime(), fromIme=true)
+2026-07-13 17:26:15.079 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:ba1f1fc6: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+2026-07-13 17:26:15.080 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 2 cost 34.207745 refreshRate 16665555 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:15.113 13635-13635 InsetsController        com.simats.cardiotoxai               D  show(ime(), fromIme=true)
+2026-07-13 17:26:15.113 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:4a010c6c: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+2026-07-13 17:26:15.118 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 1 cost 22.150145 refreshRate 16666734 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:16.400 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 1 cost 20.856432 refreshRate 16666652 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:16.597 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 1 cost 18.150951 refreshRate 16667798 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:16.783 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 1 cost 20.580444 refreshRate 16665940 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:17.665 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 1 cost 19.440004 refreshRate 16666315 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:18.189 13635-13635 ViewRootImplExtImpl     com.simats.cardiotoxai               D  the up motion event handled by client, just return
+2026-07-13 17:26:18.625 13635-13635 ViewRootImplExtImpl     com.simats.cardiotoxai               D  the up motion event handled by client, just return
+2026-07-13 17:26:18.640 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: true 1 cost 28.132313 refreshRate 16666848 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:18.688 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:f1720a29: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT_BY_INSETS_API
+2026-07-13 17:26:18.688 13635-13635 InsetsController        com.simats.cardiotoxai               D  show(ime(), fromIme=false)
+2026-07-13 17:26:18.688 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:f1720a29: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+2026-07-13 17:26:18.712 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 3 cost 66.09184 refreshRate 16666848 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:18.726 13635-13635 Autofill Status         com.simats.cardiotoxai               D  Autofill popup was shown.
+2026-07-13 17:26:18.727 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:791991e8: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+2026-07-13 17:26:18.727 13635-13635 InputMethodManager      com.simats.cardiotoxai               D  showSoftInput() view=androidx.compose.ui.platform.AndroidComposeView{f731e57 VFED..... .F...... 0,0-1080,2412 aid=1073741824 viewInfo = } flags=0 reason=SHOW_SOFT_INPUT
+2026-07-13 17:26:18.730 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: true 1 cost 17.50023 refreshRate 16667002 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:18.798 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 1 cost 19.501045 refreshRate 16666611 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:18.833 13635-13635 InsetsController        com.simats.cardiotoxai               D  show(ime(), fromIme=true)
+2026-07-13 17:26:18.833 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:218d4974: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+2026-07-13 17:26:18.837 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 1 cost 24.420948 refreshRate 16666527 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:18.868 13635-13635 InsetsController        com.simats.cardiotoxai               D  show(ime(), fromIme=true)
+2026-07-13 17:26:18.868 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:791991e8: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+2026-07-13 17:26:18.871 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 1 cost 25.564219 refreshRate 16666524 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:18.907 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 1 cost 28.125399 refreshRate 16666424 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:18.929 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 1 cost 17.368248 refreshRate 16666371 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:20.220 13635-13635 Autofill Status         com.simats.cardiotoxai               D  Autofill popup was hidden.
+2026-07-13 17:26:20.599 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 1 cost 20.21605 refreshRate 16666496 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:20.835 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 1 cost 22.765352 refreshRate 16664779 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:22.866 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 1 cost 20.176188 refreshRate 16666336 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:23.379 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 1 cost 17.173843 refreshRate 16666831 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:23.819 13635-13635 VRI[MainActivity]       com.simats.cardiotoxai               W  handleResized abandoned!
+2026-07-13 17:26:23.823 13635-13635 WindowOnBackDispatcher  com.simats.cardiotoxai               W  sendCancelIfRunning: isInProgress=falsecallback=ImeCallback=ImeOnBackInvokedCallback@199761627 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@107e1b0
+2026-07-13 17:26:24.134 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:2e78805d: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+2026-07-13 17:26:24.136 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:dc43c856: onHidden
+2026-07-13 17:26:24.366 13635-13635 ViewRootImplExtImpl     com.simats.cardiotoxai               D  the up motion event handled by client, just return
+2026-07-13 17:26:24.376 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: true 1 cost 30.612669 refreshRate 16666135 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:24.414 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:d4d8b0af: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT_BY_INSETS_API
+2026-07-13 17:26:24.414 13635-13635 InsetsController        com.simats.cardiotoxai               D  show(ime(), fromIme=false)
+2026-07-13 17:26:24.414 13635-13635 InputMethodManager      com.simats.cardiotoxai               D  showSoftInput() view=androidx.compose.ui.platform.AndroidComposeView{f731e57 VFED..... .F....ID 0,0-1080,2412 aid=1073741824 viewInfo = } flags=0 reason=SHOW_SOFT_INPUT_BY_INSETS_API
+2026-07-13 17:26:24.440 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 3 cost 61.658966 refreshRate 16665878 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:24.455 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:d4242c84: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+2026-07-13 17:26:24.455 13635-13635 InputMethodManager      com.simats.cardiotoxai               D  showSoftInput() view=androidx.compose.ui.platform.AndroidComposeView{f731e57 VFED..... .F...... 0,0-1080,2412 aid=1073741824 viewInfo = } flags=0 reason=SHOW_SOFT_INPUT
+2026-07-13 17:26:24.456 13635-13635 Autofill Status         com.simats.cardiotoxai               D  Autofill popup was shown.
+2026-07-13 17:26:24.491 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 1 cost 28.83897 refreshRate 16663415 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:24.525 13635-13635 InsetsController        com.simats.cardiotoxai               D  show(ime(), fromIme=true)
+2026-07-13 17:26:24.529 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 2 cost 33.597237 refreshRate 16662380 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:24.567 13635-13635 InsetsController        com.simats.cardiotoxai               D  show(ime(), fromIme=true)
+2026-07-13 17:26:24.567 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:d4242c84: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+2026-07-13 17:26:24.571 13635-13635 VRI[MainActivity]       com.simats.cardiotoxai               W  handleResized abandoned!
+2026-07-13 17:26:24.571 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 1 cost 25.38948 refreshRate 16662197 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:24.602 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 1 cost 23.182056 refreshRate 16661875 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:24.636 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 1 cost 23.757662 refreshRate 16662524 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:24.865 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:d4d8b0af: onShown
+2026-07-13 17:26:26.063 13635-13635 Autofill Status         com.simats.cardiotoxai               D  Autofill popup was hidden.
+2026-07-13 17:26:26.065 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 1 cost 20.026745 refreshRate 16665187 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:26.633 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 1 cost 20.698917 refreshRate 16666235 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:26.866 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 1 cost 20.926704 refreshRate 16665752 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:27.866 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 1 cost 20.351526 refreshRate 16667025 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:28.132 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 1 cost 19.972532 refreshRate 16667729 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:28.819 13635-13635 WindowOnBackDispatcher  com.simats.cardiotoxai               W  sendCancelIfRunning: isInProgress=falsecallback=ImeCallback=ImeOnBackInvokedCallback@199761627 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@975cdfc
+2026-07-13 17:26:28.834 13635-13635 VRI[MainActivity]       com.simats.cardiotoxai               W  handleResized abandoned!
+2026-07-13 17:26:29.132 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:3c84c47: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+2026-07-13 17:26:29.134 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:d9a99edc: onHidden
+2026-07-13 17:26:29.654 13635-14381 AuthRepository          com.simats.cardiotoxai               D  sendOtp called: email=mohank1151.sse@saveetha.com, purpose=register
+2026-07-13 17:26:29.655 13635-13635 ViewRootImplExtImpl     com.simats.cardiotoxai               D  the up motion event handled by client, just return
+2026-07-13 17:26:29.664 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 3 cost 51.610268 refreshRate 16667203 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:29.693 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  --> POST http://10.199.196.64/cardiotox_api/send_otp.php
+2026-07-13 17:26:29.693 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  Content-Type: application/json; charset=UTF-8
+2026-07-13 17:26:29.693 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  Content-Length: 60
+2026-07-13 17:26:29.695 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  {"email":"mohank1151.sse@saveetha.com","purpose":"register"}
+2026-07-13 17:26:29.696 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  --> END POST (60-byte body)
+2026-07-13 17:26:29.784 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:6300dbbd: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+2026-07-13 17:26:29.784 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:6300dbbd: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+2026-07-13 17:26:29.806 13635-13635 VRI[MainActivity]       com.simats.cardiotoxai               W  handleResized abandoned!
+2026-07-13 17:26:29.806 13635-13635 VRI[MainActivity]       com.simats.cardiotoxai               W  handleResized abandoned!
+2026-07-13 17:26:29.816 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 4 cost 70.245186 refreshRate 16669045 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:29.851 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: true 1 cost 22.489492 refreshRate 16668385 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:38.751 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  <-- 200 OK http://10.199.196.64/cardiotox_api/send_otp.php (9053ms)
+2026-07-13 17:26:38.751 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  Date: Mon, 13 Jul 2026 11:56:28 GMT
+2026-07-13 17:26:38.751 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  Server: Apache/2.4.58 (Win64) OpenSSL/3.1.3 PHP/8.2.12
+2026-07-13 17:26:38.751 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  X-Powered-By: PHP/8.2.12
+2026-07-13 17:26:38.751 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  Access-Control-Allow-Origin: *
+2026-07-13 17:26:38.751 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  Access-Control-Allow-Methods: POST, GET, OPTIONS
+2026-07-13 17:26:38.751 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  Access-Control-Allow-Headers: Content-Type
+2026-07-13 17:26:38.751 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  Content-Length: 51
+2026-07-13 17:26:38.751 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  Keep-Alive: timeout=5, max=100
+2026-07-13 17:26:38.752 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  Connection: Keep-Alive
+2026-07-13 17:26:38.752 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  Content-Type: application/json
+2026-07-13 17:26:38.753 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  {"success":true,"message":"OTP sent to your email"}
+2026-07-13 17:26:38.753 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  <-- END HTTP (51-byte body)
+2026-07-13 17:26:38.759 13635-14381 AuthRepository          com.simats.cardiotoxai               I  sendOtp: Success!
+2026-07-13 17:26:38.878 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 5 cost 99.296 refreshRate 16669096 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:39.030 13635-13681 System                  com.simats.cardiotoxai               W  A resource failed to call release. 
+2026-07-13 17:26:39.030 13635-13681 System                  com.simats.cardiotoxai               W  A resource failed to call release. 
+2026-07-13 17:26:39.156 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 13 cost 227.63574 refreshRate 16670614 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:39.200 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: true 2 cost 38.069935 refreshRate 16667615 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:39.742 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 3 cost 63.435577 refreshRate 16669041 bit true processName com.simats.cardiotoxai
+2026-07-13 17:26:42.846 13635-13635 callGcSupression        com.simats.cardiotoxai               D  java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.Object java.lang.reflect.Method.invoke(java.lang.Object, java.lang.Object[])' on a null object reference
+2026-07-13 17:26:43.100 13635-13635 VRI[MainActivity]       com.simats.cardiotoxai               D  onFocusEvent false
+2026-07-13 17:26:43.843 13635-13635 callGcSupression        com.simats.cardiotoxai               D  java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.Object java.lang.reflect.Method.invoke(java.lang.Object, java.lang.Object[])' on a null object reference
+2026-07-13 17:26:43.843 13635-13635 ScrollOpti...neManager] com.simats.cardiotoxai               D  updateCurrentActivity: mCurrentActivityName=null, isOptEnable=true, isAnimAheadEnable=true, isFrameInsertEnable=true, InsertNum=1, isEnabledForScrollChanged=false
+2026-07-13 17:26:43.847 13635-13635 VRI[MainActivity]       com.simats.cardiotoxai               D  setWindowStopped stopped:true
+2026-07-13 17:26:43.864 13635-13635 OpenGLRenderer          com.simats.cardiotoxai               D  RenderProxy::destroy: this=0xb4000075964a9780, mContext=0xb4000075964e0ac0
+2026-07-13 17:26:43.864 13635-13824 OpenGLRenderer          com.simats.cardiotoxai               D  SkiaOpenGLPipeline::setSurface: this=0xb4000075b26f5200, surface=NULL
+2026-07-13 17:26:43.864 13635-13824 BufferQueueProducer     com.simats.cardiotoxai               D  [VRI[MainActivity]#0(BLAST Consumer)0](id:354300000000,api:1,p:13635,c:13635) disconnect: api 1
+2026-07-13 17:26:43.865 13635-13824 BLASTBufferQueue        com.simats.cardiotoxai               D  [VRI[MainActivity]#0](f:0,a:2) destructor()
+2026-07-13 17:26:43.865 13635-13824 BufferQueueConsumer     com.simats.cardiotoxai               D  [VRI[MainActivity]#0(BLAST Consumer)0](id:354300000000,api:0,p:-1,c:13635) disconnect
+2026-07-13 17:26:43.868 13635-13635 ViewRootImplExtImpl     com.simats.cardiotoxai               D  wrapConfigInfoIntoFlags rotation=0, smallestScreenWidthDp=360, relayoutAsync=false, newFlags=23592960, title=com.simats.cardiotoxai/com.simats.cardiotoxai.MainActivity
+2026-07-13 17:26:43.895 13635-13635 VRI[MainActivity]       com.simats.cardiotoxai               D  relayoutWindow result, sizeChanged:false, surfaceControlChanged:true, transformHintChanged:false, mSurfaceSize:Point(1080, 2412), mLastSurfaceSize:Point(1080, 2412), mWidth:1080, mHeight:2412, requestedWidth:1080, requestedHeight:2412, transformHint:0, lastTransformHint:0, installOrientation:0, displayRotation:0, isSurfaceValid:false, attr.flag:-2122252032, useBlast:true, tmpFrames:ClientWindowFrames{frame=[0,0][1080,2412] display=[0,0][1080,2412] parentFrame=[0,0][0,0]}
+2026-07-13 17:26:43.925 13635-13684 VRI[MainActivity]       com.simats.cardiotoxai               D  dispatchAppVisibility visible:false
+2026-07-13 17:26:44.102 13635-13896 OplusScrollToTopManager com.simats.cardiotoxai               D  com.simats.cardiotoxai/com.simats.cardiotoxai.MainActivity,This DecorView@71b9f6f[MainActivity] change focus to false
+2026-07-13 17:26:45.979 13635-13635 ActivityThread          com.simats.cardiotoxai               D  do gfx trim 40 success
+2026-07-13 17:26:45.981 13635-13824 OpenGLRenderer          com.simats.cardiotoxai               D  RenderThread::destroyRenderingContext: this=0xb4000075964a9a00
+2026-07-13 17:26:45.982 13635-13824 OpenGLRenderer          com.simats.cardiotoxai               D  SkiaOpenGLPipeline::onContextDestroyed: this=0xb4000075b26f5200
+2026-07-13 17:26:45.983 13635-13824 OpenGLRenderer          com.simats.cardiotoxai               D  EglManager::destroy: mEglDisplay=0xb4000075b26f4300, mEglContext=0xb400007595e5ff00, mCurrentSurface=0x0
+2026-07-13 17:27:07.251  1920-3294  UAH_JNI                 system_server                        E  uah_event_acquire ! cmdId: 0 ,strPkg: com.simats.cardiotoxai, strIdent: com.android.server.wm, timeout: 100
+2026-07-13 17:27:07.253  1920-3294  UAH_JNI                 system_server                        E  uah_event_acquire ! cmdId: 0 ,strPkg: com.simats.cardiotoxai, strIdent: com.android.server.wm, timeout: 600
+2026-07-13 17:27:07.257  1920-2563  OplusThermalStats       system_server                        E  Error getting package info: com.simats.cardiotoxai
+2026-07-13 17:27:07.285 13635-13684 VRI[MainActivity]       com.simats.cardiotoxai               D  dispatchAppVisibility visible:true
+2026-07-13 17:27:07.294 13635-13635 callGcSupression        com.simats.cardiotoxai               D  java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.Object java.lang.reflect.Method.invoke(java.lang.Object, java.lang.Object[])' on a null object reference
+2026-07-13 17:27:07.297 13635-13635 callGcSupression        com.simats.cardiotoxai               D  java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.Object java.lang.reflect.Method.invoke(java.lang.Object, java.lang.Object[])' on a null object reference
+2026-07-13 17:27:07.299 13635-13635 VRI[MainActivity]       com.simats.cardiotoxai               D  setWindowStopped stopped:false
+2026-07-13 17:27:07.312 13635-13635 WindowOnBackDispatcher  com.simats.cardiotoxai               W  OnBackInvokedCallback is not enabled for the application.
+                                                                                                    Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+2026-07-13 17:27:07.314 13635-13635 ScrollOpti...neManager] com.simats.cardiotoxai               D  updateCurrentActivity: mCurrentActivityName=com.simats.cardiotoxai.MainActivity, isOptEnable=true, isAnimAheadEnable=true, isFrameInsertEnable=true, InsertNum=1, isEnabledForScrollChanged=false
+2026-07-13 17:27:07.314 13635-13635 ActivityThread          com.simats.cardiotoxai               D  ComponentInfo{com.simats.cardiotoxai/com.simats.cardiotoxai.MainActivity} checkFinished=false 2
+2026-07-13 17:27:07.314 13635-13635 ResourcesManagerExtImpl com.simats.cardiotoxai               D  applyConfigurationToAppResourcesLocked app.getDisplayId() return callback.displayId:-1
+2026-07-13 17:27:07.319 13635-13635 ViewRootImplExtImpl     com.simats.cardiotoxai               D  wrapConfigInfoIntoFlags rotation=0, smallestScreenWidthDp=360, relayoutAsync=false, newFlags=23592960, title=com.simats.cardiotoxai/com.simats.cardiotoxai.MainActivity
+2026-07-13 17:27:07.354 13635-13635 VRI[MainActivity]       com.simats.cardiotoxai               D  relayoutWindow result, sizeChanged:false, surfaceControlChanged:true, transformHintChanged:false, mSurfaceSize:Point(1080, 2412), mLastSurfaceSize:Point(1080, 2412), mWidth:1080, mHeight:2412, requestedWidth:1080, requestedHeight:2412, transformHint:0, lastTransformHint:0, installOrientation:0, displayRotation:0, isSurfaceValid:true, attr.flag:-2122252032, useBlast:true, tmpFrames:ClientWindowFrames{frame=[0,0][1080,2412] display=[0,0][1080,2412] parentFrame=[0,0][0,0]}
+2026-07-13 17:27:07.355 13635-13635 VRI[MainActivity]       com.simats.cardiotoxai               W  updateBlastSurfaceIfNeeded, surfaceSize:Point(1080, 2412), lastSurfaceSize:Point(1080, 2412), format:-1, blastBufferQueue:null
+2026-07-13 17:27:07.355 13635-13635 BufferQueueConsumer     com.simats.cardiotoxai               D  [](id:354300000001,api:0,p:-1,c:13635) connect: controlledByApp=false
+2026-07-13 17:27:07.358 13635-13824 AdrenoGLES-0            com.simats.cardiotoxai               I  QUALCOMM build                   : e7626cbb06, If33672715f
+                                                                                                    Build Date                       : 01/24/23
+                                                                                                    OpenGL ES Shader Compiler Version: EV031.35.01.12
+                                                                                                    Local Branch                     : 
+                                                                                                    Remote Branch                    : refs/tags/AU_LINUX_ANDROID_LA.UM.9.14.11.00.00.571.148
+                                                                                                    Remote Branch                    : NONE
+                                                                                                    Reconstruct Branch               : NOTHING
+2026-07-13 17:27:07.358 13635-13824 AdrenoGLES-0            com.simats.cardiotoxai               I  Build Config                     : S P 10.0.7 AArch64
+2026-07-13 17:27:07.358 13635-13824 AdrenoGLES-0            com.simats.cardiotoxai               I  Driver Path                      : /vendor/lib64/egl/libGLESv2_adreno.so
+2026-07-13 17:27:07.372 13635-13824 AdrenoGLES-0            com.simats.cardiotoxai               I  PFP: 0x016ee201, ME: 0x00000000
+2026-07-13 17:27:07.380  3646-3646  UAH_JNI                 com.android.launcher                 E  uah_event_acquire ! cmdId: 85 ,strPkg: com.simats.cardiotoxai, strIdent: GpuBoost, timeout: 1000
+2026-07-13 17:27:07.393 13635-13824 BufferQueueProducer     com.simats.cardiotoxai               D  [VRI[MainActivity]#1(BLAST Consumer)1](id:354300000001,api:1,p:13635,c:13635) connect: api=1 producerControlledByApp=true
+2026-07-13 17:27:07.393 13635-13824 OpenGLRenderer          com.simats.cardiotoxai               E  Unable to match the desired swap behavior.
+2026-07-13 17:27:07.394 13635-13635 SurfaceControl          com.simats.cardiotoxai               I   setExtendedRangeBrightness sc=Surface(name=com.simats.cardiotoxai/com.simats.cardiotoxai.MainActivity)/@0x41b15ef,currentBufferRatio=1.0,desiredRatio=1.0
+2026-07-13 17:27:07.447 13635-13824 BLASTBufferQueue        com.simats.cardiotoxai               D  [VRI[MainActivity]#1](f:0,a:1) acquireNextBufferLocked size=1080x2412 mFrameNumber=1 applyTransaction=true mTimestamp=627408153103525(auto) mPendingTransactions.size=0 graphicBufferId=58561879080967 transform=0
+2026-07-13 17:27:07.448 13635-13824 VRI[MainActivity]       com.simats.cardiotoxai               D  Received frameCommittedCallback lastAttemptedDrawFrameNum=1 didProduceBuffer=true syncBuffer=false
+2026-07-13 17:27:07.449 13635-13635 VRI[MainActivity]       com.simats.cardiotoxai               D  draw finished.
+2026-07-13 17:27:07.449 13635-13635 VRI[MainActivity]       com.simats.cardiotoxai               D  reportDrawFinished
+2026-07-13 17:27:07.450 13635-13635 ViewRootImplExtImpl     com.simats.cardiotoxai               D  setMaxDequeuedBufferCount: 2
+2026-07-13 17:27:07.452 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 4 cost 81.153656 refreshRate 16665498 bit true processName com.simats.cardiotoxai
+2026-07-13 17:27:07.475 13635-13635 VRI[MainActivity]       com.simats.cardiotoxai               D  onFocusEvent true
+2026-07-13 17:27:07.576 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 1 cost 22.619503 refreshRate 16666640 bit true processName com.simats.cardiotoxai
+2026-07-13 17:27:07.577 13635-13635 VRI[MainActivity]       com.simats.cardiotoxai               W  handleResized abandoned!
+2026-07-13 17:27:08.040 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 1 cost 19.806273 refreshRate 16671686 bit true processName com.simats.cardiotoxai
+2026-07-13 17:27:08.100 13635-13635 ViewRootImplExtImpl     com.simats.cardiotoxai               D  the up motion event handled by client, just return
+2026-07-13 17:27:08.112 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 1 cost 24.714588 refreshRate 16672557 bit true processName com.simats.cardiotoxai
+2026-07-13 17:27:08.145 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:1199778a: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT_BY_INSETS_API
+2026-07-13 17:27:08.145 13635-13635 InsetsController        com.simats.cardiotoxai               D  show(ime(), fromIme=false)
+2026-07-13 17:27:08.145 13635-13635 InputMethodManager      com.simats.cardiotoxai               D  showSoftInput() view=androidx.compose.ui.platform.AndroidComposeView{f731e57 VFED..... .F....ID 0,0-1080,2412 aid=1073741824 viewInfo = } flags=0 reason=SHOW_SOFT_INPUT_BY_INSETS_API
+2026-07-13 17:27:08.169 13635-13635 AssistStructure         com.simats.cardiotoxai               I  Flattened final assist data: 1808 bytes, containing 1 windows, 8 views
+2026-07-13 17:27:08.177 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 3 cost 56.41473 refreshRate 16672557 bit true processName com.simats.cardiotoxai
+2026-07-13 17:27:08.186 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:f057b6be: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+2026-07-13 17:27:08.186 13635-13635 InputMethodManager      com.simats.cardiotoxai               D  showSoftInput() view=androidx.compose.ui.platform.AndroidComposeView{f731e57 VFED..... .F...... 0,0-1080,2412 aid=1073741824 viewInfo = } flags=0 reason=SHOW_SOFT_INPUT
+2026-07-13 17:27:08.264 13635-13635 VRI[MainActivity]       com.simats.cardiotoxai               W  handleResized abandoned!
+2026-07-13 17:27:08.287 13635-13635 VRI[MainActivity]       com.simats.cardiotoxai               W  handleResized abandoned!
+2026-07-13 17:27:08.310 13635-13635 InsetsController        com.simats.cardiotoxai               D  show(ime(), fromIme=true)
+2026-07-13 17:27:08.357 13635-13635 InsetsController        com.simats.cardiotoxai               D  show(ime(), fromIme=true)
+2026-07-13 17:27:08.357 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:f057b6be: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+2026-07-13 17:27:08.357 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: true 2 cost 36.64087 refreshRate 16665197 bit true processName com.simats.cardiotoxai
+2026-07-13 17:27:08.378 13635-13635 VRI[MainActivity]       com.simats.cardiotoxai               W  handleResized abandoned!
+2026-07-13 17:27:08.380 13635-13635 Autofill Status         com.simats.cardiotoxai               D  Autofill popup isn't shown because autofill is not available.
+                                                                                                    
+                                                                                                    Did you set up autofill?
+                                                                                                    1. Go to Settings > System > Languages&input > Advanced > Autofill Service
+                                                                                                    2. Pick a service
+                                                                                                    
+                                                                                                    Did you add an account?
+                                                                                                    1. Go to Settings > System > Languages&input > Advanced
+                                                                                                    2. Click on the settings icon next to the Autofill Service
+                                                                                                    3. Add your account
+2026-07-13 17:27:08.477 13635-13896 OplusScrollToTopManager com.simats.cardiotoxai               D  com.simats.cardiotoxai/com.simats.cardiotoxai.MainActivity,This DecorView@71b9f6f[MainActivity] change focus to true
+2026-07-13 17:27:08.660 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:1199778a: onShown
+2026-07-13 17:27:09.338 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: true 2 cost 33.95949 refreshRate 16667062 bit true processName com.simats.cardiotoxai
+2026-07-13 17:27:09.393 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:6adbfa02: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT_BY_INSETS_API
+2026-07-13 17:27:09.393 13635-13635 InsetsController        com.simats.cardiotoxai               D  show(ime(), fromIme=false)
+2026-07-13 17:27:09.394 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:6adbfa02: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+2026-07-13 17:27:09.433 13635-13635 AssistStructure         com.simats.cardiotoxai               I  Flattened final assist data: 1808 bytes, containing 1 windows, 8 views
+2026-07-13 17:27:09.442 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 5 cost 88.580345 refreshRate 16665577 bit true processName com.simats.cardiotoxai
+2026-07-13 17:27:09.459 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:4a693cef: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+2026-07-13 17:27:09.459 13635-13635 InputMethodManager      com.simats.cardiotoxai               D  showSoftInput() view=androidx.compose.ui.platform.AndroidComposeView{f731e57 VFED..... .F...... 0,0-1080,2412 aid=1073741824 viewInfo = } flags=0 reason=SHOW_SOFT_INPUT
+2026-07-13 17:27:09.504 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: true 1 cost 16.999493 refreshRate 16665602 bit true processName com.simats.cardiotoxai
+2026-07-13 17:27:09.539 13635-13635 InsetsController        com.simats.cardiotoxai               D  show(ime(), fromIme=true)
+2026-07-13 17:27:09.539 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:857204f6: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+2026-07-13 17:27:09.540 13635-13635 InsetsController        com.simats.cardiotoxai               D  show(ime(), fromIme=true)
+2026-07-13 17:27:09.540 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:4a693cef: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+2026-07-13 17:27:09.590 13635-13635 Autofill Status         com.simats.cardiotoxai               D  Autofill popup isn't shown because autofill is not available.
+                                                                                                    
+                                                                                                    Did you set up autofill?
+                                                                                                    1. Go to Settings > System > Languages&input > Advanced > Autofill Service
+                                                                                                    2. Pick a service
+                                                                                                    
+                                                                                                    Did you add an account?
+                                                                                                    1. Go to Settings > System > Languages&input > Advanced
+                                                                                                    2. Click on the settings icon next to the Autofill Service
+                                                                                                    3. Add your account
+2026-07-13 17:27:10.002 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: true 1 cost 31.230116 refreshRate 16665689 bit true processName com.simats.cardiotoxai
+2026-07-13 17:27:10.046 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:d7fcdaf9: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT_BY_INSETS_API
+2026-07-13 17:27:10.046 13635-13635 InsetsController        com.simats.cardiotoxai               D  show(ime(), fromIme=false)
+2026-07-13 17:27:10.046 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:d7fcdaf9: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+2026-07-13 17:27:10.064 13635-13635 AssistStructure         com.simats.cardiotoxai               I  Flattened final assist data: 1808 bytes, containing 1 windows, 8 views
+2026-07-13 17:27:10.071 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 4 cost 67.395325 refreshRate 16665770 bit true processName com.simats.cardiotoxai
+2026-07-13 17:27:10.085 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:90c2c6a: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+2026-07-13 17:27:10.085 13635-13635 InputMethodManager      com.simats.cardiotoxai               D  showSoftInput() view=androidx.compose.ui.platform.AndroidComposeView{f731e57 VFED..... .F...... 0,0-1080,2412 aid=1073741824 viewInfo = } flags=0 reason=SHOW_SOFT_INPUT
+2026-07-13 17:27:10.138 13635-13635 InsetsController        com.simats.cardiotoxai               D  show(ime(), fromIme=true)
+2026-07-13 17:27:10.138 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:26507834: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+2026-07-13 17:27:10.138 13635-13635 InsetsController        com.simats.cardiotoxai               D  show(ime(), fromIme=true)
+2026-07-13 17:27:10.139 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:90c2c6a: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+2026-07-13 17:27:10.187 13635-13635 Autofill Status         com.simats.cardiotoxai               D  Autofill popup isn't shown because autofill is not available.
+                                                                                                    
+                                                                                                    Did you set up autofill?
+                                                                                                    1. Go to Settings > System > Languages&input > Advanced > Autofill Service
+                                                                                                    2. Pick a service
+                                                                                                    
+                                                                                                    Did you add an account?
+                                                                                                    1. Go to Settings > System > Languages&input > Advanced
+                                                                                                    2. Click on the settings icon next to the Autofill Service
+                                                                                                    3. Add your account
+2026-07-13 17:27:10.568 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: true 1 cost 31.386135 refreshRate 16666988 bit true processName com.simats.cardiotoxai
+2026-07-13 17:27:10.611 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:5f8952be: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT_BY_INSETS_API
+2026-07-13 17:27:10.611 13635-13635 InsetsController        com.simats.cardiotoxai               D  show(ime(), fromIme=false)
+2026-07-13 17:27:10.611 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:5f8952be: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+2026-07-13 17:27:10.632 13635-13635 AssistStructure         com.simats.cardiotoxai               I  Flattened final assist data: 1808 bytes, containing 1 windows, 8 views
+2026-07-13 17:27:10.640 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 4 cost 70.097374 refreshRate 16667352 bit true processName com.simats.cardiotoxai
+2026-07-13 17:27:10.656 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:4813ffc: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+2026-07-13 17:27:10.656 13635-13635 InputMethodManager      com.simats.cardiotoxai               D  showSoftInput() view=androidx.compose.ui.platform.AndroidComposeView{f731e57 VFED..... .F...... 0,0-1080,2412 aid=1073741824 viewInfo = } flags=0 reason=SHOW_SOFT_INPUT
+2026-07-13 17:27:10.708 13635-13635 InsetsController        com.simats.cardiotoxai               D  show(ime(), fromIme=true)
+2026-07-13 17:27:10.708 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:73174d61: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+2026-07-13 17:27:10.731 13635-13635 InsetsController        com.simats.cardiotoxai               D  show(ime(), fromIme=true)
+2026-07-13 17:27:10.731 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:4813ffc: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+2026-07-13 17:27:10.880 13635-13635 Autofill Status         com.simats.cardiotoxai               D  Autofill popup isn't shown because autofill is not available.
+                                                                                                    
+                                                                                                    Did you set up autofill?
+                                                                                                    1. Go to Settings > System > Languages&input > Advanced > Autofill Service
+                                                                                                    2. Pick a service
+                                                                                                    
+                                                                                                    Did you add an account?
+                                                                                                    1. Go to Settings > System > Languages&input > Advanced
+                                                                                                    2. Click on the settings icon next to the Autofill Service
+                                                                                                    3. Add your account
+2026-07-13 17:27:11.259 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:47788756: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT_BY_INSETS_API
+2026-07-13 17:27:11.259 13635-13635 InsetsController        com.simats.cardiotoxai               D  show(ime(), fromIme=false)
+2026-07-13 17:27:11.259 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:47788756: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+2026-07-13 17:27:11.293 13635-13635 AssistStructure         com.simats.cardiotoxai               I  Flattened final assist data: 1808 bytes, containing 1 windows, 8 views
+2026-07-13 17:27:11.301 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 4 cost 80.61279 refreshRate 16666352 bit true processName com.simats.cardiotoxai
+2026-07-13 17:27:11.317 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:7ebcd5e2: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+2026-07-13 17:27:11.317 13635-13635 InputMethodManager      com.simats.cardiotoxai               D  showSoftInput() view=androidx.compose.ui.platform.AndroidComposeView{f731e57 VFED..... .F...... 0,0-1080,2412 aid=1073741824 viewInfo = } flags=0 reason=SHOW_SOFT_INPUT
+2026-07-13 17:27:11.421 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: true 1 cost 16.941225 refreshRate 16666779 bit true processName com.simats.cardiotoxai
+2026-07-13 17:27:11.475 13635-13635 InsetsController        com.simats.cardiotoxai               D  show(ime(), fromIme=true)
+2026-07-13 17:27:11.476 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:9f47ac89: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+2026-07-13 17:27:11.480 13635-13635 InsetsController        com.simats.cardiotoxai               D  show(ime(), fromIme=true)
+2026-07-13 17:27:11.480 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:7ebcd5e2: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+2026-07-13 17:27:11.480 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: true 2 cost 42.965298 refreshRate 16667575 bit true processName com.simats.cardiotoxai
+2026-07-13 17:27:11.507 13635-13635 Autofill Status         com.simats.cardiotoxai               D  Autofill popup isn't shown because autofill is not available.
+                                                                                                    
+                                                                                                    Did you set up autofill?
+                                                                                                    1. Go to Settings > System > Languages&input > Advanced > Autofill Service
+                                                                                                    2. Pick a service
+                                                                                                    
+                                                                                                    Did you add an account?
+                                                                                                    1. Go to Settings > System > Languages&input > Advanced
+                                                                                                    2. Click on the settings icon next to the Autofill Service
+                                                                                                    3. Add your account
+2026-07-13 17:27:11.661 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: true 1 cost 23.984753 refreshRate 16667367 bit true processName com.simats.cardiotoxai
+2026-07-13 17:27:11.707 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:c895f671: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT_BY_INSETS_API
+2026-07-13 17:27:11.707 13635-13635 InsetsController        com.simats.cardiotoxai               D  show(ime(), fromIme=false)
+2026-07-13 17:27:11.707 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:c895f671: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+2026-07-13 17:27:11.726 13635-13635 AssistStructure         com.simats.cardiotoxai               I  Flattened final assist data: 1808 bytes, containing 1 windows, 8 views
+2026-07-13 17:27:11.733 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 3 cost 62.110176 refreshRate 16666591 bit true processName com.simats.cardiotoxai
+2026-07-13 17:27:11.746 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:20a0d868: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+2026-07-13 17:27:11.746 13635-13635 InputMethodManager      com.simats.cardiotoxai               D  showSoftInput() view=androidx.compose.ui.platform.AndroidComposeView{f731e57 VFED..... .F...... 0,0-1080,2412 aid=1073741824 viewInfo = } flags=0 reason=SHOW_SOFT_INPUT
+2026-07-13 17:27:11.808 13635-13635 InsetsController        com.simats.cardiotoxai               D  show(ime(), fromIme=true)
+2026-07-13 17:27:11.808 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:1f0a97e7: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+2026-07-13 17:27:11.808 13635-13635 InsetsController        com.simats.cardiotoxai               D  show(ime(), fromIme=true)
+2026-07-13 17:27:11.808 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:20a0d868: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+2026-07-13 17:27:11.823 13635-13635 Autofill Status         com.simats.cardiotoxai               D  Autofill popup isn't shown because autofill is not available.
+                                                                                                    
+                                                                                                    Did you set up autofill?
+                                                                                                    1. Go to Settings > System > Languages&input > Advanced > Autofill Service
+                                                                                                    2. Pick a service
+                                                                                                    
+                                                                                                    Did you add an account?
+                                                                                                    1. Go to Settings > System > Languages&input > Advanced
+                                                                                                    2. Click on the settings icon next to the Autofill Service
+                                                                                                    3. Add your account
+2026-07-13 17:27:13.146 13635-13635 VRI[MainActivity]       com.simats.cardiotoxai               W  handleResized abandoned!
+2026-07-13 17:27:13.146 13635-13635 WindowOnBackDispatcher  com.simats.cardiotoxai               W  sendCancelIfRunning: isInProgress=falsecallback=ImeCallback=ImeOnBackInvokedCallback@199761627 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@2c1770e
+2026-07-13 17:27:13.457 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:ac909fdf: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+2026-07-13 17:27:13.458 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:8c3655a2: onHidden
+2026-07-13 17:27:14.007 13635-13635 VRI[MainActivity]       com.simats.cardiotoxai               W  handleResized abandoned!
+2026-07-13 17:27:14.026 13635-13635 VRI[MainActivity]       com.simats.cardiotoxai               W  handleResized abandoned!
+2026-07-13 17:27:14.809 13635-14381 AuthRepository          com.simats.cardiotoxai               D  verifyOtp called: email=mohank1151.sse@saveetha.com, otp=191635, purpose=register
+2026-07-13 17:27:14.811 13635-13635 ViewRootImplExtImpl     com.simats.cardiotoxai               D  the up motion event handled by client, just return
+2026-07-13 17:27:14.830 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  --> POST http://10.199.196.64/cardiotox_api/verify_otp.php
+2026-07-13 17:27:14.831 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  Content-Type: application/json; charset=UTF-8
+2026-07-13 17:27:14.831 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  Content-Length: 80
+2026-07-13 17:27:14.832 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  {"email":"mohank1151.sse@saveetha.com","otp_code":"191635","purpose":"register"}
+2026-07-13 17:27:14.832 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  --> END POST (80-byte body)
+2026-07-13 17:27:14.951 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 2 cost 47.5486 refreshRate 16666212 bit true processName com.simats.cardiotoxai
+2026-07-13 17:27:14.975 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:f60509a1: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+2026-07-13 17:27:14.976 13635-13635 ImeTracker              com.simats.cardiotoxai               I  com.simats.cardiotoxai:f60509a1: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+2026-07-13 17:27:14.977 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  <-- 200 OK http://10.199.196.64/cardiotox_api/verify_otp.php (145ms)
+2026-07-13 17:27:14.977 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  Date: Mon, 13 Jul 2026 11:57:13 GMT
+2026-07-13 17:27:14.977 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  Server: Apache/2.4.58 (Win64) OpenSSL/3.1.3 PHP/8.2.12
+2026-07-13 17:27:14.978 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  X-Powered-By: PHP/8.2.12
+2026-07-13 17:27:14.978 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  Access-Control-Allow-Origin: *
+2026-07-13 17:27:14.978 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  Access-Control-Allow-Methods: POST, GET, OPTIONS
+2026-07-13 17:27:14.978 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  Access-Control-Allow-Headers: Content-Type
+2026-07-13 17:27:14.978 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  Content-Length: 66
+2026-07-13 17:27:14.978 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  Keep-Alive: timeout=5, max=100
+2026-07-13 17:27:14.978 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  Connection: Keep-Alive
+2026-07-13 17:27:14.978 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  Content-Type: application/json
+2026-07-13 17:27:14.978 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  {"success":false,"message":"Email, OTP, and purpose are required"}
+2026-07-13 17:27:14.978 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  <-- END HTTP (66-byte body)
+2026-07-13 17:27:14.980 13635-14381 AuthRepository          com.simats.cardiotoxai               E  verifyOtp: Failed! API msg: Email, OTP, and purpose are required
+2026-07-13 17:27:14.993 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: true 2 cost 38.94657 refreshRate 16666254 bit true processName com.simats.cardiotoxai
+2026-07-13 17:27:15.114 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 5 cost 93.73934 refreshRate 16666420 bit true processName com.simats.cardiotoxai
+2026-07-13 17:27:15.176 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: true 3 cost 55.647736 refreshRate 16665971 bit true processName com.simats.cardiotoxai
+2026-07-13 17:27:27.879 13635-13635 ViewRootImplExtImpl     com.simats.cardiotoxai               D  the up motion event handled by client, just return
+2026-07-13 17:27:40.872 13635-13635 ViewRootImplExtImpl     com.simats.cardiotoxai               D  the up motion event handled by client, just return
+2026-07-13 17:27:46.270 13635-14382 AuthRepository          com.simats.cardiotoxai               D  verifyOtp called: email=mohank1151.sse@saveetha.com, otp=191635, purpose=register
+2026-07-13 17:27:46.273 13635-13635 ViewRootImplExtImpl     com.simats.cardiotoxai               D  the up motion event handled by client, just return
+2026-07-13 17:27:46.278 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  --> POST http://10.199.196.64/cardiotox_api/verify_otp.php
+2026-07-13 17:27:46.279 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  Content-Type: application/json; charset=UTF-8
+2026-07-13 17:27:46.279 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  Content-Length: 80
+2026-07-13 17:27:46.279 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  {"email":"mohank1151.sse@saveetha.com","otp_code":"191635","purpose":"register"}
+2026-07-13 17:27:46.279 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  --> END POST (80-byte body)
+2026-07-13 17:27:46.281 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 1 cost 22.088686 refreshRate 16657714 bit true processName com.simats.cardiotoxai
+2026-07-13 17:27:46.302 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  <-- 200 OK http://10.199.196.64/cardiotox_api/verify_otp.php (22ms)
+2026-07-13 17:27:46.302 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  Date: Mon, 13 Jul 2026 11:57:44 GMT
+2026-07-13 17:27:46.302 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  Server: Apache/2.4.58 (Win64) OpenSSL/3.1.3 PHP/8.2.12
+2026-07-13 17:27:46.303 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  X-Powered-By: PHP/8.2.12
+2026-07-13 17:27:46.303 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  Access-Control-Allow-Origin: *
+2026-07-13 17:27:46.303 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  Access-Control-Allow-Methods: POST, GET, OPTIONS
+2026-07-13 17:27:46.303 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  Access-Control-Allow-Headers: Content-Type
+2026-07-13 17:27:46.303 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  Content-Length: 66
+2026-07-13 17:27:46.303 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  Keep-Alive: timeout=5, max=100
+2026-07-13 17:27:46.303 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  Connection: Keep-Alive
+2026-07-13 17:27:46.303 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  Content-Type: application/json
+2026-07-13 17:27:46.303 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  {"success":false,"message":"Email, OTP, and purpose are required"}
+2026-07-13 17:27:46.304 13635-14383 okhttp.OkHttpClient     com.simats.cardiotoxai               I  <-- END HTTP (66-byte body)
+2026-07-13 17:27:46.305 13635-14382 AuthRepository          com.simats.cardiotoxai               E  verifyOtp: Failed! API msg: Email, OTP, and purpose are required
+2026-07-13 17:27:46.397 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 2 cost 37.64303 refreshRate 16657714 bit true processName com.simats.cardiotoxai
+2026-07-13 17:27:46.504 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: false 5 cost 94.96311 refreshRate 16657714 bit true processName com.simats.cardiotoxai
+2026-07-13 17:27:46.564 13635-13635 Quality                 com.simats.cardiotoxai               I  Skipped: true 3 cost 55.04128 refreshRate 16655929 bit true processName com.simats.cardiotoxai
+2026-07-13 17:27:46.572 13635-13681 System                  com.simats.cardiotoxai               W  A resource failed to call release. 
+2026-07-13 17:27:56.155  7410-15844 Battery                 com.oplus.battery                    E  HighPowerHelper: ; pkgName = com.simats.cardiotoxai; mCpuTimeMsPerHourWhileScreenOn = 0 ms; mWakeLockTimeMsPerHourWhileScreenOn = 0 ms; mWakeLockTimeMsPerHourWhileScreenOff = 0 ms; mJobTimeMsPerHourWhileScreenOn = 0 ms; mJobTimeMsPerTwoHoursWhileScreenOn = -316200 ms; mWiFiScanTimeMsPerHourWhileScreenOn = 0 ms; mCameraTimeMsPerHourWhileScreenOn = 0 ms; mFlashLightTimeMsPerHourWhileScreenOn = 0 ms; mGpsTimeMsPerHourWhileScreenOn = 0 ms; mAlarmCountPerHourWhileScreenOn = 0 ms
+2026-07-13 17:28:01.685 13635-13635 callGcSupression        com.simats.cardiotoxai               D  java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.Object java.lang.reflect.Method.invoke(java.lang.Object, java.lang.Object[])' on a null object reference
+2026-07-13 17:28:01.709 13635-13635 callGcSupression        com.simats.cardiotoxai               D  java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.Object java.lang.reflect.Method.invoke(java.lang.Object, java.lang.Object[])' on a null object reference
+2026-07-13 17:28:01.709 13635-13635 ScrollOpti...neManager] com.simats.cardiotoxai               D  updateCurrentActivity: mCurrentActivityName=null, isOptEnable=true, isAnimAheadEnable=true, isFrameInsertEnable=true, InsertNum=1, isEnabledForScrollChanged=false
+2026-07-13 17:28:01.733 13635-13726 VRI[MainActivity]       com.simats.cardiotoxai               D  dispatchAppVisibility visible:false
+2026-07-13 17:28:01.748 13635-13635 OpenGLRenderer          com.simats.cardiotoxai               D  RenderProxy::destroy: this=0xb4000075964a9780, mContext=0xb4000075964e0ac0
+2026-07-13 17:28:01.748 13635-13824 OpenGLRenderer          com.simats.cardiotoxai               D  SkiaOpenGLPipeline::setSurface: this=0xb4000075b26f5200, surface=NULL
+2026-07-13 17:28:01.751 13635-13824 BufferQueueProducer     com.simats.cardiotoxai               D  [VRI[MainActivity]#1(BLAST Consumer)1](id:354300000001,api:1,p:13635,c:13635) disconnect: api 1
+2026-07-13 17:28:01.753 13635-13635 ViewRootImplExtImpl     com.simats.cardiotoxai               D  wrapConfigInfoIntoFlags rotation=0, smallestScreenWidthDp=360, relayoutAsync=false, newFlags=23592960, title=com.simats.cardiotoxai/com.simats.cardiotoxai.MainActivity
+2026-07-13 17:28:01.771 13635-13635 VRI[MainActivity]       com.simats.cardiotoxai               D  relayoutWindow result, sizeChanged:false, surfaceControlChanged:true, transformHintChanged:false, mSurfaceSize:Point(1080, 2412), mLastSurfaceSize:Point(1080, 2412), mWidth:1080, mHeight:2412, requestedWidth:1080, requestedHeight:2412, transformHint:0, lastTransformHint:0, installOrientation:0, displayRotation:0, isSurfaceValid:false, attr.flag:-2122252032, useBlast:true, tmpFrames:ClientWindowFrames{frame=[0,0][1080,2412] display=[0,0][1080,2412] parentFrame=[0,0][0,0]}
+2026-07-13 17:28:01.772 13635-13635 BLASTBufferQueue        com.simats.cardiotoxai               D  [VRI[MainActivity]#1](f:0,a:2) destructor()
+2026-07-13 17:28:01.772 13635-13635 BufferQueueConsumer     com.simats.cardiotoxai               D  [VRI[MainActivity]#1(BLAST Consumer)1](id:354300000001,api:0,p:-1,c:13635) disconnect
+2026-07-13 17:28:01.774 13635-13635 VRI[MainActivity]       com.simats.cardiotoxai               D  onFocusEvent false
+2026-07-13 17:28:01.775 13635-13635 callGcSupression        com.simats.cardiotoxai               D  java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.Object java.lang.reflect.Method.invoke(java.lang.Object, java.lang.Object[])' on a null object reference
+2026-07-13 17:28:01.776 13635-13635 VRI[MainActivity]       com.simats.cardiotoxai               D  setWindowStopped stopped:true
+2026-07-13 17:28:02.791 13635-13896 OplusScrollToTopManager com.simats.cardiotoxai               D  com.simats.cardiotoxai/com.simats.cardiotoxai.MainActivity,This DecorView@71b9f6f[MainActivity] change focus to false

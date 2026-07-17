@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analyzing Risk — CardioTox AI</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .loading-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 24px;
+      text-align: center;
+      background: var(--bg);
+    }
+    .status-text {
+      margin-top: 32px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .substatus-text {
+      margin-top: 8px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      max-width: 320px;
+    }
+    .ai-badge {
+      margin-top: 48px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border: 1px solid var(--primary);
+      padding: 4px 12px;
+      border-radius: 12px;
+      background: var(--primary-container);
+    }
+  </style>
+</head>
+<body>
+<div class="app-frame">
+  <div class="loading-container">
+    <div class="pulse-ring-container">
+      <div class="pulse-ring-1"></div>
+      <div class="pulse-ring-2"></div>
+      <div class="pulse-ring-3"></div>
+      <div class="pulse-inner">
+        <img src="CardioToxAILogo.png" alt="CardioTox AI">
+      </div>
+    </div>
+
+    <div class="status-text" id="status-text">Processing Clinical Metrics</div>
+    <div class="substatus-text" id="substatus-text">Mapping values to clinical scoring thresholds…</div>
+
+    <div class="ai-badge">CardioTox AI Engine</div>
+  </div>
+</div>
+
+<script type="module" src="js/ai-prediction.js"></script>
+</body>
+</html>

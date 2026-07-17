@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clinical Risk Report — CardioTox AI</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .report-card { background: var(--surface); border: 1px solid var(--card-border); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-card); margin: 16px 20px; }
+    .report-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 1.5px solid #F1F5F9; padding-bottom: 16px; margin-bottom: 16px; }
+    .report-title { font-size: 18px; font-weight: 800; color: var(--text-primary); }
+    .report-date { font-size: 12px; color: var(--text-secondary); }
+    .demo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 13px; color: var(--text-secondary); margin-bottom: 16px; }
+    .demo-item { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px dashed #F1F5F9; }
+    .demo-label { font-weight: 600; color: var(--text-muted); }
+    .demo-value { font-weight: 700; color: var(--text-primary); }
+    .overall-risk-box { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; border-radius: var(--radius-lg); text-align: center; margin-bottom: 24px; position: relative; overflow: hidden; }
+    .overall-score-circle { width: 88px; height: 88px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 800; color: white; margin-bottom: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); border: 4px solid rgba(255,255,255,0.3); }
+    .overall-cat { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+    .recommendations-box { background: var(--primary-container); border: 1px solid var(--card-border); border-radius: var(--radius-lg); padding: 16px; margin-top: 20px; }
+    .recommendation-item { font-size: 13px; line-height: 1.6; color: var(--text-primary); margin-bottom: 8px; display: flex; gap: 8px; }
+    .recommendation-item::before { content: "•"; color: var(--primary); font-weight: bold; }
+    .chart-container { margin: 24px 0; }
+    .chart-title { font-size: 14px; font-weight: 700; color: var(--text-primary); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .action-row { display: flex; gap: 12px; padding: 0 20px 24px; }
+  </style>
+</head>
+<body>
+<div class="app-frame">
+  <div class="app-bar">
+    <button class="back-btn" id="back-btn">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+    </button>
+    <div class="app-bar-title">Clinical Risk Report</div>
+    <button id="home-btn" style="width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--text-primary);">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:22px;height:22px;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+    </button>
+  </div>
+
+  <div class="screen-content no-nav">
+    <div class="report-card">
+      <div class="report-header">
+        <div>
+          <div class="report-title">CardioTox AI Profile</div>
+          <div class="report-date" id="report-id">Record ID: —</div>
+        </div>
+        <div id="report-timestamp" style="font-size:12px;font-weight:600;color:var(--text-muted);">—</div>
+      </div>
+
+      <!-- Demographics Header -->
+      <div class="demo-grid">
+        <div class="demo-item"><span class="demo-label">Patient Name:</span><span class="demo-value" id="p-name">—</span></div>
+        <div class="demo-item"><span class="demo-label">Age/Gender:</span><span class="demo-value" id="p-age-gender">—</span></div>
+        <div class="demo-item"><span class="demo-label">Patient Code:</span><span class="demo-value" id="p-code">—</span></div>
+        <div class="demo-item"><span class="demo-label">Exposure (yrs):</span><span class="demo-value" id="p-exposure">—</span></div>
+        <div class="demo-item"><span class="demo-label">Smoking:</span><span class="demo-value" id="p-smoking">—</span></div>
+        <div class="demo-item"><span class="demo-label">Alcohol:</span><span class="demo-value" id="p-alcohol">—</span></div>
+        <div class="demo-item"><span class="demo-label">Diabetes:</span><span class="demo-value" id="p-diabetes">—</span></div>
+        <div class="demo-item"><span class="demo-label">Hypertension:</span><span class="demo-value" id="p-hypertension">—</span></div>
+      </div>
+
+      <!-- Widescreen Columns Layout -->
+      <div class="report-columns">
+        <!-- Left Column: Risk & Vitals & Breakdown -->
+        <div>
+          <!-- Overall Risk Badge Box -->
+          <div class="overall-risk-box" id="overall-box">
+            <div class="overall-score-circle" id="overall-score">—</div>
+            <div class="overall-cat" id="overall-cat">—</div>
+            <div style="font-size:12px;opacity:0.85;" id="overall-confidence">Confidence: —</div>
+          </div>
+
+          <!-- Vital Inputs Reference -->
+          <div class="chart-title">Clinical Parameters</div>
+          <div class="demo-grid" style="margin-bottom:24px;">
+            <div class="demo-item"><span class="demo-label">Blood Arsenic:</span><span class="demo-value" id="v-arsenic">—</span></div>
+            <div class="demo-item"><span class="demo-label">Heart Rate:</span><span class="demo-value" id="v-hr">—</span></div>
+            <div class="demo-item"><span class="demo-label">QTc Interval:</span><span class="demo-value" id="v-qtc">—</span></div>
+            <div class="demo-item"><span class="demo-label">Troponin I:</span><span class="demo-value" id="v-troponin">—</span></div>
+            <div class="demo-item"><span class="demo-label">CK-MB:</span><span class="demo-value" id="v-ckmb">—</span></div>
+            <div class="demo-item"><span class="demo-label">LVEF:</span><span class="demo-value" id="v-lvef">—</span></div>
+          </div>
+
+          <!-- Section Scores -->
+          <div class="chart-title">Organ System Risk Breakdown</div>
+          <div style="display:flex;flex-direction:column;gap:16px;margin-bottom:24px;">
+            <!-- Arsenic Exposure -->
+            <div class="card section-score-card">
+              <div class="section-score-header">
+                <span class="section-score-title">Arsenic Toxicity &amp; Exposure</span>
+                <span class="section-score-value" id="s-ars-val">—</span>
+              </div>
+              <div class="progress-bar"><div class="progress-bar-fill" id="s-ars-bar" style="width:0%;"></div></div>
+              <div class="section-score-basis" id="s-ars-basis">—</div>
+            </div>
+
+            <!-- Cardiac Electrical -->
+            <div class="card section-score-card">
+              <div class="section-score-header">
+                <span class="section-score-title">Cardiac Electrical (ECG)</span>
+                <span class="section-score-value" id="s-elec-val">—</span>
+              </div>
+              <div class="progress-bar"><div class="progress-bar-fill" id="s-elec-bar" style="width:0%;"></div></div>
+              <div class="section-score-basis" id="s-elec-basis">—</div>
+            </div>
+
+            <!-- Cardiac Biomarker -->
+            <div class="card section-score-card">
+              <div class="section-score-header">
+                <span class="section-score-title">Myocardial Injury Biomarkers</span>
+                <span class="section-score-value" id="s-bio-val">—</span>
+              </div>
+              <div class="progress-bar"><div class="progress-bar-fill" id="s-bio-bar" style="width:0%;"></div></div>
+              <div class="section-score-basis" id="s-bio-basis">—</div>
+            </div>
+
+            <!-- Structural Cardiac -->
+            <div class="card section-score-card">
+              <div class="section-score-header">
+                <span class="section-score-title">Structural Function (ECHO)</span>
+                <span class="section-score-value" id="s-struct-val">—</span>
+              </div>
+              <div class="progress-bar"><div class="progress-bar-fill" id="s-struct-bar" style="width:0%;"></div></div>
+              <div class="section-score-basis" id="s-struct-basis">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Trend Chart & Recommendations -->
+        <div>
+          <!-- Historical Risk Trend Chart -->
+          <div class="chart-container" style="margin-top:0;">
+            <div class="chart-title">Historical Risk Trend</div>
+            <canvas id="trend-chart" style="width:100%;height:180px;border-radius:var(--radius-lg);"></canvas>
+          </div>
+
+          <!-- Recommendations Box -->
+          <div class="recommendations-box" style="margin-top:16px;">
+            <div style="font-weight:700;font-size:14px;color:var(--primary-dark);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.05em;display:flex;align-items:center;gap:6px;">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:18px;height:18px;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              Clinical Recommendations
+            </div>
+            <div id="recommendations-list">
+              <!-- loaded dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions Row -->
+    <div class="action-row">
+      <button id="share-btn" class="btn btn-outline btn-block btn-share">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 10.742l4.605-2.7a3.003 3.003 0 000-4.084l-4.605-2.7m0 13.568l4.605 2.7a3.003 3.003 0 010 4.084l-4.605 2.7M12 12h.01M5 12a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+        Share Report
+      </button>
+      <button id="print-btn" class="btn btn-primary btn-block btn-print">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+        Print / PDF
+      </button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="js/clinical-report.js"></script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — CardioTox AI</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .profile-card {
+      background: var(--surface);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+    .profile-avatar-large {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--grad-start), var(--grad-end));
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 32px; font-weight: 800;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(124,58,237,0.25);
+    }
+    .profile-name { font-size: 18px; font-weight: 800; color: var(--text-primary); }
+    .profile-email { font-size: 14px; color: var(--text-secondary); margin-top: 4px; }
+    .settings-group {
+      background: var(--surface);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      margin: 0 20px 20px;
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+    }
+  </style>
+</head>
+<body>
+<div class="app-frame has-nav">
+  <div class="app-bar">
+    <a href="dashboard.html" class="back-btn">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+    </a>
+    <div>
+      <div class="app-bar-title">Settings</div>
+      <div class="app-bar-subtitle">Application Configuration</div>
+    </div>
+  </div>
+
+  <div class="screen-content">
+    <!-- Profile Card -->
+    <div class="profile-card">
+      <div class="profile-avatar-large" id="profile-avatar">—</div>
+      <div class="profile-name" id="profile-name">Loading…</div>
+      <div class="profile-email" id="profile-email">doctor@hospital.com</div>
+      <span class="risk-badge Low" style="margin-top: 12px;">Verified Doctor Profile</span>
+    </div>
+
+    <!-- Professional Details Card -->
+    <div class="settings-group">
+      <div style="font-weight:700;font-size:14px;color:var(--text-primary);margin-bottom:16px;text-transform:uppercase;letter-spacing:0.05em;display:flex;align-items:center;gap:6px;">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="var(--primary)" style="width:18px;height:18px;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+        Professional Details
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="doctor-specialization">Clinical Specialization</label>
+        <input id="doctor-specialization" type="text" class="form-input" placeholder="e.g. Consultant Cardiologist">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="doctor-hospital">Affiliated Hospital / Clinic</label>
+        <input id="doctor-hospital" type="text" class="form-input" placeholder="e.g. Metro Heart Institute">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="doctor-regid">Medical Registration ID</label>
+        <input id="doctor-regid" type="text" class="form-input" placeholder="e.g. MCI-284920-A">
+      </div>
+      <button id="save-profile-btn" class="btn btn-primary btn-block">Save Professional Info</button>
+    </div>
+
+    <!-- Application Settings & Preferences -->
+    <div class="settings-group">
+      <div style="font-weight:700;font-size:14px;color:var(--text-primary);margin-bottom:16px;text-transform:uppercase;letter-spacing:0.05em;display:flex;align-items:center;gap:6px;">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="var(--primary)" style="width:18px;height:18px;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+        App Preferences
+      </div>
+      
+      <!-- Biometrics Toggle -->
+      <div class="flex justify-between items-center" style="padding:12px 0;border-bottom:1px solid #F1F5F9;">
+        <div>
+          <div style="font-weight:600;font-size:14px;">Biometric Sync Login</div>
+          <div style="font-size:12px;color:var(--text-secondary);">Enable fingerprint/face ID authentication</div>
+        </div>
+        <label class="toggle"><input type="checkbox" id="pref-biometric" checked><div class="toggle-track"></div></label>
+      </div>
+
+      <!-- Notifications Toggle -->
+      <div class="flex justify-between items-center" style="padding:12px 0;border-bottom:1px solid #F1F5F9;">
+        <div>
+          <div style="font-weight:600;font-size:14px;">Push Notifications</div>
+          <div style="font-size:12px;color:var(--text-secondary);">Alerts on critical patient risk calculations</div>
+        </div>
+        <label class="toggle"><input type="checkbox" id="pref-notifications" checked><div class="toggle-track"></div></label>
+      </div>
+
+      <!-- Guidelines Check Button -->
+      <div style="margin-top: 16px;">
+        <button id="view-guidelines-btn" class="btn btn-secondary btn-block">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:16px;height:16px;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          View Clinical Guidelines
+        </button>
+      </div>
+    </div>
+
+    <!-- Clinical Guidelines Modal -->
+    <div class="modal-overlay" id="guidelines-modal">
+      <div class="modal-sheet" style="padding-bottom: 24px;">
+        <div class="modal-handle"></div>
+        <div class="modal-title">Clinical Reference Thresholds</div>
+        <div style="max-height: 320px; overflow-y: auto; font-size:13px; color:var(--text-secondary); line-height: 1.6;">
+          <p style="margin-bottom:12px;"><strong>Arsenic Exposure Limit:</strong> WHO safety threshold is 10 µg/L. Exposure durations over 5 years significantly amplify chronic cardiovascular risk.</p>
+          <p style="margin-bottom:12px;"><strong>QTc Normal Limits:</strong> Men: &lt; 450 ms, Women: &lt; 460 ms. Values exceeding 470 ms (men) or 480 ms (women) represent prolonged depolarization.</p>
+          <p style="margin-bottom:12px;"><strong>Troponin I Normal Limit:</strong> Cutoff value is typically &lt; 0.04 ng/mL. Levels exceeding 0.04 ng/mL indicate myocardial tissue damage.</p>
+          <p style="margin-bottom:12px;"><strong>CK-MB Normal Limit:</strong> Reference range is &lt; 25 U/L. Elevated CK-MB is indicative of acute cardiac damage.</p>
+          <p style="margin-bottom:12px;"><strong>LVEF Ejection Fraction:</strong> Normal: &ge; 50%. Moderate dysfunction: 40-49%. Severe failure: &lt; 40%.</p>
+        </div>
+        <button class="btn btn-primary btn-block mt-4" id="guidelines-close">Close Guide</button>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div style="padding: 0 20px 48px;">
+      <button id="logout-btn" class="btn btn-outline btn-block btn-lg" style="color:var(--error);border-color:var(--error);background:#FFF5F5;">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+        Logout Account
+      </button>
+    </div>
+  </div>
+
+  <!-- Bottom Nav -->
+  <nav class="bottom-nav">
+    <div class="nav-item" onclick="location.href='dashboard.html'">
+      <div class="nav-item-indicator"></div>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+      <span>Home</span>
+    </div>
+    <div class="nav-item" onclick="location.href='patients.html'">
+      <div class="nav-item-indicator"></div>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+      <span>Patients</span>
+    </div>
+    <div class="nav-item" onclick="location.href='patient-history.html'">
+      <div class="nav-item-indicator"></div>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      <span>History</span>
+    </div>
+    <div class="nav-item active" id="nav-settings">
+      <div class="nav-item-indicator"></div>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M11.078 2.25c-.288 0-.576.082-.822.246a1.5 1.5 0 00-.518.715l-.648 2.305a7.5 7.5 0 00-2.454 1.417L4.33 6.012a1.5 1.5 0 00-.883-.112 1.5 1.5 0 00-.77.472L1.472 8.01a1.5 1.5 0 00-.28 1.139c.078.4.298.756.618 1.002l1.966 1.503a7.5 7.5 0 000 2.873l-1.966 1.502a1.5 1.5 0 00-.338 2.141l1.205 1.637c.247.336.6.568 1.002.648a1.5 1.5 0 001.14-.28l2.305-.648a7.5 7.5 0 002.453 1.417l.649 2.305c.08.402.312.755.648 1.002.336.247.755.337 1.157.251l2.004-.428a1.5 1.5 0 001.074-1.074l.428-2.004a7.5 7.5 0 002.453-1.417l2.305.648c.4.112.825.022 1.157-.251.332-.273.535-.67.57-1.104l.18-2.203a7.5 7.5 0 001.417-2.453l2.305-.649c.402-.08.755-.312 1.002-.648s.337-.755.251-1.157l-.428-2.004a1.5 1.5 0 00-1.074-1.074l-2.004-.428a7.5 7.5 0 00-1.417-2.453l.648-2.305c.112-.4.022-.825-.251-1.157a1.5 1.5 0 00-1.104-.57l-2.203-.18a7.5 7.5 0 00-2.453-1.417l-.649-2.305a1.5 1.5 0 00-.648-1.002A1.5 1.5 0 0012.922 2.25h-1.844zM12 15a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"/></svg>
+      <span>Settings</span>
+    </div>
+  </nav>
+
+</div>
+<script type="module" src="js/settings.js"></script>
+</body>
+</html>
