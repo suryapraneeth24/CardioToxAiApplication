@@ -1,0 +1,24 @@
+{
+  "name": "cardiotox-selenium-tests",
+  "version": "1.0.0",
+  "description": "Selenium E2E Automation Test Suite & Report Generator for CardioTox AI Web Frontend",
+  "main": "tests/login-tests.js",
+  "scripts": {
+    "test": "node tests/login-tests.js",
+    "generate-report": "python generate_report.py"
+  },
+  "keywords": [
+    "selenium",
+    "webdriver",
+    "e2e-testing",
+    "cardiotox-ai",
+    "web-automation"
+  ],
+  "author": "SIMATS Research / CardioTox AI QA Team",
+  "license": "ISC",
+  "dependencies": {
+    "chromedriver": "^122.0.0",
+    "geckodriver": "^4.3.0",
+    "selenium-webdriver": "^4.18.0"
+  }
+}

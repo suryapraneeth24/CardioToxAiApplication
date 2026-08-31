@@ -1,0 +1,19 @@
+{
+  "name": "cardiotox-load-tests",
+  "version": "1.0.0",
+  "description": "Baseline Load Testing & Performance Benchmarking Suite for CardioTox AI",
+  "main": "baseline-load-test.js",
+  "scripts": {
+    "test:load": "node baseline-load-test.js",
+    "generate-report": "python generate_load_report.py"
+  },
+  "keywords": [
+    "load-testing",
+    "performance-benchmarking",
+    "baseline-testing",
+    "rps",
+    "cardiotox-ai"
+  ],
+  "author": "SIMATS Research / CardioTox AI QA Team",
+  "license": "ISC"
+}

@@ -1,0 +1,22 @@
+{
+  "name": "cardiotox-appium-node-tests",
+  "version": "1.0.0",
+  "description": "Node.js Appium Mobile E2E Automation Test Suite for CardioTox AI Android App",
+  "main": "tests/mobile-e2e-tests.js",
+  "scripts": {
+    "test:mobile": "node tests/mobile-e2e-tests.js",
+    "generate-report": "python generate_appium_report.py"
+  },
+  "keywords": [
+    "appium",
+    "webdriverio",
+    "mobile-automation",
+    "android",
+    "cardiotox-ai"
+  ],
+  "author": "SIMATS Research / CardioTox AI QA Team",
+  "license": "ISC",
+  "dependencies": {
+    "webdriverio": "^8.32.0"
+  }
+}
