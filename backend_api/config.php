@@ -21,7 +21,7 @@ define('FROM_EMAIL', 'suryapraneethl24@gmail.com');
 define('SMTP_HOST', 'smtp.gmail.com');                  // SMTP Server (e.g., smtp.gmail.com)
 define('SMTP_PORT', 587);                               // SMTP Port (587 for TLS, 465 for SSL)
 define('SMTP_USER', 'suryapraneethl24@gmail.com');      // SMTP Username (your Gmail address)
-define('SMTP_PASS', 'pedz mwcb gqfg pcqk');          // SMTP App Password (generate from Google Account)
+define('SMTP_PASS', 'obyo tayl zdsy txls');          // SMTP App Password (generate from Google Account)
 define('SMTP_SECURE', 'tls');                           // Encryption: 'tls' or 'ssl'
 
 function getDB() {
