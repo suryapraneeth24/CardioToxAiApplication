@@ -24,6 +24,12 @@ SUITES_INFO = [
         "focus": "Android Activities, Camera Upload, OCR Verification, TFLite Inference & Navigation",
     },
     {
+        "name": "Security — Vulnerability & Pen-Test Suite (OWASP)",
+        "file": "security-tests/CardioTox_Security_Vulnerability_Report.xlsx",
+        "sheet": "Security Detailed Test Cases",
+        "focus": "OWASP Top 10, Injection, XSS, CSRF, Auth/Session, Access Control, Headers",
+    },
+    {
         "name": "Load Testing — Performance & SLA (100 VUs)",
         "file": "load-tests/CardioTox_Load_Testing_Report.xlsx",
         "sheet": "Load Test Cases",

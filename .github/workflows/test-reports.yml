@@ -105,12 +105,41 @@ jobs:
           path: load-tests/CardioTox_Load_Testing_Report.xlsx
           retention-days: 30
 
+  security-vulnerability-tests:
+    name: 🔐 Vulnerability & Security Tests (320)
+    runs-on: ubuntu-latest
+    steps:
+      - name: 📥 Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: 🐍 Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 📦 Install Python Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install openpyxl
+
+      - name: 🔐 Generate Vulnerability & Security Excel Report
+        run: python security-tests/generate_security_report.py
+
+      - name: 📤 Upload Security Excel Results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: security-results
+          path: security-tests/CardioTox_Security_Vulnerability_Report.xlsx
+          retention-days: 30
+
   compile-master-report:
     name: 📊 Compile Master Report & Deploy
     needs:
       - selenium-web-tests
       - appium-android-tests
       - load-performance-tests
+      - security-vulnerability-tests
     if: always()
     runs-on: ubuntu-latest
     steps:
@@ -144,6 +173,12 @@ jobs:
         with:
           name: load-results
           path: load-tests
+
+      - name: ⬇️ Download Security Excel Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: security-results
+          path: security-tests
 
       - name: 📊 Compile Master Excel, Site & GitHub Summary
         run: python scripts/generate_github_summary.py
