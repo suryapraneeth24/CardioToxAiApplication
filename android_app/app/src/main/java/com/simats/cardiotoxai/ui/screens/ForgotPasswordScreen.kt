@@ -1,92 +1,42 @@
 package com.simats.cardiotoxai.ui.screens
 
-import androidx.compose.runtime.*
-import androidx.compose.runtime.collectAsState
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.LockReset
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.*
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.simats.cardiotoxai.viewmodel.AuthViewModel
-import com.simats.cardiotoxai.viewmodel.AuthState
-import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ForgotPasswordScreen(
     authViewModel: AuthViewModel,
-    onNavigateToOtp: (String) -> Unit,
+    onNavigateToOtp: (String) -> Unit = {},
     onNavigateBack: () -> Unit
 ) {
-    var email by remember { mutableStateOf("") }
-    var emailError by remember { mutableStateOf("") }
     val scrollState = rememberScrollState()
 
-    val authState by authViewModel.authState.collectAsState()
-    val snackbarHostState = remember { SnackbarHostState() }
-    val scope = rememberCoroutineScope()
-    val focusManager = LocalFocusManager.current
-
-    val isLoading = authState is AuthState.Loading
-
-    LaunchedEffect(authState) {
-        when (val state = authState) {
-            is AuthState.OtpSent -> {
-                onNavigateToOtp(email.trim())
-                authViewModel.resetState()
-            }
-            is AuthState.Error -> {
-                scope.launch {
-                    snackbarHostState.showSnackbar(
-                        message = state.message,
-                        duration = SnackbarDuration.Short
-                    )
-                }
-                authViewModel.resetState()
-            }
-            else -> Unit
-        }
-    }
-
-    fun validateAndSendOtp() {
-        focusManager.clearFocus()
-        emailError = ""
-        if (email.isBlank()) {
-            emailError = "Email is required"
-            return
-        }
-        if (!android.util.Patterns.EMAIL_ADDRESS.matcher(email.trim()).matches()) {
-            emailError = "Enter a valid email address"
-            return
-        }
-        authViewModel.sendOtpForPasswordReset(email.trim())
-    }
-
     Scaffold(
-        snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
         containerColor = MaterialTheme.colorScheme.primaryContainer
-    ) { paddingValues ->
+    ) { _ ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(0.dp)
                 .verticalScroll(scrollState)
         ) {
             // Blue gradient header with back button
@@ -104,7 +54,6 @@ fun ForgotPasswordScreen(
                         )
                     )
             ) {
-                // Back button top-left
                 IconButton(
                     onClick = onNavigateBack,
                     modifier = Modifier
@@ -148,7 +97,7 @@ fun ForgotPasswordScreen(
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "We'll send a verification code to your email",
+                        text = "Account Recovery Notice",
                         fontSize = 13.sp,
                         color = Color.White.copy(alpha = 0.85f),
                         textAlign = TextAlign.Center,
@@ -157,7 +106,7 @@ fun ForgotPasswordScreen(
                 }
             }
 
-            // Card
+            // Unavailable notice card
             Card(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -173,86 +122,56 @@ fun ForgotPasswordScreen(
                         .padding(horizontal = 24.dp, vertical = 28.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Text(
-                        text = "Enter your registered email address and we'll send an OTP to reset your password.",
-                        fontSize = 13.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.padding(bottom = 20.dp)
-                    )
-
-                    OutlinedTextField(
-                        value = email,
-                        onValueChange = { email = it; emailError = "" },
-                        label = { Text("Email Address") },
-                        leadingIcon = { Icon(Icons.Filled.Email, contentDescription = "Email") },
-                        isError = emailError.isNotEmpty(),
-                        supportingText = {
-                            if (emailError.isNotEmpty()) Text(emailError, color = MaterialTheme.colorScheme.error)
-                        },
-                        keyboardOptions = KeyboardOptions(
-                            keyboardType = KeyboardType.Email,
-                            imeAction = ImeAction.Done
-                        ),
-                        keyboardActions = KeyboardActions(onDone = { validateAndSendOtp() }),
-                        singleLine = true,
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(12.dp),
-                        enabled = !isLoading
-                    )
-
-                    Spacer(modifier = Modifier.height(24.dp))
-
-                    // Send OTP button
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(52.dp)
-                            .background(
-                                brush = if (!isLoading) Brush.horizontalGradient(
-                                    colors = listOf(Color(0xFF003FD8), Color(0xFF0048F8))
-                                ) else Brush.horizontalGradient(
-                                    colors = listOf(Color(0xFF90B0FF), Color(0xFF90B0FF))
-                                ),
-                                shape = RoundedCornerShape(14.dp)
-                            )
-                            .clickable(enabled = !isLoading) { validateAndSendOtp() },
-                        contentAlignment = Alignment.Center
+                    Surface(
+                        color = Color(0xFFFFFBEB),
+                        shape = RoundedCornerShape(14.dp),
+                        border = BorderStroke(1.dp, Color(0xFFFCD34D)),
+                        modifier = Modifier.fillMaxWidth()
                     ) {
-                        if (isLoading) {
-                            CircularProgressIndicator(
-                                color = Color.White,
-                                strokeWidth = 2.5.dp,
-                                modifier = Modifier.size(24.dp)
+                        Column(
+                            modifier = Modifier.padding(18.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.Warning,
+                                contentDescription = "Unavailable",
+                                tint = Color(0xFFD97706),
+                                modifier = Modifier.size(36.dp)
                             )
-                        } else {
+                            Spacer(modifier = Modifier.height(10.dp))
                             Text(
-                                text = "Send OTP",
-                                color = Color.White,
+                                text = "Password Recovery Currently Unavailable",
                                 fontSize = 16.sp,
-                                fontWeight = FontWeight.SemiBold,
-                                letterSpacing = 0.5.sp
+                                fontWeight = FontWeight.Bold,
+                                color = Color(0xFF92400E),
+                                textAlign = TextAlign.Center
+                            )
+                            Spacer(modifier = Modifier.height(8.dp))
+                            Text(
+                                text = "Self-service password recovery via email/OTP is temporarily disabled. Please contact your system administrator to reset your password or create a new account.",
+                                fontSize = 13.sp,
+                                color = Color(0xFF78350F),
+                                textAlign = TextAlign.Center,
+                                lineHeight = 19.sp
                             )
                         }
                     }
 
-                    Spacer(modifier = Modifier.height(20.dp))
+                    Spacer(modifier = Modifier.height(24.dp))
 
-                    Row(
-                        horizontalArrangement = Arrangement.Center,
-                        verticalAlignment = Alignment.CenterVertically
+                    Button(
+                        onClick = onNavigateBack,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(50.dp),
+                        shape = RoundedCornerShape(12.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF0048F8))
                     ) {
                         Text(
-                            text = "Remember your password? ",
-                            fontSize = 14.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                        Text(
-                            text = "Sign In",
-                            fontSize = 14.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            color = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.clickable(enabled = !isLoading) { onNavigateBack() }
+                            text = "Back to Sign In",
+                            color = Color.White,
+                            fontSize = 15.sp,
+                            fontWeight = FontWeight.SemiBold
                         )
                     }
                 }

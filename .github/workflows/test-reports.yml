@@ -2,7 +2,7 @@ name: CardioTox AI — Test Suites & Excel Automation Reports
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "main", "test-automation" ]
   pull_request:
     branches: [ "main" ]
   workflow_dispatch:
@@ -61,3 +61,4 @@ jobs:
             load-tests/CardioTox_Load_Testing_Report.xlsx
             reports/GITHUB_ACTIONS_SUMMARY.md
           retention-days: 30
+

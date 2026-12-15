@@ -32,7 +32,7 @@ async function loadDashboard() {
   document.getElementById('stat-patients').textContent  = patients.length;
   document.getElementById('stat-today').textContent     = todayRecs.length;
   document.getElementById('stat-highrisk').textContent  = highRisk.length;
-  document.getElementById('stat-pending').textContent   = Math.max(0, patients.length - records.length);
+  document.getElementById('stat-pending').textContent   = patients.filter(p => (parseInt(p.report_count, 10) || 0) === 0).length;
 
   // Recent Patients (max 5)
   const patientEl = document.getElementById('recent-patients');

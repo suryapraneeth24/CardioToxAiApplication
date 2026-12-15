@@ -1,0 +1,33 @@
+{
+  "name": "cardiotox-selenium-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CardioTox AI - Selenium WebDriver 4 (TypeScript + Mocha) End-to-End Automation Framework with Excel/HTML/JSON reporting, GitHub Pages publishing and a 100-VU baseline load module.",
+  "author": "SIMATS QA Engineering",
+  "license": "MIT",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "run:local": "ts-node ./src/runners/runLocal.ts",
+    "report": "ts-node ./src/runners/generateReports.ts",
+    "test:e2e": "mocha",
+    "test:live": "cross-env E2E_MODE=live mocha",
+    "test:smoke": "cross-env E2E_MODE=live mocha --grep @smoke",
+    "load:baseline": "ts-node ./src/load/baselineLoad.ts",
+    "load:report": "ts-node ./src/load/baselineLoad.ts --report-only",
+    "clean": "node -e \"const fs=require('fs');['reports','screenshots','logs','load-reports'].forEach(d=>{try{fs.rmSync(d,{recursive:true,force:true})}catch(e){}})\""
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "selenium-webdriver": "^4.18.0"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^20.14.0",
+    "chromedriver": "^122.0.0",
+    "cross-env": "^7.0.3",
+    "geckodriver": "^4.3.0",
+    "mocha": "^10.7.3",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.5.4"
+  }
+}

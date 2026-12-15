@@ -45,6 +45,12 @@ data class UpdatePasswordRequest(
     @SerializedName("new_password_hash") val newPasswordHash: String
 )
 
+data class UpdateProfileRequest(
+    @SerializedName("user_id") val userId: String,
+    val name: String,
+    val email: String
+)
+
 // ─── Records ───────────────────────────────────────────────────────────────
 
 data class SaveRecordRequest(

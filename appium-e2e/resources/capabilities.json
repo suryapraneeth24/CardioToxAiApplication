@@ -1,0 +1,15 @@
+{
+  "platformName": "Android",
+  "appium:automationName": "UiAutomator2",
+  "appium:deviceName": "Android Emulator",
+  "appium:platformVersion": "14.0",
+  "appium:appPackage": "com.simats.cardiotoxai",
+  "appium:appActivity": "com.simats.cardiotoxai.MainActivity",
+  "appium:autoGrantPermissions": true,
+  "appium:noReset": false,
+  "appium:newCommandTimeout": 300,
+  "appium:connectHardwareKeyboard": true,
+  "appium:disableWindowAnimation": true,
+  "appium:uiautomator2ServerLaunchTimeout": 60000,
+  "appium:adbExecTimeout": 60000
+}

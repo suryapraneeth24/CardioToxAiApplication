@@ -1,29 +1,35 @@
 <?php
 require_once 'config.php';
 
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    http_response_code(405);
+    jsonResponse(false, 'Method not allowed');
+}
+
 $data = getPostData();
-if (!isset($data['email']) || !isset($data['new_password_hash'])) {
+$email = strtolower(trim((string)($data['email'] ?? '')));
+$clientHash = extractClientPasswordHash($data, 'new_password_hash', 'new_password');
+
+if ($email === '' || $clientHash === '') {
     jsonResponse(false, 'Missing required fields');
 }
 
 $db = getDB();
 
 try {
-    $stmt = $db->prepare('UPDATE users SET password_hash = ? WHERE email = ?');
-    $stmt->execute([$data['new_password_hash'], $data['email']]);
-    
-    if ($stmt->rowCount() > 0) {
-        jsonResponse(true, 'Password updated successfully');
-    } else {
-        // If rowCount is 0, user might not exist or the password is the same
-        $check = $db->prepare('SELECT id FROM users WHERE email = ?');
-        $check->execute([$data['email']]);
-        if ($check->fetch()) {
-            jsonResponse(true, 'Password updated successfully'); // It was the same password
-        } else {
-            jsonResponse(false, 'User not found');
-        }
+    $check = $db->prepare('SELECT id FROM users WHERE LOWER(email) = ? LIMIT 1');
+    $check->execute([$email]);
+    $user = $check->fetch();
+
+    if (!$user) {
+        jsonResponse(false, 'User not found');
     }
+
+    $secureHash = password_hash($clientHash, PASSWORD_DEFAULT);
+    $stmt = $db->prepare('UPDATE users SET password_hash = ? WHERE id = ?');
+    $stmt->execute([$secureHash, $user['id']]);
+
+    jsonResponse(true, 'Password updated successfully');
 } catch (Exception $e) {
     http_response_code(500);
     jsonResponse(false, 'Database error: ' . $e->getMessage());

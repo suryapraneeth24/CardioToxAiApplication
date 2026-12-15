@@ -193,7 +193,7 @@ async function renderScreen() {
 
     searchInput.addEventListener('input', debounce(() => {
       const q = searchInput.value.toLowerCase();
-      renderSelectorList(patients.filter(p => p.patient_name.toLowerCase().includes(q)));
+      renderSelectorList(patients.filter(p => (p.patient_name || '').toLowerCase().includes(q)));
     }, 250));
   }
 }

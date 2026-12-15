@@ -47,7 +47,8 @@ async function handleFile(type, file) {
   zone.classList.remove('uploaded');
   nameEl.textContent = '';
 
-  let text = '';
+  let text = { rawText: '', horizontalText: '' };
+  let ocrFailed = false;
   try {
     // 2. Perform OCR analyze
     text = await extractTextFromFile(file, prog => {
@@ -55,24 +56,30 @@ async function handleFile(type, file) {
     });
   } catch (e) {
     console.error(`OCR Extraction failed for ${type}:`, e);
-    text = '';
+    ocrFailed = true;
+    text = { rawText: '', horizontalText: '' };
   }
 
-  // 3. Keywords relevance check
-  const { relevant, hits } = isDocumentRelevant(text, type);
-  if (!relevant) {
-    // Reject file and clear input
-    const input = document.getElementById(`file-${type}`);
-    if (input) input.value = '';
+  // 3. Keywords relevance check (skip strict blocking if OCR engine failed/offline or text was empty)
+  const rawCombined = ((text.rawText || '') + (text.horizontalText || '')).trim();
+  if (!ocrFailed && rawCombined.length > 0) {
+    const { relevant } = isDocumentRelevant(text, type);
+    if (!relevant) {
+      // Reject file and clear input
+      const input = document.getElementById(`file-${type}`);
+      if (input) input.value = '';
 
-    statusEl.textContent = 'File mismatch (Rejected)';
-    statusEl.style.color = 'var(--error)';
+      statusEl.textContent = 'File mismatch (Rejected)';
+      statusEl.style.color = 'var(--error)';
 
-    // Show warning mismatch alert modal
-    document.getElementById('relevance-msg').textContent =
-      `This document does not seem to match the expected format for a "${type === 'ARSENIC' ? 'Blood Arsenic' : type === 'BIOMARKER' ? 'Cardiac Biomarker' : type}" report. Required clinical keywords were not detected. Please upload a valid report file.`;
-    document.getElementById('relevance-modal').classList.add('active');
-    return;
+      // Show warning mismatch alert modal
+      document.getElementById('relevance-msg').textContent =
+        `This document does not seem to match the expected format for a "${type === 'ARSENIC' ? 'Blood Arsenic' : type === 'BIOMARKER' ? 'Cardiac Biomarker' : type}" report. Required clinical keywords were not detected. Please upload a valid report file.`;
+      document.getElementById('relevance-modal').classList.add('active');
+      return;
+    }
+  } else if (ocrFailed) {
+    showToast(`OCR unavailable for ${type}; uploading file for manual value entry.`, 'warning');
   }
 
   // 4. Keywords are relevant - proceed with backend upload

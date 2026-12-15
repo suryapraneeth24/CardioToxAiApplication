@@ -135,6 +135,12 @@ class AnalysisViewModel(app: Application) : AndroidViewModel(app) {
             return
         }
 
+        // Compute Bazett QTc if only QT Interval + Heart Rate were provided
+        if (verifiedValues.qtc == null && verifiedValues.qtInterval != null && verifiedValues.heartRate != null && verifiedValues.heartRate!! > 0f) {
+            val rr = 60f / verifiedValues.heartRate!!
+            verifiedValues.qtc = verifiedValues.qtInterval!! / sqrt(rr.toDouble()).toFloat()
+        }
+
         // Validate mandatory fields — no silent defaults allowed
         val missingFields = buildList {
             if (verifiedValues.heartRate == null) add("Heart Rate")
@@ -232,6 +238,7 @@ class AnalysisViewModel(app: Application) : AndroidViewModel(app) {
                             report = report,
                             savedRecord = record
                         )
+                        uploadedFiles.clear()
 
                         // Refresh from backend — source of truth
                         loadPatients(doctorId)

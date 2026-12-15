@@ -14,6 +14,7 @@ sealed class AuthState {
     object Idle : AuthState()
     object Loading : AuthState()
     data class Success(val session: DoctorSession) : AuthState()
+    object Registered : AuthState()
     data class Error(val message: String) : AuthState()
     object OtpSent : AuthState()
     object OtpVerified : AuthState()
@@ -55,6 +56,21 @@ class AuthViewModel(app: Application) : AndroidViewModel(app) {
                     _state.value = AuthState.Success(session)
                 },
                 onFailure = { _state.value = AuthState.Error(it.message ?: "Login failed") }
+            )
+        }
+    }
+
+    fun register(name: String, email: String, password: String) {
+        if (name.isBlank() || email.isBlank() || password.isBlank()) {
+            _state.value = AuthState.Error("All fields are required")
+            return
+        }
+        viewModelScope.launch {
+            _state.value = AuthState.Loading
+            val result = repository.register(name, email, password)
+            result.fold(
+                onSuccess = { _state.value = AuthState.Registered },
+                onFailure = { _state.value = AuthState.Error(it.message ?: "Registration failed") }
             )
         }
     }
@@ -131,11 +147,15 @@ class AuthViewModel(app: Application) : AndroidViewModel(app) {
         _state.value = AuthState.Idle
     }
 
-    fun updateProfile(newName: String, newEmail: String) {
+    fun updateProfile(newName: String, newEmail: String, onResult: (Result<DoctorSession>) -> Unit = {}) {
         val current = _session.value ?: return
-        val updated = current.copy(name = newName, email = newEmail)
-        _session.value = updated
-        sessionManager.saveSession(updated, isRememberMe())
+        viewModelScope.launch {
+            val result = repository.updateProfile(current.id, newName, newEmail)
+            result.onSuccess { updated ->
+                _session.value = updated
+            }
+            onResult(result)
+        }
     }
 
     fun changePassword(currentEmail: String, newPassword: String, onResult: (Result<Unit>) -> Unit) {

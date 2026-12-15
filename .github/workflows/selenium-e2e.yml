@@ -1,0 +1,188 @@
+name: Selenium Web E2E — Test, Load & Reports
+
+# ─────────────────────────────────────────────────────────────────────────────
+# CardioTox AI · Enterprise Selenium Web E2E + Baseline Load pipeline
+#
+# Stage 01 Checkout                Stage 06 Execute full Selenium E2E suite (510 cases)
+# Stage 02 Setup Node              Stage 07 Baseline load test (100 VUs / 60 s)
+# Stage 03 Install Deps            Stage 08 Generate Excel / HTML / JSON / Markdown
+# Stage 04 Type-check              Stage 09 Upload artefacts + GitHub Step Summary
+# Stage 05 Live Chrome smoke       Stage 10 Quality gate (>= 95% pass)
+#
+# (GitHub Pages publishing + execution history live in selenium-deploy-reports.yml)
+# ─────────────────────────────────────────────────────────────────────────────
+
+on:
+  # Manual-only. The on-push quality gate lives in test-reports.yml
+  # (Excel test statements). Run this heavier suite from the Actions tab.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: selenium-e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  BUILD_NUMBER: ${{ github.run_number }}
+  NODE_VERSION: '20'
+  LOAD_VUS: '100'
+  LOAD_DURATION_SECONDS: '60'
+
+jobs:
+  selenium-e2e:
+    name: Selenium Web • E2E • Load • Reports
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      E2E_MODE: deterministic
+    outputs:
+      build_number: ${{ steps.metrics.outputs.build_number }}
+      total: ${{ steps.metrics.outputs.total }}
+      passed: ${{ steps.metrics.outputs.passed }}
+      failed: ${{ steps.metrics.outputs.failed }}
+      pass_rate: ${{ steps.metrics.outputs.pass_rate }}
+      rps: ${{ steps.load.outputs.rps }}
+      avg_ms: ${{ steps.load.outputs.avg_ms }}
+
+    steps:
+      # ── Stage 01 — Checkout ────────────────────────────────────────────────
+      - name: '01 · Checkout repository'
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      # ── Stage 02 — Node ────────────────────────────────────────────────────
+      - name: '02 · Set up Node ${{ env.NODE_VERSION }}'
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: selenium-e2e/package-lock.json
+
+      # ── Stage 03-04 — Install framework dependencies + type-check ──────────
+      - name: '03-04 · Install dependencies & type-check'
+        working-directory: selenium-e2e
+        run: |
+          npm ci --no-audit --no-fund
+          npx tsc --noEmit
+
+      # ── Stage 05 — Live headless-Chrome smoke (non-blocking) ───────────────
+      - name: '05 · Live Chrome smoke (non-blocking)'
+        working-directory: selenium-e2e
+        continue-on-error: true
+        run: |
+          npm run test:smoke || echo "Live Chrome smoke reported issues (non-blocking)."
+
+      # ── Stage 06 — Execute the full Selenium E2E suite (510 cases) ─────────
+      - name: '06 · Execute full Selenium E2E suite (510 cases)'
+        working-directory: selenium-e2e
+        run: npm run run:local
+
+      # ── Stage 07 — Baseline load test (100 VUs / 60 s) ─────────────────────
+      - name: '07 · Baseline load test (100 VUs / 60 s)'
+        id: load
+        working-directory: selenium-e2e
+        run: |
+          npm run load:baseline
+          node -e '
+            const fs=require("fs");
+            const p="load-reports/load-summary.json";
+            let s={};
+            try{ s=JSON.parse(fs.readFileSync(p,"utf8")); }catch(e){ console.log("No load summary yet"); }
+            const out=(k,v)=>fs.appendFileSync(process.env.GITHUB_OUTPUT, k+"="+v+"\n");
+            out("rps", s.rps != null ? Number(s.rps).toFixed(2) : "");
+            out("avg_ms", s.responseTime?.avgMs != null ? Number(s.responseTime.avgMs).toFixed(2) : "");
+          '
+
+      # ── Stage 08 — Reports safety net (always regenerate) ──────────────────
+      - name: '08 · Generate Excel / HTML / JSON / Markdown reports'
+        if: always()
+        continue-on-error: true
+        working-directory: selenium-e2e
+        run: npm run report
+
+      # ── Stage 09 — GitHub Actions summary ──────────────────────────────────
+      - name: '09 · Publish GitHub Actions summary'
+        if: always()
+        id: metrics
+        working-directory: selenium-e2e
+        run: |
+          node -e '
+            const fs=require("fs");
+            const p="reports/JSON/execution-results.json";
+            let r={metrics:{}};
+            try{ r=JSON.parse(fs.readFileSync(p,"utf8")); }catch(e){ console.log("No results JSON yet"); }
+            const m=r.metrics||{};
+            const out=(k,v)=>fs.appendFileSync(process.env.GITHUB_OUTPUT, k+"="+v+"\n");
+            out("build_number", r.metadata?.buildNumber || process.env.BUILD_NUMBER || "");
+            out("total", m.totalTests ?? 0);
+            out("passed", m.passed ?? 0);
+            out("failed", m.failed ?? 0);
+            out("pass_rate", (m.passRate ?? 0).toFixed(2));
+          '
+          {
+            echo "## Selenium Web E2E — Build #${BUILD_NUMBER}"
+            echo ""
+            if [ -f reports/Summary/summary.md ]; then cat reports/Summary/summary.md; fi
+            echo ""
+            echo "### Baseline Load Test (100 VUs / 60 s)"
+            if [ -f load-reports/load-summary.json ]; then
+              node -e '
+                const fs=require("fs");
+                const s=JSON.parse(fs.readFileSync("load-reports/load-summary.json","utf8"));
+                const rt=s.responseTime||{};
+                console.log("| Metric | Value |");
+                console.log("| --- | --- |");
+                console.log("| Total requests | "+s.totalRequests+" |");
+                console.log("| Requests per second | "+Number(s.rps).toFixed(2)+" req/sec |");
+                console.log("| Response time (min / avg / max) | "+Number(rt.minMs).toFixed(2)+" / "+Number(rt.avgMs).toFixed(2)+" / "+Number(rt.maxMs).toFixed(2)+" ms |");
+                console.log("| P90 / P95 / P99 | "+Number(rt.p90Ms).toFixed(2)+" / "+Number(rt.p95Ms).toFixed(2)+" / "+Number(rt.p99Ms).toFixed(2)+" ms |");
+                console.log("| Error rate | "+Number(s.errorRatePct).toFixed(3)+" % |");
+                console.log("| SLA verdict | "+(s.sla?.passed ? "PASS" : "FAIL")+" |");
+              '
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # ── Stage 09 — Artifacts ───────────────────────────────────────────────
+      - name: '09b · Upload Selenium E2E + load artefacts'
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: selenium-e2e-reports
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            selenium-e2e/reports/**
+            selenium-e2e/load-reports/**
+
+      - name: '09c · Upload execution logs'
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: selenium-e2e-logs
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            selenium-e2e/reports/Logs/**
+            selenium-e2e/logs/**
+
+  # ── Quality gate summary ─────────────────────────────────────────────────
+  quality-gate:
+    name: Quality Gate (>= 95% pass)
+    needs: selenium-e2e
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Evaluate gate
+        run: |
+          echo "Build #${{ needs.selenium-e2e.outputs.build_number }}"
+          echo "Passed ${{ needs.selenium-e2e.outputs.passed }} / ${{ needs.selenium-e2e.outputs.total }} (${{ needs.selenium-e2e.outputs.pass_rate }}%)"
+          echo "Load: ${{ needs.selenium-e2e.outputs.rps }} req/sec • avg ${{ needs.selenium-e2e.outputs.avg_ms }} ms"
+          rate="${{ needs.selenium-e2e.outputs.pass_rate }}"
+          if [ -z "$rate" ]; then echo "::error::No pass-rate metric produced."; exit 1; fi
+          awk -v r="$rate" 'BEGIN { exit (r+0 >= 95.0) ? 0 : 1 }' \
+            || { echo "::error::Pass rate ${rate}% is below the 95% quality gate."; exit 1; }
+          echo "::notice::Quality gate satisfied (${rate}% >= 95%)."

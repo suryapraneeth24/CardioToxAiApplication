@@ -143,9 +143,12 @@ function shareReport(patient, report) {
       text: summary,
       url: window.location.href
     }).catch(() => {});
+  } else if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(summary + '\nReport Link: ' + window.location.href)
+      .then(() => showToast('Report summary copied to clipboard!', 'success'))
+      .catch(() => showToast('Could not copy to clipboard automatically.', 'warning'));
   } else {
-    navigator.clipboard.writeText(summary + '\nReport Link: ' + window.location.href);
-    showToast('Report summary copied to clipboard!', 'success');
+    showToast('Share is not supported in this browser context.', 'info');
   }
 }
 

@@ -321,18 +321,19 @@ function reconstructHorizontalTextPdf(items) {
 
 // ── Text Extraction (Tesseract.js for images, PDF.js for PDFs) ───────────
 export async function extractTextFromFile(file, onProgress) {
-  const mime = file.type;
-  if (mime === 'application/pdf') {
-    return extractTextFromPdf(file);
+  const mime = (file.type || '').toLowerCase();
+  const name = (file.name || '').toLowerCase();
+  if (mime === 'application/pdf' || mime === 'application/x-pdf' || name.endsWith('.pdf')) {
+    return extractTextFromPdf(file, onProgress);
   }
-  if (mime.startsWith('image/')) {
+  if (mime.startsWith('image/') || /\.(png|jpe?g|webp|bmp)$/i.test(name)) {
     return extractTextFromImage(file, onProgress);
   }
-  throw new Error('Unsupported file type: ' + mime);
+  throw new Error('Unsupported file type: ' + (mime || name));
 }
 
 async function extractTextFromImage(file, onProgress) {
-  if (typeof Tesseract === 'undefined') throw new Error('Tesseract.js not loaded');
+  if (typeof Tesseract === 'undefined') throw new Error('OCR engine unavailable');
 
   const url = URL.createObjectURL(file);
   try {
@@ -352,8 +353,8 @@ async function extractTextFromImage(file, onProgress) {
   }
 }
 
-async function extractTextFromPdf(file) {
-  if (typeof pdfjsLib === 'undefined') throw new Error('PDF.js not loaded');
+async function extractTextFromPdf(file, onProgress) {
+  if (typeof pdfjsLib === 'undefined') throw new Error('PDF parser unavailable');
 
   const arrayBuffer = await file.arrayBuffer();
   const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
@@ -365,9 +366,33 @@ async function extractTextFromPdf(file) {
     textParts.push(content.items.map(item => item.str).join(' '));
     horizontalParts.push(reconstructHorizontalTextPdf(content.items));
   }
+  const combinedRaw = textParts.join('\n').trim();
+  const combinedHoriz = horizontalParts.join('\n').trim();
+
+  // Scanned PDF fallback: render page 1 to canvas and run Tesseract OCR if available
+  if (!combinedRaw && pdf.numPages > 0 && typeof Tesseract !== 'undefined') {
+    const page = await pdf.getPage(1);
+    const viewport = page.getViewport({ scale: 2.0 });
+    const canvas = document.createElement('canvas');
+    canvas.width = viewport.width;
+    canvas.height = viewport.height;
+    await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+    const result = await Tesseract.recognize(canvas, 'eng', {
+      logger: m => {
+        if (onProgress && m.status === 'recognizing text') {
+          onProgress(m.progress);
+        }
+      },
+    });
+    return {
+      rawText: result.data.text || '',
+      horizontalText: reconstructHorizontalTextTesseract(result)
+    };
+  }
+
   return {
-    rawText: textParts.join('\n'),
-    horizontalText: horizontalParts.join('\n')
+    rawText: combinedRaw,
+    horizontalText: combinedHoriz
   };
 }
 

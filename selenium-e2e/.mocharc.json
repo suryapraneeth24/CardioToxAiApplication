@@ -1,0 +1,7 @@
+{
+  "require": ["ts-node/register", "tests/hooks.ts"],
+  "spec": ["tests/**/*.spec.ts"],
+  "timeout": 120000,
+  "reporter": "spec",
+  "recursive": true
+}

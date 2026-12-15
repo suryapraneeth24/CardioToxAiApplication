@@ -8,7 +8,7 @@ if ($method === 'POST') {
     $data = getPostData();
     $required = ['id', 'doctor_id', 'patient_name'];
     foreach ($required as $field) {
-        if (!isset($data[$field]) || $data[$field] === '') {
+        if (!isset($data[$field]) || trim((string)$data[$field]) === '') {
             jsonResponse(false, "Missing required field: $field");
         }
     }
@@ -25,9 +25,9 @@ if ($method === 'POST') {
              exposure_duration_years=VALUES(exposure_duration_years), symptoms=VALUES(symptoms), notes=VALUES(notes)'
         );
         $stmt->execute([
-            $data['id'],
-            $data['doctor_id'],
-            $data['patient_name'],
+            trim((string)$data['id']),
+            trim((string)$data['doctor_id']),
+            trim((string)$data['patient_name']),
             $data['patient_code'] ?? null,
             $data['age'] ?? null,
             $data['gender'] ?? null,
@@ -40,7 +40,7 @@ if ($method === 'POST') {
             $data['symptoms'] ?? null,
             $data['notes'] ?? null,
         ]);
-        jsonResponse(true, 'Patient saved', ['patient_id' => $data['id']]);
+        jsonResponse(true, 'Patient saved', ['patient_id' => trim((string)$data['id'])]);
     } catch (Exception $e) {
         http_response_code(500);
         jsonResponse(false, 'Database error: ' . $e->getMessage());
@@ -56,8 +56,16 @@ if ($method === 'POST') {
     try {
         $stmt = $db->prepare(
             'SELECT p.*, 
-             (SELECT COUNT(*) FROM records r WHERE r.record_data LIKE CONCAT(\'%"patient_id":"\', p.id, \'"%\')) as report_count,
-             (SELECT r2.created_at FROM records r2 WHERE r2.record_data LIKE CONCAT(\'%"patient_id":"\', p.id, \'"%\') ORDER BY r2.created_at DESC LIMIT 1) as last_visit
+             (SELECT COUNT(*) FROM records r WHERE r.user_id = p.doctor_id AND (
+                r.record_data LIKE CONCAT(\'%"patientId":"\', p.id, \'"%\')
+                OR r.record_data LIKE CONCAT(\'%"patient_id":"\', p.id, \'"%\')
+                OR r.record_data LIKE CONCAT(\'%"patient":{"id":"\', p.id, \'"%\')
+             )) as report_count,
+             (SELECT r2.created_at FROM records r2 WHERE r2.user_id = p.doctor_id AND (
+                r2.record_data LIKE CONCAT(\'%"patientId":"\', p.id, \'"%\')
+                OR r2.record_data LIKE CONCAT(\'%"patient_id":"\', p.id, \'"%\')
+                OR r2.record_data LIKE CONCAT(\'%"patient":{"id":"\', p.id, \'"%\')
+             ) ORDER BY r2.created_at DESC LIMIT 1) as last_visit
              FROM patients p
              WHERE p.doctor_id = ?
              ORDER BY p.created_at DESC'
@@ -86,6 +94,7 @@ if ($method === 'POST') {
         jsonResponse(false, 'Database error: ' . $e->getMessage());
     }
 } else {
+    http_response_code(405);
     jsonResponse(false, 'Method not allowed');
 }
 ?>

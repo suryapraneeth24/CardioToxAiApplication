@@ -708,12 +708,19 @@ private fun buildVerifiedValues(fieldValues: Map<String, String>): OcrExtractedV
     fun float(key: String) = fieldValues[key]?.toFloatOrNull()
     fun str(key: String) = fieldValues[key]?.takeIf { it.isNotBlank() }
 
+    val hr = float("heartRate")
+    val qt = float("qtInterval")
+    val qtc = float("qtc") ?: if (qt != null && hr != null && hr > 0f) {
+        val rr = 60f / hr
+        (qt / kotlin.math.sqrt(rr.toDouble())).toFloat()
+    } else null
+
     return OcrExtractedValues(
-        heartRate    = float("heartRate"),
+        heartRate    = hr,
         prInterval   = float("prInterval"),
         qrsDuration  = float("qrsDuration"),
-        qtInterval   = float("qtInterval"),
-        qtc          = float("qtc"),
+        qtInterval   = qt,
+        qtc          = qtc,
         rhythm       = str("rhythm"),
         bloodArsenic = float("bloodArsenic"),
         urineArsenic = float("urineArsenic"),

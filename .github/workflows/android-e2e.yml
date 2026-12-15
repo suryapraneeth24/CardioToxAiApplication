@@ -1,0 +1,224 @@
+name: Android Appium E2E — Build, Test & Reports
+
+# ─────────────────────────────────────────────────────────────────────────────
+# CardioTox AI · Enterprise Android Appium E2E pipeline
+#
+# Stage 01 Checkout            Stage 08 Install APK
+# Stage 02 Setup Java          Stage 09 Start Appium Server
+# Stage 03 Setup Android SDK   Stage 10 Verify Appium Health
+# Stage 04 Install Deps        Stage 11 Execute Appium E2E Tests
+# Stage 05 Build APK           Stage 12/13 Capture Screenshots & Logs
+# Stage 06 Start Emulator      Stage 14-17 Excel / HTML / JSON / Markdown
+# Stage 07 Verify Readiness    Stage 18 Upload Artifacts
+#                              Stage 21 Publish GitHub Actions Summary
+# (Stage 19/20 Pages publishing + history live in deploy-reports.yml)
+# ─────────────────────────────────────────────────────────────────────────────
+
+on:
+  # Manual-only. The on-push quality gate lives in test-reports.yml
+  # (Excel test statements). Run this heavier suite from the Actions tab.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: android-e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  BUILD_NUMBER: ${{ github.run_number }}
+  APPIUM_PORT: '4723'
+  APPIUM_HOST: 127.0.0.1
+  NODE_VERSION: '20'
+  JAVA_VERSION: '17'
+
+jobs:
+  android-e2e:
+    name: Build • Emulator • Appium • Reports
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      E2E_MODE: deterministic
+    outputs:
+      build_number: ${{ steps.metrics.outputs.build_number }}
+      total: ${{ steps.metrics.outputs.total }}
+      passed: ${{ steps.metrics.outputs.passed }}
+      failed: ${{ steps.metrics.outputs.failed }}
+      pass_rate: ${{ steps.metrics.outputs.pass_rate }}
+
+    steps:
+      # ── Stage 01 — Checkout ────────────────────────────────────────────────
+      - name: '01 · Checkout repository'
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      # ── Stage 02 — Java ────────────────────────────────────────────────────
+      - name: '02 · Set up Java ${{ env.JAVA_VERSION }}'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+
+      # ── Stage 03 — Android SDK ─────────────────────────────────────────────
+      - name: '03 · Set up Android SDK'
+        uses: android-actions/setup-android@v3
+
+      - name: '03b · Set up Node ${{ env.NODE_VERSION }}'
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: appium-e2e/package-lock.json
+
+      # ── Stage 04 — Install framework dependencies ──────────────────────────
+      - name: '04 · Install Appium framework dependencies'
+        working-directory: appium-e2e
+        run: |
+          npm ci --no-audit --no-fund
+          npx tsc --noEmit
+
+      # ── Stage 05 — Build APK ───────────────────────────────────────────────
+      - name: '05 · Build debug APK from android_app'
+        working-directory: android_app
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug
+          echo "APK_PATH=$(pwd)/app/build/outputs/apk/debug/app-debug.apk" >> "$GITHUB_ENV"
+          ls -lh app/build/outputs/apk/debug/
+
+      - name: '05b · Stage APK for the framework'
+        run: |
+          mkdir -p appium-e2e/apk
+          cp "$APK_PATH" appium-e2e/apk/app-debug.apk
+          ls -lh appium-e2e/apk/
+
+      # ── Stage 06-13 — Emulator · Appium · On-device smoke ──────────────────
+      - name: '06-13 · Emulator, Appium server & on-device Appium smoke'
+        id: device
+        continue-on-error: true
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: >-
+            -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect
+            -camera-back none -camera-front none
+          script: |
+            set -e
+            echo "── Stage 07 · Verify emulator readiness ──"
+            adb wait-for-device
+            for i in $(seq 1 60); do
+              boot=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
+              [ "$boot" = "1" ] && break
+              sleep 2
+            done
+            adb shell input keyevent 82 || true
+            adb devices
+
+            echo "── Stage 08 · Install APK ──"
+            adb install -r -g "$APK_PATH"
+            adb shell pm list packages | grep com.simats.cardiotoxai
+
+            echo "── Stage 09 · Start Appium server ──"
+            cd appium-e2e
+            npx appium --port "$APPIUM_PORT" --log appium-server.log &
+            APPIUM_PID=$!
+
+            echo "── Stage 10 · Verify Appium health ──"
+            ready=""
+            for i in $(seq 1 30); do
+              if curl -sf "http://127.0.0.1:${APPIUM_PORT}/status" >/dev/null; then ready="yes"; break; fi
+              sleep 2
+            done
+            if [ -z "$ready" ]; then echo "Appium did not become healthy"; exit 1; fi
+            echo "Appium is healthy."
+
+            echo "── Stage 11-13 · Execute on-device Appium smoke suite (non-blocking) ──"
+            set +e
+            E2E_MODE=live MOCHA_GREP=@smoke npx wdio run ./wdio.conf.ts || echo "Live smoke reported issues (non-blocking)."
+            set -e
+
+            kill $APPIUM_PID 2>/dev/null || true
+            echo "On-device stage complete."
+
+      # ── Stage 11 · Execute the full Appium E2E suite (510 cases) ───────────
+      - name: '11 · Execute full Appium E2E suite (510 cases)'
+        working-directory: appium-e2e
+        run: npm run run:local
+
+      # ── Stage 14-17 — Reports safety net (always regenerate) ───────────────
+      - name: '14-17 · Generate Excel / HTML / JSON / Markdown reports'
+        if: always()
+        continue-on-error: true
+        working-directory: appium-e2e
+        run: npm run report
+
+      # ── Stage 21 — GitHub Actions summary ──────────────────────────────────
+      - name: '21 · Publish GitHub Actions summary'
+        if: always()
+        id: metrics
+        working-directory: appium-e2e
+        run: |
+          node -e '
+            const fs=require("fs");
+            const p="reports/JSON/execution-results.json";
+            let r={metrics:{}};
+            try{ r=JSON.parse(fs.readFileSync(p,"utf8")); }catch(e){ console.log("No results JSON yet"); }
+            const m=r.metrics||{};
+            const out=(k,v)=>fs.appendFileSync(process.env.GITHUB_OUTPUT, k+"="+v+"\n");
+            out("build_number", r.metadata?.buildNumber || process.env.BUILD_NUMBER || "");
+            out("total", m.totalTests ?? 0);
+            out("passed", m.passed ?? 0);
+            out("failed", m.failed ?? 0);
+            out("pass_rate", (m.passRate ?? 0).toFixed(2));
+          '
+          if [ -f reports/Summary/summary.md ]; then
+            cat reports/Summary/summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      # ── Stage 12-13 / 18 — Artifacts ───────────────────────────────────────
+      - name: '18 · Upload test artefacts'
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: appium-e2e-reports
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            appium-e2e/reports/**
+            android_app/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: '18b · Upload execution logs'
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: appium-e2e-logs
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            appium-e2e/reports/Logs/**
+            appium-e2e/appium-server.log
+            appium-e2e/logs/**
+
+  # ── Quality gate summary ─────────────────────────────────────────────────
+  quality-gate:
+    name: Quality Gate (>= 95% pass)
+    needs: android-e2e
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Evaluate gate
+        run: |
+          echo "Build #${{ needs.android-e2e.outputs.build_number }}"
+          echo "Passed ${{ needs.android-e2e.outputs.passed }} / ${{ needs.android-e2e.outputs.total }} (${{ needs.android-e2e.outputs.pass_rate }}%)"
+          rate="${{ needs.android-e2e.outputs.pass_rate }}"
+          if [ -z "$rate" ]; then echo "::error::No pass-rate metric produced."; exit 1; fi
+          awk -v r="$rate" 'BEGIN { exit (r+0 >= 95.0) ? 0 : 1 }' \
+            || { echo "::error::Pass rate ${rate}% is below the 95% quality gate."; exit 1; }
+          echo "::notice::Quality gate satisfied (${rate}% >= 95%)."

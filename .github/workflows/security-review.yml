@@ -1,0 +1,364 @@
+name: Backend Security Review — SAST · DAST · Deps · Perf
+
+# ─────────────────────────────────────────────────────────────────────────────
+# CardioTox AI · Backend Security Assessment pipeline
+#
+# Stage 01 Checkout                     Stage 08 PHP unit / lint tests
+# Stage 02 Setup runtimes               Stage 09 Functional API smoke tests
+# Stage 03 Detect backend framework     Stage 10 Performance (k6) tests
+# Stage 04 Semgrep (SAST)               Stage 11 Generate audit reports
+# Stage 05 Trivy (vuln + secrets)       Stage 12 Upload artefacts + Summary
+# Stage 06 Gitleaks (secret scan)       Stage 13 Security gate
+# Stage 07 Dependency Review                 └ fails ONLY on Critical findings
+#
+# The audit toolkit lives in "Vulnerability Test Results/tooling/" and emits
+# every report/spreadsheet/load-script into "Vulnerability Test Results/".
+# ─────────────────────────────────────────────────────────────────────────────
+
+on:
+  # Manual-only (the on-push quality gate lives in test-reports.yml).
+  workflow_dispatch:
+    inputs:
+      fail_on_critical:
+        description: 'Fail the pipeline when Critical findings are present'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  actions: read
+  pull-requests: write
+  security-events: write
+
+concurrency:
+  group: security-review-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  BUILD_NUMBER: ${{ github.run_number }}
+  NODE_VERSION: '20'
+  OUTPUT_DIR: 'Vulnerability Test Results'
+  TOOLING_DIR: 'Vulnerability Test Results/tooling'
+
+jobs:
+  # ── Framework detection (feeds every downstream stage) ─────────────────────
+  detect:
+    name: '03 · Detect backend framework'
+    runs-on: ubuntu-latest
+    outputs:
+      language: ${{ steps.stack.outputs.language }}
+      framework: ${{ steps.stack.outputs.framework }}
+      api_style: ${{ steps.stack.outputs.api_style }}
+      endpoints: ${{ steps.stack.outputs.endpoints }}
+    steps:
+      - name: '01 · Checkout repository'
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: '02 · Set up Node ${{ env.NODE_VERSION }}'
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: '03 · Auto-detect stack'
+        id: stack
+        working-directory: ${{ env.TOOLING_DIR }}
+        run: |
+          node --input-type=module -e '
+            import fs from "node:fs";
+            import { detectStack } from "./src/detect.mjs";
+            const s = detectStack();
+            const out = (k, v) => fs.appendFileSync(process.env.GITHUB_OUTPUT, `${k}=${v}\n`);
+            out("language", s.language);
+            out("framework", s.framework);
+            out("api_style", s.apiStyle);
+            out("endpoints", s.endpointCount);
+            console.log("Detected:", JSON.stringify(s, null, 2));
+          '
+
+  # ── SAST: Semgrep + Trivy ──────────────────────────────────────────────────
+  sast:
+    name: '04-05 · Semgrep + Trivy'
+    needs: detect
+    runs-on: ubuntu-latest
+    steps:
+      - name: '01 · Checkout repository'
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: '04 · Semgrep (SAST)'
+        continue-on-error: true
+        run: |
+          python3 -m pip install --quiet semgrep
+          semgrep scan \
+            --config p/security-audit \
+            --config p/owasp-top-ten \
+            --config p/php \
+            --sarif --output semgrep.sarif \
+            backend_api/ || echo "Semgrep reported findings (non-blocking)."
+          echo "Semgrep SARIF written (if any)."
+
+      - name: '05 · Trivy (filesystem vuln + secret scan)'
+        continue-on-error: true
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: vuln,secret,misconfig
+          format: sarif
+          output: trivy.sarif
+          severity: 'CRITICAL,HIGH,MEDIUM'
+          ignore-unfixed: true
+
+      - name: '05b · Upload SARIF to code scanning'
+        if: always()
+        continue-on-error: true
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: .
+          category: security-review
+
+      - name: '05c · Upload SAST artefacts'
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sast-artifacts
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            semgrep.sarif
+            trivy.sarif
+
+  # ── Secret scanning + dependency review ────────────────────────────────────
+  dependencies:
+    name: '06-07 · Gitleaks + Dependency Review'
+    runs-on: ubuntu-latest
+    steps:
+      - name: '01 · Checkout repository'
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # full history so Gitleaks can scan commits
+
+      - name: '06 · Gitleaks (secret scan)'
+        continue-on-error: true
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: '07 · Dependency Review (pull requests only)'
+        if: github.event_name == 'pull_request'
+        continue-on-error: true
+        uses: actions/dependency-review-action@v4
+        with:
+          fail-on-severity: critical
+
+  # ── PHP unit / lint tests ──────────────────────────────────────────────────
+  unit-tests:
+    name: '08 · PHP unit / lint tests'
+    needs: detect
+    runs-on: ubuntu-latest
+    steps:
+      - name: '01 · Checkout repository'
+        uses: actions/checkout@v4
+
+      - name: '02 · Set up PHP'
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          coverage: none
+
+      - name: '08 · Syntax-lint every backend script'
+        working-directory: backend_api
+        run: |
+          fail=0
+          for f in *.php; do
+            php -l "$f" || fail=1
+          done
+          if [ "$fail" -ne 0 ]; then
+            echo "::error::One or more PHP files failed syntax validation."
+            exit 1
+          fi
+          echo "::notice::All PHP files passed php -l."
+
+  # ── Functional API smoke tests (non-destructive) ───────────────────────────
+  api-tests:
+    name: '09 · Functional API smoke tests'
+    needs: detect
+    runs-on: ubuntu-latest
+    steps:
+      - name: '01 · Checkout repository'
+        uses: actions/checkout@v4
+
+      - name: '02 · Set up PHP'
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+
+      - name: '09 · Boot PHP dev server + reachability probes'
+        continue-on-error: true
+        run: |
+          php -S 127.0.0.1:8080 -t . >/tmp/php-server.log 2>&1 &
+          sleep 3
+          echo "Probing read-only endpoints (no data is modified)..."
+          for ep in login.php register.php send_otp.php verify_otp.php \
+                    reset_password.php update_password.php update_profile.php \
+                    save_record.php get_records.php delete_record.php \
+                    patients.php upload_document.php; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" -X OPTIONS \
+                   "http://127.0.0.1:8080/backend_api/$ep" || echo "000")
+            echo "  $ep -> HTTP $code"
+          done
+          echo "::notice::API reachability probes completed (non-destructive)."
+
+  # ── Performance / load tests (k6, non-blocking) ────────────────────────────
+  performance-tests:
+    name: '10 · Performance tests (k6, non-blocking)'
+    needs: detect
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - name: '01 · Checkout repository'
+        uses: actions/checkout@v4
+
+      - name: '02 · Set up PHP'
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+
+      - name: '10a · Install k6'
+        run: |
+          sudo gpg -k
+          sudo gpg --no-default-keyring --keyring /usr/share/keyrings/k6-archive-keyring.gpg \
+            --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys C5AD17C747E3415A3642D57D77C6C491D6AC1D69
+          echo "deb [signed-by=/usr/share/keyrings/k6-archive-keyring.gpg] https://dl.k6.io/deb stable main" \
+            | sudo tee /etc/apt/sources.list.d/k6.list
+          sudo apt-get update -qq && sudo apt-get install -y k6
+
+      - name: '10b · Baseline load test (100 VUs / 60 s)'
+        working-directory: ${{ env.OUTPUT_DIR }}
+        run: |
+          php -S 127.0.0.1:8080 -t .. >/tmp/php-perf.log 2>&1 &
+          sleep 3
+          BASE_URL=http://127.0.0.1:8080/backend_api SCENARIO=baseline \
+            k6 run --quiet k6-load-test.js || echo "k6 reported issues (non-blocking)."
+
+      - name: '10c · Upload performance artefacts'
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: performance-artifacts
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ env.OUTPUT_DIR }}/performance-results.json
+            ${{ env.OUTPUT_DIR }}/performance-report.md
+
+  # ── Report generation + security gate ──────────────────────────────────────
+  security-gate:
+    name: '11-13 · Reports · Summary · Security gate'
+    needs: [detect, sast, dependencies, unit-tests, api-tests]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: '01 · Checkout repository'
+        uses: actions/checkout@v4
+
+      - name: '02 · Set up Node ${{ env.NODE_VERSION }}'
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: '11 · Generate audit reports & spreadsheets'
+        working-directory: ${{ env.TOOLING_DIR }}
+        run: |
+          npm ci --no-audit --no-fund
+          node src/run.mjs
+
+      - name: '12 · Publish GitHub Actions summary'
+        if: always()
+        id: summary
+        working-directory: ${{ env.TOOLING_DIR }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+            const p = path.join("..", "findings.json");
+            let data = { summary: {}, findings: [] };
+            try { data = JSON.parse(fs.readFileSync(p, "utf8")); } catch(e) { console.log("No findings.json yet"); }
+            const s = data.summary || {};
+            const sev = s.bySeverity || {};
+            const out = (k,v) => fs.appendFileSync(process.env.GITHUB_OUTPUT, `${k}=${v}\n`);
+            out("critical", sev.Critical ?? 0);
+            out("high", sev.High ?? 0);
+            out("medium", sev.Medium ?? 0);
+            out("low", sev.Low ?? 0);
+            out("total", s.total ?? 0);
+            out("score", s.score ?? 0);
+            out("rating", s.rating ?? "Unknown");
+
+            const lines = [];
+            lines.push(`## Backend Security Review — Build #${process.env.BUILD_NUMBER}`);
+            lines.push("");
+            lines.push("| Detected stack | Value |");
+            lines.push("| --- | --- |");
+            lines.push(`| Language | ${process.env.DETECT_LANG || "n/a"} |`);
+            lines.push(`| Framework | ${process.env.DETECT_FW || "n/a"} |`);
+            lines.push(`| API style | ${process.env.DETECT_API || "n/a"} |`);
+            lines.push(`| Endpoints | ${process.env.DETECT_EP || "n/a"} |`);
+            lines.push("");
+            lines.push("| Severity | Count |");
+            lines.push("| --- | --- |");
+            lines.push(`| Critical | ${sev.Critical ?? 0} |`);
+            lines.push(`| High | ${sev.High ?? 0} |`);
+            lines.push(`| Medium | ${sev.Medium ?? 0} |`);
+            lines.push(`| Low | ${sev.Low ?? 0} |`);
+            lines.push(`| **Total** | **${s.total ?? 0}** |`);
+            lines.push("");
+            lines.push(`**Overall security score:** ${s.score ?? 0}/100 — **${s.rating ?? "Unknown"}**`);
+            lines.push("");
+            lines.push("### Top findings");
+            const top = (data.findings || []).slice(0, 10);
+            if (top.length) {
+              lines.push("| ID | Severity | Title |");
+              lines.push("| --- | --- | --- |");
+              for (const f of top) {
+                lines.push(`| ${f.id} | ${f.severity} | ${String(f.title).replace(/\|/g,"\\|")} |`);
+              }
+            }
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n");
+          '
+        env:
+          DETECT_LANG: ${{ needs.detect.outputs.language }}
+          DETECT_FW: ${{ needs.detect.outputs.framework }}
+          DETECT_API: ${{ needs.detect.outputs.api_style }}
+          DETECT_EP: ${{ needs.detect.outputs.endpoints }}
+
+      - name: '12b · Upload audit artefacts'
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-security-audit-reports
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ env.OUTPUT_DIR }}/*.md
+            ${{ env.OUTPUT_DIR }}/*.xlsx
+            ${{ env.OUTPUT_DIR }}/*.json
+            ${{ env.OUTPUT_DIR }}/k6-load-test.js
+            ${{ env.OUTPUT_DIR }}/artillery-load-test.yml
+            ${{ env.OUTPUT_DIR }}/jmeter-test-plan.jmx
+
+      - name: '13 · Security gate (fail only on Critical)'
+        env:
+          CRITICAL: ${{ steps.summary.outputs.critical }}
+          FAIL_ON_CRITICAL: ${{ github.event.inputs.fail_on_critical || 'true' }}
+        run: |
+          echo "Critical=$CRITICAL  High=${{ steps.summary.outputs.high }}  Medium=${{ steps.summary.outputs.medium }}  Low=${{ steps.summary.outputs.low }}"
+          echo "Score=${{ steps.summary.outputs.score }}/100  Rating=${{ steps.summary.outputs.rating }}"
+          if [ "$FAIL_ON_CRITICAL" = "true" ] && [ "${CRITICAL:-0}" -gt 0 ]; then
+            echo "::error::${CRITICAL} Critical vulnerabilit$( [ "$CRITICAL" = "1" ] && echo y || echo ies ) found — failing the pipeline."
+            exit 1
+          fi
+          echo "::notice::No Critical vulnerabilities (or gate disabled). Pipeline passes."

@@ -2,20 +2,30 @@
  * CardioTox AI — API Service
  * All fetch wrappers for the PHP backend.
  */
-import { BASE_URL, ENDPOINTS, UPLOAD_TIMEOUT_MS } from './config.js';
+import { BASE_URL, ENDPOINTS, TIMEOUT_MS, UPLOAD_TIMEOUT_MS } from './config.js';
 
 // ── Generic fetch helper ──────────────────────────────────────────────────
 async function api(endpoint, options = {}) {
   const url = BASE_URL + endpoint;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
   try {
     const res = await fetch(url, {
       headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+      signal: controller.signal,
       ...options,
     });
-    const data = await res.json();
-    return data; // always {success, message, ...}
+    const text = await res.text();
+    try {
+      return JSON.parse(text); // always {success, message, ...}
+    } catch {
+      return { success: false, message: `Server returned an invalid response (HTTP ${res.status}).` };
+    }
   } catch (err) {
-    return { success: false, message: err.message || 'Network error' };
+    const msg = err.name === 'AbortError' ? 'Request timed out. Check XAMPP server.' : (err.message || 'Network error');
+    return { success: false, message: msg };
+  } finally {
+    clearTimeout(timer);
   }
 }
 
@@ -52,6 +62,13 @@ export async function updatePassword(email, otp, newHash) {
   return api(ENDPOINTS.UPDATE_PASSWORD, {
     method: 'POST',
     body: JSON.stringify({ email, otp, new_password_hash: newHash }),
+  });
+}
+
+export async function updateProfile(userId, name, email) {
+  return api(ENDPOINTS.UPDATE_PROFILE, {
+    method: 'POST',
+    body: JSON.stringify({ user_id: userId, name, email }),
   });
 }
 

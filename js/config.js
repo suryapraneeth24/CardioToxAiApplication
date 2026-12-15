@@ -1,11 +1,12 @@
 /**
  * CardioTox AI — Network Configuration
- * Single place to change the backend base URL.
- * Default: http://localhost/cardiotox_api/
+ * Automatically resolves to this project's backend_api/ folder on the current host,
+ * unless overridden in localStorage ('ctai_base_url').
  */
 
+const _defaultBase = new URL('../backend_api/', import.meta.url).href;
 const _savedBase = localStorage.getItem('ctai_base_url');
-export const BASE_URL = _savedBase || 'http://localhost/cardiotox_api/';
+export const BASE_URL = _savedBase || _defaultBase;
 
 export const ENDPOINTS = {
   LOGIN:           'login.php',
@@ -14,6 +15,7 @@ export const ENDPOINTS = {
   VERIFY_OTP:      'verify_otp.php',
   RESET_PASSWORD:  'reset_password.php',
   UPDATE_PASSWORD: 'update_password.php',
+  UPDATE_PROFILE:  'update_profile.php',
   SAVE_RECORD:     'save_record.php',
   GET_RECORDS:     'get_records.php',
   DELETE_RECORD:   'delete_record.php',

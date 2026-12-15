@@ -23,6 +23,9 @@ interface ApiService {
     @POST(NetworkConfig.UPDATE_PASSWORD)
     suspend fun updatePassword(@Body request: UpdatePasswordRequest): Response<BaseResponse>
 
+    @POST(NetworkConfig.UPDATE_PROFILE)
+    suspend fun updateProfile(@Body request: UpdateProfileRequest): Response<LoginResponse>
+
     @POST(NetworkConfig.SAVE_RECORD)
     suspend fun saveRecord(@Body request: SaveRecordRequest): Response<BaseResponse>
 

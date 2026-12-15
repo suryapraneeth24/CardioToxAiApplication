@@ -335,19 +335,21 @@ fun SettingsScreen(
                 var editName by remember { mutableStateOf(session?.name ?: "") }
                 var editEmail by remember { mutableStateOf(session?.email ?: "") }
                 var editError by remember { mutableStateOf<String?>(null) }
+                var isUpdatingProfile by remember { mutableStateOf(false) }
 
                 AlertDialog(
-                    onDismissRequest = { showEditProfileDialog = false },
+                    onDismissRequest = { if (!isUpdatingProfile) showEditProfileDialog = false },
                     title = { Text("Update Clinician Profile", fontWeight = FontWeight.Bold, color = TextPrimary) },
                     text = {
                         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                            Text("Modify your details below. Changes are saved locally.", fontSize = 13.sp, color = TextSecondary)
+                            Text("Modify your details below. Changes are saved to your account.", fontSize = 13.sp, color = TextSecondary)
                             
                             OutlinedTextField(
                                 value = editName,
                                 onValueChange = { editName = it; editError = null },
                                 label = { Text("Full Name") },
                                 singleLine = true,
+                                enabled = !isUpdatingProfile,
                                 modifier = Modifier.fillMaxWidth(),
                                 leadingIcon = { Icon(Icons.Filled.Person, contentDescription = null, tint = Purple700) }
                             )
@@ -357,6 +359,7 @@ fun SettingsScreen(
                                 onValueChange = { editEmail = it; editError = null },
                                 label = { Text("Email Address") },
                                 singleLine = true,
+                                enabled = !isUpdatingProfile,
                                 modifier = Modifier.fillMaxWidth(),
                                 leadingIcon = { Icon(Icons.Filled.Email, contentDescription = null, tint = Purple700) }
                             )
@@ -367,26 +370,42 @@ fun SettingsScreen(
                         }
                     },
                     confirmButton = {
-                        Button(
-                            onClick = {
-                                if (editName.isBlank() || editEmail.isBlank()) {
-                                    editError = "Fields cannot be empty"
-                                } else if (!android.util.Patterns.EMAIL_ADDRESS.matcher(editEmail).matches()) {
-                                    editError = "Invalid email format"
-                                } else {
-                                    authViewModel.updateProfile(editName.trim(), editEmail.trim())
-                                    showEditProfileDialog = false
-                                    android.widget.Toast.makeText(context, "Profile updated successfully", android.widget.Toast.LENGTH_SHORT).show()
-                                }
-                            },
-                            colors = ButtonDefaults.buttonColors(containerColor = Purple700)
-                        ) {
-                            Text("Save Changes")
+                        if (isUpdatingProfile) {
+                            CircularProgressIndicator(modifier = Modifier.size(24.dp), strokeWidth = 2.dp, color = Purple700)
+                        } else {
+                            Button(
+                                onClick = {
+                                    if (editName.isBlank() || editEmail.isBlank()) {
+                                        editError = "Fields cannot be empty"
+                                    } else if (!android.util.Patterns.EMAIL_ADDRESS.matcher(editEmail.trim()).matches()) {
+                                        editError = "Invalid email format"
+                                    } else {
+                                        isUpdatingProfile = true
+                                        authViewModel.updateProfile(editName.trim(), editEmail.trim()) { result ->
+                                            isUpdatingProfile = false
+                                            result.fold(
+                                                onSuccess = {
+                                                    showEditProfileDialog = false
+                                                    android.widget.Toast.makeText(context, "Profile updated successfully", android.widget.Toast.LENGTH_SHORT).show()
+                                                },
+                                                onFailure = {
+                                                    editError = it.message ?: "Failed to update profile"
+                                                }
+                                            )
+                                        }
+                                    }
+                                },
+                                colors = ButtonDefaults.buttonColors(containerColor = Purple700)
+                            ) {
+                                Text("Save Changes")
+                            }
                         }
                     },
                     dismissButton = {
-                        TextButton(onClick = { showEditProfileDialog = false }) {
-                            Text("Cancel", color = TextSecondary)
+                        if (!isUpdatingProfile) {
+                            TextButton(onClick = { showEditProfileDialog = false }) {
+                                Text("Cancel", color = TextSecondary)
+                            }
                         }
                     }
                 )

@@ -58,8 +58,19 @@ fun RegisterScreen(
 
     val isLoading = authState is AuthState.Loading
 
+    val context = androidx.compose.ui.platform.LocalContext.current
+
     LaunchedEffect(authState) {
         when (val state = authState) {
+            is AuthState.Registered -> {
+                android.widget.Toast.makeText(
+                    context,
+                    "Account created successfully! Please sign in.",
+                    android.widget.Toast.LENGTH_LONG
+                ).show()
+                authViewModel.resetState()
+                onNavigateToLogin()
+            }
             is AuthState.OtpSent -> {
                 onNavigateToOtp(email.trim())
                 authViewModel.resetState()
@@ -90,8 +101,8 @@ fun RegisterScreen(
         } else if (!android.util.Patterns.EMAIL_ADDRESS.matcher(email.trim()).matches()) {
             emailError = "Enter a valid email address"; valid = false
         }
-        if (password.length < 8) {
-            passwordError = "Password must be at least 8 characters"; valid = false
+        if (password.length < 6) {
+            passwordError = "Password must be at least 6 characters"; valid = false
         }
         if (confirmPassword.isBlank()) {
             confirmPasswordError = "Please confirm your password"; valid = false
@@ -100,10 +111,7 @@ fun RegisterScreen(
         }
 
         if (valid) {
-            // Store pending data in ViewModel before requesting OTP
-            authViewModel.pendingName = fullName.trim()
-            authViewModel.pendingPassword = password
-            authViewModel.sendOtpForRegistration(email.trim())
+            authViewModel.register(fullName.trim(), email.trim(), password)
         }
     }
 

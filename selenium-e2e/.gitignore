@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Generated reports & artifacts (re-generated in CI)
+reports/
+load-reports/
+screenshots/
+logs/
+*.log
+
+# Environment
+.env
+.env.local
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Appium / WebdriverIO caches
+allure-results/
+*.tsbuildinfo

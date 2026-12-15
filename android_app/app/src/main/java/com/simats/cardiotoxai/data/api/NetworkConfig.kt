@@ -1,21 +1,34 @@
 package com.simats.cardiotoxai.data.api
 
+import android.os.Build
+
 /**
- * ╔══════════════════════════════════════════════════════════╗
- * ║  SINGLE PLACE TO CHANGE THE BACKEND IP ADDRESS          ║
- * ║  For emulator: use 10.0.2.2 (maps to localhost)         ║
- * ║  For physical device: use your PC's local IP address    ║
- * ║  Example physical device: "http://192.168.1.5/cardiotox_api/"  ║
- * ╚══════════════════════════════════════════════════════════╝
+ * Single place to configure the PHP backend URL.
+ * Automatically picks 10.0.2.2 on Android Emulator, or the host PC's LAN IP on a physical device.
  */
 object NetworkConfig {
-    /**
-     * Change ONLY this value when switching between emulator and physical device.
-     * Emulator → 10.0.2.2  |  Physical device → your LAN IP (e.g. 192.168.1.5)
-     */
-    private const val HOST = "10.197.24.201"
+    private val isEmulator: Boolean
+        get() = (Build.BRAND.startsWith("generic") && Build.DEVICE.startsWith("generic"))
+            || Build.FINGERPRINT.startsWith("generic")
+            || Build.FINGERPRINT.startsWith("unknown")
+            || Build.HARDWARE.contains("goldfish")
+            || Build.HARDWARE.contains("ranchu")
+            || Build.MODEL.contains("google_sdk")
+            || Build.MODEL.contains("Emulator")
+            || Build.MODEL.contains("Android SDK built for x86")
+            || Build.MANUFACTURER.contains("Genymotion")
+            || Build.PRODUCT.contains("sdk")
+            || Build.PRODUCT.contains("emulator")
+
+    private const val EMULATOR_HOST = "10.0.2.2"
+    private const val PHYSICAL_DEVICE_HOST = "10.21.120.201"
     private const val PORT = "80"
-    const val BASE_URL = "http://$HOST:$PORT/cardiotox_api/"
+
+    val HOST: String
+        get() = if (isEmulator) EMULATOR_HOST else PHYSICAL_DEVICE_HOST
+
+    val BASE_URL: String
+        get() = "http://$HOST:$PORT/CardioToxAiApp_web/backend_api/"
 
     // API endpoint paths (relative to BASE_URL)
     const val LOGIN = "login.php"
@@ -24,6 +37,7 @@ object NetworkConfig {
     const val VERIFY_OTP = "verify_otp.php"
     const val RESET_PASSWORD = "reset_password.php"
     const val UPDATE_PASSWORD = "update_password.php"
+    const val UPDATE_PROFILE = "update_profile.php"
     const val SAVE_RECORD = "save_record.php"
     const val GET_RECORDS = "get_records.php"
     const val DELETE_RECORD = "delete_record.php"

@@ -1,0 +1,184 @@
+name: Deploy Selenium E2E Reports to GitHub Pages
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Publishes the Selenium Web E2E + Baseline Load reports to GitHub Pages and
+# archives every execution under a build-NNN history folder.
+#
+# The published site lives on the `gh-pages` branch:
+#
+#   /selenium-reports/latest/                -> execution-report.html, dashboard.html,
+#                                               trends.html, summary.md,
+#                                               execution-results.json, Excel/,
+#                                               load/, screenshots/, logs/
+#   /selenium-reports/history/build-NNN/     -> archived build reports
+#   /selenium-reports/history/history.json   -> execution history index (trends.html)
+#   /selenium/index.html                     -> redirect to the latest report
+#
+# One-time repository setup: Settings → Pages → Source = "Deploy from a branch"
+# → Branch = gh-pages / (root).
+# ─────────────────────────────────────────────────────────────────────────────
+
+on:
+  workflow_run:
+    workflows: [ 'Selenium Web E2E — Test, Load & Reports' ]
+    types: [ completed ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish latest report & archive history
+    runs-on: ubuntu-latest
+    if: >
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion != 'cancelled' &&
+       github.event.workflow_run.event != 'pull_request')
+    steps:
+      - name: '01 · Checkout repository'
+        uses: actions/checkout@v4
+
+      - name: '02 · Resolve triggering run id'
+        id: run
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_run" ]; then
+            echo "id=${{ github.event.workflow_run.id }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "id=${{ github.run_id }}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: '03 · Download report artefact'
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: selenium-e2e-reports
+          run-id: ${{ steps.run.outputs.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: artifact
+
+      - name: '04 · Rebuild reports from source if artefact is unavailable'
+        if: ${{ hashFiles('artifact/selenium-e2e/reports/latest/execution-report.html') == '' }}
+        run: |
+          cd selenium-e2e
+          npm ci --no-audit --no-fund
+          npm run report || npm run run:local
+          mkdir -p ../artifact/selenium-e2e
+          cp -r reports ../artifact/selenium-e2e/reports
+
+      # ── Merge with the existing gh-pages branch (keeps history) ────────────
+      - name: '05 · Restore previous published site (history)'
+        run: |
+          mkdir -p _pages
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null 2>&1; then
+            git fetch origin gh-pages --depth=1
+            git archive origin/gh-pages | tar -x -C _pages
+            echo "Restored previous gh-pages site."
+          else
+            echo "No gh-pages branch yet — a fresh site will be created."
+          fi
+
+      - name: '06 · Assemble latest report + archive build'
+        run: |
+          SRC=artifact/selenium-e2e/reports
+          [ -d "$SRC/latest" ] || { echo "::error::latest report bundle missing"; exit 1; }
+
+          BUILD=$(node -e "console.log(require('./$SRC/latest/execution-results.json').metadata.buildNumber)")
+          BUILD=$(printf "%03d" "$BUILD" 2>/dev/null || echo "$BUILD")
+          echo "BUILD=$BUILD" >> "$GITHUB_ENV"
+          mkdir -p selenium-reports/history
+
+          # 1. Replace the "latest" report, keeping the archive under history/
+          rm -rf selenium-reports/latest
+          mkdir -p selenium-reports/latest
+          cp -r "$SRC/latest/." selenium-reports/latest/
+
+          # 2. Attach the baseline load report to the published bundle
+          if [ -d artifact/selenium-e2e/load-reports ]; then
+            rm -rf selenium-reports/latest/load
+            mkdir -p selenium-reports/latest/load
+            cp -r artifact/selenium-e2e/load-reports/. selenium-reports/latest/load/
+          fi
+
+          # 3. Archive this build under history/build-NNN/
+          rm -rf "selenium-reports/history/build-${BUILD}"
+          mkdir -p "selenium-reports/history/build-${BUILD}"
+          if [ -d "$SRC/history/build-${BUILD}" ]; then
+            cp -r "$SRC/history/build-${BUILD}/." "selenium-reports/history/build-${BUILD}/"
+          else
+            cp -r "$SRC/latest/." "selenium-reports/history/build-${BUILD}/"
+          fi
+          if [ -f selenium-reports/latest/load/CardioTox_Load_Testing_Report.xlsx ]; then
+            mkdir -p "selenium-reports/history/build-${BUILD}/load"
+            cp -r selenium-reports/latest/load/. "selenium-reports/history/build-${BUILD}/load/"
+          fi
+
+          # 4. Merge the history index (previous builds + this build)
+          node -e '
+            const fs = require("fs");
+            const idx = "selenium-reports/history/history.json";
+            const src = process.argv[1];
+            let prev = [];
+            try { prev = JSON.parse(fs.readFileSync(idx, "utf8")); } catch (e) {}
+            let next = [];
+            try { next = JSON.parse(fs.readFileSync(src, "utf8")); } catch (e) {}
+            const map = new Map();
+            [...(Array.isArray(prev) ? prev : []), ...(Array.isArray(next) ? next : [])]
+              .forEach(e => map.set(String(e.buildNumber), e));
+            const merged = [...map.values()].sort((a, b) => Number(a.buildNumber) - Number(b.buildNumber));
+            fs.writeFileSync(idx, JSON.stringify(merged, null, 2));
+            console.log("History index now holds " + merged.length + " builds.");
+          ' "$SRC/history/history.json" || echo "No new history index to merge."
+
+          echo "Site contents:"; find selenium-reports -maxdepth 3 -type f | head -n 40
+
+      - name: '07 · Publish to the gh-pages branch'
+        run: |
+          # Move the assembled bundle into the restored site tree.
+          rm -rf _pages/selenium-reports
+          mv selenium-reports _pages/selenium-reports
+
+          # Landing page redirect for the Selenium report site
+          mkdir -p _pages/selenium
+          cat > _pages/selenium/index.html <<'HTML'
+          <!doctype html>
+          <html lang="en"><head><meta charset="utf-8"/>
+          <title>CardioTox AI — Selenium Web E2E Reports</title>
+          <meta http-equiv="refresh" content="0; url=../selenium-reports/latest/execution-report.html"/>
+          </head><body>
+          <p>Opening the latest Selenium E2E report… <a href="../selenium-reports/latest/execution-report.html">Continue</a></p>
+          </body></html>
+          HTML
+
+          cd _pages
+          git init -q
+          git checkout -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Publish Selenium Web E2E report for build #${BUILD}" || echo "Nothing to commit."
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git push origin gh-pages
+
+      - name: '08 · Summarise deployment'
+        run: |
+          OWNER="${{ github.repository_owner }}"
+          REPO="${{ github.repository }}"
+          REPO_NAME="${REPO##*/}"
+          BASE="https://${OWNER}.github.io/${REPO_NAME}/selenium-reports"
+          {
+            echo "## Selenium Web E2E reports published to GitHub Pages"
+            echo ""
+            echo "- Build: **#${BUILD}**"
+            echo "- Latest report: ${BASE}/latest/execution-report.html"
+            echo "- Dashboard: ${BASE}/latest/dashboard.html"
+            echo "- Trends: ${BASE}/latest/trends.html"
+            echo "- Baseline load report: ${BASE}/latest/load/CardioTox_Load_Testing_Report.xlsx"
+            echo "- Build archive: ${BASE}/history/build-${BUILD}/execution-report.html"
+          } >> "$GITHUB_STEP_SUMMARY"

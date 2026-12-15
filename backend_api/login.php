@@ -1,20 +1,34 @@
 <?php
 require_once 'config.php';
 
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    http_response_code(405);
+    jsonResponse(false, 'Method not allowed');
+}
+
 $data = getPostData();
-if (!isset($data['email']) || !isset($data['password_hash'])) {
-    jsonResponse(false, 'Missing required fields');
+$email = strtolower(trim((string)($data['email'] ?? '')));
+$clientHash = extractClientPasswordHash($data, 'password_hash', 'password');
+
+if ($email === '' || $clientHash === '') {
+    jsonResponse(false, 'Email and password are required.');
 }
 
 $db = getDB();
 
 try {
-    $stmt = $db->prepare('SELECT id, name, email FROM users WHERE email = ? AND password_hash = ?');
-    $stmt->execute([$data['email'], $data['password_hash']]);
+    $stmt = $db->prepare('SELECT id, name, email, password_hash FROM users WHERE LOWER(email) = ? LIMIT 1');
+    $stmt->execute([$email]);
     $user = $stmt->fetch();
 
-    if ($user) {
-        jsonResponse(true, 'Login successful', ['user' => $user]);
+    if ($user && verifyAndUpgradeUserPassword($db, $user['id'], $clientHash, $user['password_hash'])) {
+        jsonResponse(true, 'Login successful', [
+            'user' => [
+                'id' => $user['id'],
+                'name' => $user['name'],
+                'email' => $user['email']
+            ]
+        ]);
     } else {
         jsonResponse(false, 'Invalid email or password.');
     }

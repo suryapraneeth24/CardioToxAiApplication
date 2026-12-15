@@ -61,11 +61,16 @@ fun PatientHistoryScreen(
     onNavigateBack: () -> Unit,
 ) {
     val records by analysisViewModel.recordsList.collectAsState()
+    val patients by analysisViewModel.patientListState.collectAsState()
     var showDeleteConfirmDialog by remember { mutableStateOf(value = false) }
     var recordToDelete by remember { mutableStateOf<PatientRecord?>(value = null) }
 
-    LaunchedEffect(Unit) {
-        analysisViewModel.loadRecords(session?.id ?: "")
+    LaunchedEffect(session?.id) {
+        val docId = session?.id ?: ""
+        if (docId.isNotBlank()) {
+            analysisViewModel.loadPatients(docId)
+            analysisViewModel.loadRecords(docId)
+        }
     }
 
     // Filter records: if patientId matches doctorId, show all. Otherwise filter by patientId
@@ -79,8 +84,8 @@ fun PatientHistoryScreen(
 
     val isGeneralHistory = patientId == session?.id
 
-    val patient = remember(analysisViewModel.patients, patientId) {
-        if (isGeneralHistory) null else analysisViewModel.patients.find { it.id == patientId }
+    val patient = remember(patients, patientId, isGeneralHistory) {
+        if (isGeneralHistory) null else patients.find { it.id == patientId }
     }
 
     val patientName = remember(filteredRecords, patient, isGeneralHistory) {

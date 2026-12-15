@@ -15,7 +15,7 @@ const recordId  = sessionStorage.getItem('ctai_record_id');
 const verified  = JSON.parse(sessionStorage.getItem('ctai_verified') || '{}');
 const filePaths = JSON.parse(sessionStorage.getItem('ctai_file_paths') || '{}');
 
-if (!patientId || !recordId || !verified) {
+if (!patientId || !recordId || !verified || Object.keys(verified).length === 0) {
   showToast('Missing analysis data. Starting over.', 'error');
   navigate('patients.html');
 }
@@ -47,15 +47,15 @@ async function runAnalysis() {
 
     const clinicalInput = {
       patientId:             patient.id,
-      age:                   parseInt(patient.age),
-      gender:                patient.gender,
-      exposureDurationYears: parseFloat(patient.exposure_duration_years),
-      bloodArsenicUgL:       parseFloat(verified.bloodArsenic),
-      heartRateBpm:          parseFloat(verified.heartRate),
-      qtcMs:                 parseFloat(verified.qtc),
-      troponinIngML:         parseFloat(verified.troponinI),
-      ckMbUL:                parseFloat(verified.ckMb),
-      lvefPercent:           parseFloat(verified.lvef)
+      age:                   parseInt(patient.age, 10) || 0,
+      gender:                patient.gender || 'Male',
+      exposureDurationYears: parseFloat(patient.exposure_duration_years) || 0,
+      bloodArsenicUgL:       parseFloat(verified.bloodArsenic) || 0,
+      heartRateBpm:          parseFloat(verified.heartRate) || 0,
+      qtcMs:                 parseFloat(verified.qtc) || 0,
+      troponinIngML:         parseFloat(verified.troponinI) || 0,
+      ckMbUL:                parseFloat(verified.ckMb) || 0,
+      lvefPercent:           parseFloat(verified.lvef) || 0
     };
 
     // Run Javascript clinical scoring
@@ -72,14 +72,14 @@ async function runAnalysis() {
       doctorId:              patient.doctor_id,
       patientName:           patient.patient_name,
       patientCode:           patient.patient_code || '',
-      age:                   parseInt(patient.age),
-      gender:                patient.gender,
+      age:                   parseInt(patient.age, 10) || 0,
+      gender:                patient.gender || 'Male',
       occupation:            patient.occupation || '',
       smokingStatus:         patient.smoking_status || 'Never',
       alcoholStatus:         patient.alcohol_status || 'Never',
-      diabetes:              parseInt(patient.diabetes) === 1,
-      hypertension:          parseInt(patient.hypertension) === 1,
-      exposureDurationYears: parseFloat(patient.exposure_duration_years),
+      diabetes:              parseInt(patient.diabetes, 10) === 1,
+      hypertension:          parseInt(patient.hypertension, 10) === 1,
+      exposureDurationYears: parseFloat(patient.exposure_duration_years) || 0,
       symptoms:              patient.symptoms || '',
       notes:                 patient.notes || '',
       createdAt:             patient.created_at || ''

@@ -3,7 +3,7 @@
  */
 import { login } from './api.js';
 import { saveSession } from './auth.js';
-import { hashPassword, showToast, navigate } from './utils.js';
+import { hashPassword, showToast, navigate, getParam } from './utils.js';
 
 const form     = document.getElementById('login-form');
 const emailEl  = document.getElementById('email');
@@ -13,6 +13,15 @@ const errBanner= document.getElementById('error-banner');
 const errText  = document.getElementById('error-text');
 const togglePw = document.getElementById('toggle-pw');
 const remember = document.getElementById('remember-me');
+
+// Prefill email and show notice if just registered
+const prefilledEmail = getParam('email');
+if (prefilledEmail) {
+  emailEl.value = prefilledEmail;
+}
+if (getParam('registered') === '1') {
+  showToast('Registration complete! Sign in with your new account.', 'success', 4500);
+}
 
 // Password toggle
 togglePw.addEventListener('click', () => {
@@ -29,7 +38,7 @@ form.addEventListener('submit', async e => {
   e.preventDefault();
   hideError();
 
-  const email    = emailEl.value.trim();
+  const email    = emailEl.value.trim().toLowerCase();
   const password = pwEl.value;
 
   if (!email || !password) {
@@ -52,7 +61,7 @@ form.addEventListener('submit', async e => {
       showError(result.message || 'Invalid email or password.');
     }
   } catch (err) {
-    showError('Connection failed. Check server URL in Settings.');
+    showError('Connection failed. Make sure XAMPP Apache & MySQL are running.');
   } finally {
     btn.disabled  = false;
     btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14"/></svg> Sign In`;

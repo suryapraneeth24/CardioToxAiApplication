@@ -1,5 +1,5 @@
 -- CardioTox AI Database Setup
--- Run this in InfinityFree's phpMyAdmin
+-- Safe non-destructive schema (preserves existing tables and data)
 
 CREATE TABLE IF NOT EXISTS otps (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -14,15 +14,31 @@ CREATE TABLE IF NOT EXISTS otps (
     INDEX idx_expires (expires_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- Cleanup old OTPs (run as scheduled event or manually)
--- DELETE FROM otps WHERE created_at < DATE_SUB(NOW(), INTERVAL 24 HOUR);
-
 CREATE TABLE IF NOT EXISTS users (
     id VARCHAR(255) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     email VARCHAR(255) UNIQUE NOT NULL,
     password_hash VARCHAR(255) NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS patients (
+    id VARCHAR(255) PRIMARY KEY,
+    doctor_id VARCHAR(255) NOT NULL,
+    patient_name VARCHAR(255) NOT NULL,
+    patient_code VARCHAR(100) NULL,
+    age INT NULL,
+    gender VARCHAR(50) NULL,
+    occupation VARCHAR(255) NULL,
+    smoking_status VARCHAR(50) NULL,
+    alcohol_status VARCHAR(50) NULL,
+    diabetes TINYINT(1) DEFAULT 0,
+    hypertension TINYINT(1) DEFAULT 0,
+    exposure_duration_years FLOAT NULL,
+    symptoms TEXT NULL,
+    notes TEXT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_doctor (doctor_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE IF NOT EXISTS records (

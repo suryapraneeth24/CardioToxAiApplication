@@ -71,7 +71,7 @@ function renderList(patients) {
 
 searchEl.addEventListener('input', debounce(() => {
   const q = searchEl.value.toLowerCase();
-  renderList(allPatients.filter(p => p.patient_name.toLowerCase().includes(q)));
+  renderList(allPatients.filter(p => (p.patient_name || '').toLowerCase().includes(q)));
 }, 250));
 
 // Modal
