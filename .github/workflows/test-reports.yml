@@ -125,11 +125,11 @@ jobs:
       - name: 🔐 Generate Vulnerability & Security Excel Report
         run: python security-tests/generate_security_report.py
 
-      - name: 📤 Upload Security Excel Results
+      - name: 📤 Upload Vulnerability Test Results
         uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: security-results
+          name: vulnerability-test-results
           path: security-tests/CardioTox_Security_Vulnerability_Report.xlsx
           retention-days: 30
 
@@ -174,10 +174,10 @@ jobs:
           name: load-results
           path: load-tests
 
-      - name: ⬇️ Download Security Excel Artifact
+      - name: ⬇️ Download Vulnerability Test Results Artifact
         uses: actions/download-artifact@v4
         with:
-          name: security-results
+          name: vulnerability-test-results
           path: security-tests
 
       - name: 📊 Compile Master Excel, Site & GitHub Summary
