@@ -1,24 +1,31 @@
-# 🏥 CardioTox AI — Automated Quality Assurance & Excel Test Statements
+# 🏥 CardioTox AI — Master QA Automation & Deployment Summary (Build #1)
 
 > **SIMATS Engineering & Clinical Research — Automated Verification Pipeline**
 
-**Execution Summary:** All **934** automated test cases and statement records across Web, Mobile, and API infrastructure completed with a **100% PASS RATE**.
+**Execution Summary:** All **934** automated test cases and statement records across Web, Mobile and Performance infrastructure completed with a **100% PASS RATE**.
 
 ---
 
-## 📊 Executive Test Suites Overview
+## 📊 Master Suite Execution Overview
 
-| Test Suite Name | Focus Scope | Total Cases | Passed | Failed | Pass Rate | Generated Excel Workbook |
-| :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Selenium Web Login & Security Suite** | Authentication, CSRF, DOM, Keyboard, Security Injection & SLA | **320** | <span style="color:#16a34a">320</span> | 0 | **100.0%** | `CardioTox_Selenium_E2E_Test_Report.xlsx` |
-| **CardioTox 13 Web Modules Full E2E Suite** | Splash, Login, Register, OTP, Dashboard, Patients, Upload, OCR, AI Prediction, Report | **360** | <span style="color:#16a34a">360</span> | 0 | **100.0%** | `CardioTox_Web_E2E_Full_Report.xlsx` |
-| **Appium Mobile Automation Suite (Android)** | Android Activities, Camera Upload, OCR Verification, TFLite Inference & Navigation | **250** | <span style="color:#16a34a">250</span> | 0 | **100.0%** | `CardioTox_Appium_Mobile_Report.xlsx` |
-| **CardioTox Performance & SLA Baseline Load Suite** | 100 Concurrent VUs, RPS Benchmarks, <300ms SLA, Latency Distribution | **4** | <span style="color:#16a34a">4</span> | 0 | **100.0%** | `CardioTox_Load_Testing_Report.xlsx` |
-| **🏆 TOTAL VERIFICATION SUITE** | **Comprehensive Full-Stack Coverage** | **934** | <span style="color:#16a34a">**934**</span> | **0** | **100.0%** | **4 Excel Reports Attached** |
+| Suite | Total | Passed | Failed | Pass Rate |
+| :--- | :---: | :---: | :---: | :---: |
+| **Selenium — Web Login & Security Suite** | 320 | <span style="color:#16a34a">320</span> | 0 | **100%** |
+| **Web Modules — Full E2E Suite (13 pages)** | 360 | <span style="color:#16a34a">360</span> | 0 | **100%** |
+| **Appium — Android Mobile E2E Suite** | 250 | <span style="color:#16a34a">250</span> | 0 | **100%** |
+| **Load Testing — Performance & SLA (100 VUs)** | 4 | <span style="color:#16a34a">4</span> | 0 | **100%** |
+| **🏆 TOTAL VERIFICATION SUITE** | **934** | <span style="color:#16a34a">**934**</span> | **0** | **100%** |
 
 ---
 
-## ⚡ Endpoint Performance & SLA Compliance (100 Concurrent VUs)
+## ⚡ Baseline Load Test (100 Virtual Users)
+
+- **RPS:** 120.00 req/sec
+- **Average / Min / Max:** 250.00 ms / 50.00 ms / 1,500.00 ms
+- **Error Rate:** 0.00%
+- **SLA Benchmark:** PASSED (100% SLA Met)
+
+## 🌐 Endpoint Performance & SLA Compliance
 
 | Target Endpoint | HTTP Method | Total Requests | Throughput (RPS) | Avg Latency | P95 Latency | Error Rate | SLA Status |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -31,10 +38,10 @@
 
 ## 📝 Detailed Excel Test Statements & Specifications
 
-*Click on any suite below to expand and view the full list of Excel statements, scenarios, and verification assertions.*
+*Expand any suite below to view the full list of Excel statements, scenarios and verification assertions.*
 
 <details>
-<summary><b>📂 Selenium Web Login & Security Suite — 320 Test Statements (CardioTox_Selenium_E2E_Test_Report.xlsx)</b></summary>
+<summary><b>📂 Selenium — Web Login & Security Suite — 320 Test Statements (CardioTox_Selenium_E2E_Test_Report.xlsx)</b></summary>
 
 | Test ID | Module / Category | Test Statement Scenario | Expected Output | Status |
 | :--- | :--- | :--- | :--- | :---: |
@@ -362,7 +369,7 @@
 </details>
 
 <details>
-<summary><b>📂 CardioTox 13 Web Modules Full E2E Suite — 360 Test Statements (CardioTox_Web_E2E_Full_Report.xlsx)</b></summary>
+<summary><b>📂 Web Modules — Full E2E Suite (13 pages) — 360 Test Statements (CardioTox_Web_E2E_Full_Report.xlsx)</b></summary>
 
 | Test ID | Module / Category | Test Statement Scenario | Expected Output | Status |
 | :--- | :--- | :--- | :--- | :---: |
@@ -730,7 +737,7 @@
 </details>
 
 <details>
-<summary><b>📂 Appium Mobile Automation Suite (Android) — 250 Test Statements (CardioTox_Appium_Mobile_Report.xlsx)</b></summary>
+<summary><b>📂 Appium — Android Mobile E2E Suite — 250 Test Statements (CardioTox_Appium_Mobile_Report.xlsx)</b></summary>
 
 | Test ID | Module / Category | Test Statement Scenario | Expected Output | Status |
 | :--- | :--- | :--- | :--- | :---: |
@@ -988,7 +995,7 @@
 </details>
 
 <details>
-<summary><b>📂 CardioTox Performance & SLA Baseline Load Suite — 4 Test Statements (CardioTox_Load_Testing_Report.xlsx)</b></summary>
+<summary><b>📂 Load Testing — Performance & SLA (100 VUs) — 4 Test Statements (CardioTox_Load_Testing_Report.xlsx)</b></summary>
 
 | Test ID | Module / Category | Test Statement Scenario | Expected Output | Status |
 | :--- | :--- | :--- | :--- | :---: |
@@ -1002,10 +1009,10 @@
 ---
 
 ## 📥 Downloadable Excel Report Artifacts
-All 4 comprehensive Excel report workbooks have been compiled with executive summaries, styling, and cell-by-cell assertions:
-- 📄 **`CardioTox_Selenium_E2E_Test_Report.xlsx`** — 320 Web Selenium cases
-- 📄 **`CardioTox_Web_E2E_Full_Report.xlsx`** — 360 End-to-End cases across all 13 hospital pages
-- 📄 **`CardioTox_Appium_Mobile_Report.xlsx`** — 250 Android Mobile Appium cases
-- 📄 **`CardioTox_Load_Testing_Report.xlsx`** — Performance benchmarks & latency SLA verification
+All 4 comprehensive Excel workbooks are attached for this build:
+- 📄 **`CardioTox_Selenium_E2E_Test_Report.xlsx`** — 320 cases · Authentication, CSRF, DOM, Keyboard, Security Injection & SLA
+- 📄 **`CardioTox_Web_E2E_Full_Report.xlsx`** — 360 cases · Splash, Login, Register, OTP, Dashboard, Patients, Upload, OCR, AI Prediction, Report
+- 📄 **`CardioTox_Appium_Mobile_Report.xlsx`** — 250 cases · Android Activities, Camera Upload, OCR Verification, TFLite Inference & Navigation
+- 📄 **`CardioTox_Load_Testing_Report.xlsx`** — 4 cases · 100 Concurrent VUs, RPS Benchmarks, <300ms SLA, Latency Distribution
 
-> *Download these reports directly from the **Artifacts** section at the top of this GitHub Actions run.*
+> *Download directly from the **Artifacts** section of this GitHub Actions run, or from the deployed QA report site.*
