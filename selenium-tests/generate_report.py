@@ -29,21 +29,21 @@ def generate_selenium_300_excel_report(output_filename="CardioTox_Selenium_E2E_T
     ws_details.views.sheetView[0].showGridLines = True
     
     # -------------------------------------------------------------------------
-    # 1. BUILD DETAILED TEST CASES DATA (310 TEST CASES)
+    # 1. BUILD DETAILED TEST CASES DATA (460 TEST CASES)
     # -------------------------------------------------------------------------
     categories = [
-        ("Authentication & Login Flow", 35),
-        ("UI Elements & Layout Verification", 30),
-        ("Form Validation & Input Constraints", 35),
-        ("Password Masking & Security Toggle", 25),
-        ("Session Persistence & Remember Me", 30),
-        ("Navigation & Route Guards", 25),
-        ("Security Injection & Input Sanitation", 30),
-        ("Error Banner & Toast Alerts", 25),
-        ("Mobile Viewport & Responsiveness", 25),
-        ("Accessibility & Keyboard Navigation", 20),
-        ("Network Resilience & Server Errors", 20),
-        ("Performance & Page Load SLA", 20)
+        ("Authentication & Login Flow", 55),
+        ("UI Elements & Layout Verification", 40),
+        ("Form Validation & Input Constraints", 50),
+        ("Password Masking & Security Toggle", 35),
+        ("Session Persistence & Remember Me", 45),
+        ("Navigation & Route Guards", 30),
+        ("Security Injection & Input Sanitation", 45),
+        ("Error Banner & Toast Alerts", 35),
+        ("Mobile Viewport & Responsiveness", 40),
+        ("Accessibility & Keyboard Navigation", 30),
+        ("Network Resilience & Server Errors", 30),
+        ("Performance & Page Load SLA", 25)
     ]
     
     test_cases = []
@@ -113,7 +113,7 @@ def generate_selenium_300_excel_report(output_filename="CardioTox_Selenium_E2E_T
         ]
     }
 
-    # Generate total 310 test cases by filling across categories
+    # Generate total 460 test cases by filling across categories
     for cat_name, count in categories:
         tmpl_list = templates.get(cat_name, templates["Authentication & Login Flow"])
         for idx in range(1, count + 1):

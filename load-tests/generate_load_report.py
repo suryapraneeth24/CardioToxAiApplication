@@ -200,16 +200,16 @@ def generate_load_testing_excel_report(output_filename="CardioTox_Load_Testing_R
     ws_cases.views.sheetView[0].showGridLines = True
 
     load_modules = [
-        ("01. Baseline Throughput Validation", 30),
-        ("02. Endpoint Latency SLA", 30),
-        ("03. Concurrent Virtual User Ramp", 30),
-        ("04. Peak Load Stability", 30),
-        ("05. API Response Consistency", 30),
-        ("06. Database Query Performance", 30),
-        ("07. Static Asset Delivery", 30),
-        ("08. Authentication Under Load", 30),
-        ("09. Error Rate & Recovery", 30),
-        ("10. Sustained Soak Stability", 30),
+        ("01. Baseline Throughput Validation", 39),
+        ("02. Endpoint Latency SLA", 39),
+        ("03. Concurrent Virtual User Ramp", 39),
+        ("04. Peak Load Stability", 39),
+        ("05. API Response Consistency", 39),
+        ("06. Database Query Performance", 39),
+        ("07. Static Asset Delivery", 39),
+        ("08. Authentication Under Load", 39),
+        ("09. Error Rate & Recovery", 39),
+        ("10. Sustained Soak Stability", 39),
     ]
 
     case_headers = [

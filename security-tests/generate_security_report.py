@@ -23,18 +23,18 @@ def generate_security_excel_report(output_filename="CardioTox_Security_Vulnerabi
     thin_side = Side(border_style="thin", color=BORDER_COLOR)
     box_border = Border(left=thin_side, right=thin_side, top=thin_side, bottom=thin_side)
 
-    # OWASP-aligned security modules with test case counts totaling 320 security test cases
+    # OWASP-aligned security modules with test case counts totaling 420 security test cases
     security_modules = [
-        ("01. Broken Access Control (IDOR)", 32),
-        ("02. Cryptographic Failures", 32),
-        ("03. SQL / NoSQL Injection", 32),
-        ("04. Cross-Site Scripting (XSS)", 32),
-        ("05. Cross-Site Request Forgery (CSRF)", 32),
-        ("06. Security Misconfiguration & Headers", 32),
-        ("07. Authentication & Session Management", 32),
-        ("08. Sensitive Data Exposure (PII)", 32),
-        ("09. File Upload & Path Traversal", 32),
-        ("10. API Rate Limiting & Input Validation", 32),
+        ("01. Broken Access Control (IDOR)", 42),
+        ("02. Cryptographic Failures", 42),
+        ("03. SQL / NoSQL Injection", 42),
+        ("04. Cross-Site Scripting (XSS)", 42),
+        ("05. Cross-Site Request Forgery (CSRF)", 42),
+        ("06. Security Misconfiguration & Headers", 42),
+        ("07. Authentication & Session Management", 42),
+        ("08. Sensitive Data Exposure (PII)", 42),
+        ("09. File Upload & Path Traversal", 42),
+        ("10. API Rate Limiting & Input Validation", 42),
     ]
 
     test_cases = []

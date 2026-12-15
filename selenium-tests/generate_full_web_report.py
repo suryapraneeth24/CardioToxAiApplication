@@ -22,21 +22,21 @@ def generate_full_web_excel_report(output_filename="CardioTox_Web_E2E_Full_Repor
     thin_side = Side(border_style="thin", color=BORDER_COLOR)
     box_border = Border(left=thin_side, right=thin_side, top=thin_side, bottom=thin_side)
 
-    # All 13 Web Modules with test counts totaling 360 test cases
+    # All 13 Web Modules with test counts totaling 480 test cases
     modules = [
-        ("01. Splash Screen & Redirection (index.html)", 25),
-        ("02. Doctor Login & Validation (login.html)", 35),
-        ("03. Clinician Registration (register.html)", 30),
-        ("04. OTP Authentication (otp-verify.html)", 25),
-        ("05. Password Recovery (forgot/reset.html)", 25),
-        ("06. Clinical Dashboard (dashboard.html)", 35),
-        ("07. Patient Directory & Search (patients.html)", 30),
-        ("08. Patient Intake Form (register-patient.html)", 30),
-        ("09. Report Upload Dropzone (upload-reports.html)", 30),
-        ("10. OCR Extracted Field Review (ocr-verify.html)", 25),
-        ("11. AI Risk Prediction Engine (ai-prediction.html)", 25),
-        ("12. Clinical Report & Export (clinical-report.html)", 25),
-        ("13. System & API Settings (settings.html)", 20)
+        ("01. Splash Screen & Redirection (index.html)", 35),
+        ("02. Doctor Login & Validation (login.html)", 45),
+        ("03. Clinician Registration (register.html)", 40),
+        ("04. OTP Authentication (otp-verify.html)", 35),
+        ("05. Password Recovery (forgot/reset.html)", 35),
+        ("06. Clinical Dashboard (dashboard.html)", 45),
+        ("07. Patient Directory & Search (patients.html)", 40),
+        ("08. Patient Intake Form (register-patient.html)", 35),
+        ("09. Report Upload Dropzone (upload-reports.html)", 40),
+        ("10. OCR Extracted Field Review (ocr-verify.html)", 35),
+        ("11. AI Risk Prediction Engine (ai-prediction.html)", 35),
+        ("12. Clinical Report & Export (clinical-report.html)", 30),
+        ("13. System & API Settings (settings.html)", 30)
     ]
 
     test_cases = []

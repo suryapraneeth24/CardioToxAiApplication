@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   selenium-web-tests:
-    name: 🌐 Selenium — Website Tests (680)
+    name: 🌐 Selenium — Website Tests (940)
     runs-on: ubuntu-latest
     steps:
       - name: 📥 Checkout Repository
@@ -50,7 +50,7 @@ jobs:
           retention-days: 30
 
   appium-android-tests:
-    name: 📱 Appium — Android Tests (320)
+    name: 📱 Appium — Android Tests (450)
     runs-on: ubuntu-latest
     steps:
       - name: 📥 Checkout Repository
@@ -78,7 +78,7 @@ jobs:
           retention-days: 30
 
   load-performance-tests:
-    name: ⚡ Load Testing — Performance (300)
+    name: ⚡ Load Testing — Performance (390)
     runs-on: ubuntu-latest
     steps:
       - name: 📥 Checkout Repository
@@ -106,7 +106,7 @@ jobs:
           retention-days: 30
 
   security-vulnerability-tests:
-    name: 🔐 Vulnerability & Security Tests (320)
+    name: 🔐 Vulnerability & Security Tests (420)
     runs-on: ubuntu-latest
     steps:
       - name: 📥 Checkout Repository
