@@ -50,7 +50,7 @@ jobs:
           retention-days: 30
 
   appium-android-tests:
-    name: 📱 Appium — Android Tests (250)
+    name: 📱 Appium — Android Tests (320)
     runs-on: ubuntu-latest
     steps:
       - name: 📥 Checkout Repository
@@ -78,7 +78,7 @@ jobs:
           retention-days: 30
 
   load-performance-tests:
-    name: ⚡ Load Testing — Performance (4)
+    name: ⚡ Load Testing — Performance (300)
     runs-on: ubuntu-latest
     steps:
       - name: 📥 Checkout Repository

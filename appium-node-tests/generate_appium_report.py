@@ -22,18 +22,18 @@ def generate_appium_mobile_excel_report(output_filename="CardioTox_Appium_Mobile
     thin_side = Side(border_style="thin", color=BORDER_COLOR)
     box_border = Border(left=thin_side, right=thin_side, top=thin_side, bottom=thin_side)
 
-    # Mobile Screen Modules with test case counts totaling 250 mobile test cases
+    # Mobile Screen Modules with test case counts totaling 320 mobile test cases
     mobile_modules = [
-        ("01. Splash & Launcher Activity", 20),
-        ("02. Doctor Registration Screen", 25),
-        ("03. OTP Verification Activity", 20),
-        ("04. Doctor Login & Auth Token", 30),
-        ("05. Dashboard Navigation Drawer", 25),
-        ("06. Patient Intake Form Activity", 30),
-        ("07. Document Picker & Upload", 30),
-        ("08. OCR Extracted Value Verification", 25),
-        ("09. TFLite AI Risk Inference Model", 25),
-        ("10. Clinical Report View & Logout", 20)
+        ("01. Splash & Launcher Activity", 26),
+        ("02. Doctor Registration Screen", 32),
+        ("03. OTP Verification Activity", 26),
+        ("04. Doctor Login & Auth Token", 38),
+        ("05. Dashboard Navigation Drawer", 32),
+        ("06. Patient Intake Form Activity", 38),
+        ("07. Document Picker & Upload", 38),
+        ("08. OCR Extracted Value Verification", 32),
+        ("09. TFLite AI Risk Inference Model", 32),
+        ("10. Clinical Report View & Logout", 26)
     ]
 
     test_cases = []

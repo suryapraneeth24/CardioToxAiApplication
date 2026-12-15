@@ -26,7 +26,7 @@ SUITES_INFO = [
     {
         "name": "Load Testing — Performance & SLA (100 VUs)",
         "file": "load-tests/CardioTox_Load_Testing_Report.xlsx",
-        "sheet": "Endpoint Performance Details",
+        "sheet": "Load Test Cases",
         "focus": "100 Concurrent VUs, RPS Benchmarks, <300ms SLA, Latency Distribution",
     },
 ]
